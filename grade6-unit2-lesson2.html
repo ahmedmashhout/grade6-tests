@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primary 6 • Unit 2 • Lesson 2 | Protecting My Digital Data Interactive Exam</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter & Cairo Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: "Inter", "Cairo", system-ui, -apple-system, sans-serif;
+      background-color: #0b1320;
+    }
+
+    .font-ar {
+      font-family: "Cairo", "Inter", sans-serif;
+    }
+
+    @keyframes popBounce {
+      0% {
+        transform: scale(0.92) translateY(6px);
+        opacity: 0.4;
+      }
+      100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .popup-animate {
+      animation: popBounce 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-[#0b1320] text-slate-900 min-h-screen antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Sticky Top Header & Progress Bar -->
+  <div class="sticky top-0 z-50 shadow-xl">
+    <!-- Main Dark Navy Header -->
+    <header class="bg-[#0f172a] border-b border-slate-800 px-4 py-3.5 sm:px-6">
+      <div class="max-w-3xl mx-auto flex flex-col gap-3">
+        <!-- Top Row: Icon + Course Pill + Arabic Grade -->
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <!-- Emerald Laptop/Code Icon Box -->
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shrink-0 shadow-lg shadow-emerald-950/50">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                <path d="M2 20h20"></path>
+                <path d="m9 9-2 2 2 2m6-4 2 2-2 2"></path>
+              </svg>
+            </div>
+
+            <div>
+              <div class="inline-flex items-center px-3 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-500/40 text-emerald-400 text-xs font-bold mb-1">
+                Primary 6 • Unit 2 • Lesson 2
+              </div>
+              <h1 class="text-white font-extrabold text-base sm:text-xl leading-snug">
+                Protecting My Digital Data Interactive Exam
+              </h1>
+            </div>
+          </div>
+
+          <span class="font-ar text-slate-300 font-bold text-xs sm:text-sm text-right shrink-0">
+            الصف السادس<br class="sm:hidden" /> الابتدائي
+          </span>
+        </div>
+
+        <!-- Bottom Row: Prepared By Badge -->
+        <div class="flex justify-end">
+          <div class="bg-[#162236] border border-slate-700/80 rounded-xl px-3.5 py-1.5 text-right">
+            <div class="text-[10px] tracking-wider uppercase font-bold text-slate-400">
+              PREPARED BY
+            </div>
+            <div class="text-emerald-400 font-extrabold text-xs sm:text-sm flex items-center justify-end gap-1.5">
+              <span>Mr Ahmed Mashhout</span>
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Progress Bar -->
+    <div class="bg-[#131e32] border-b border-slate-800 px-4 py-2.5 sm:px-6">
+      <div class="max-w-3xl mx-auto flex items-center gap-3">
+        <div class="flex items-center gap-1.5 text-slate-300 text-xs sm:text-sm font-bold shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Progress:</span>
+        </div>
+
+        <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700/60">
+          <div
+            id="progressBarFill"
+            class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300"
+            style="width: 0%"
+          ></div>
+        </div>
+
+        <div id="progressCounter" class="text-emerald-400 font-extrabold text-xs sm:text-sm shrink-0">
+          0 / 14
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="max-w-3xl mx-auto px-3 sm:px-6 py-6 pb-14">
+
+    <!-- =================================================================== -->
+    <!-- STEP 1: STANDALONE STUDENT INFORMATION SCREEN                       -->
+    <!-- =================================================================== -->
+    <section id="step1Card" class="bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
+      <!-- Dark Emerald Gradient Top Banner -->
+      <div class="bg-gradient-to-br from-[#0f292e] via-[#0d3b36] to-[#065f46] px-6 py-7 text-white">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          Student Information
+        </h2>
+        <p class="font-ar text-emerald-300 font-semibold text-sm sm:text-base mt-1" dir="rtl">
+          بيانات الطالب (مطلوبة لتسجيل الدرجة)
+        </p>
+
+        <div class="mt-4 inline-flex items-center px-4 py-1.5 rounded-full bg-emerald-950/70 border border-emerald-400/40 text-emerald-300 font-extrabold text-xs sm:text-sm">
+          Total: 18 Marks
+        </div>
+      </div>
+
+      <!-- White Card Body -->
+      <div class="p-5 sm:p-7 space-y-6">
+        <!-- 2x2 Summary Breakdown Grid -->
+        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-center">
+            <div class="text-xs sm:text-sm font-semibold text-slate-500">True / False</div>
+            <div class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">5 Marks</div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-center">
+            <div class="text-xs sm:text-sm font-semibold text-slate-500">Multiple Choice</div>
+            <div class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">5 Marks</div>
+          </div>
+
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 text-center">
+            <div class="text-xs sm:text-sm font-bold text-emerald-800">Safe vs Scam Labs</div>
+            <div class="text-base sm:text-lg font-extrabold text-emerald-700 mt-1">4 Marks</div>
+          </div>
+
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 text-center">
+            <div class="text-xs sm:text-sm font-bold text-emerald-800">Password &amp; MFA Labs</div>
+            <div class="text-base sm:text-lg font-extrabold text-emerald-700 mt-1">4 Marks</div>
+          </div>
+        </div>
+
+        <!-- Student Name & Class Form -->
+        <div class="space-y-4">
+          <div>
+            <label for="studentName" class="block text-sm font-extrabold text-slate-800 mb-2">
+              Student Name <span class="font-ar font-semibold text-slate-500">(اسم الطالب)</span> <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="studentName"
+              placeholder="Enter your full name / اكتب اسمك..."
+              class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition text-sm sm:text-base font-medium"
+            />
+          </div>
+
+          <div>
+            <label for="studentClass" class="block text-sm font-extrabold text-slate-800 mb-2">
+              Class / Group <span class="font-ar font-semibold text-slate-500">(الفصل)</span> <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="studentClass"
+              placeholder="e.g. 6/1 or 6/2"
+              class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition text-sm sm:text-base font-medium"
+            />
+          </div>
+        </div>
+
+        <!-- Inline Validation Message Box (No alert()) -->
+        <div id="step1Error" class="hidden p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-bold">
+          Please enter both your full name and class before starting the exam. / من فضلك اكتب اسمك وفصلك أولاً للدخول إلى الامتحان.
+        </div>
+
+        <!-- Start Exam Button -->
+        <button
+          type="button"
+          onclick="startExam()"
+          class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-emerald-900/20 flex items-center justify-center gap-2 transition cursor-pointer"
+        >
+          <span>Start Exam</span>
+          <span class="font-ar font-bold text-emerald-100">/ ابدأ الامتحان</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path d="M5 12h14m-7-7 7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STEP 2: INTERACTIVE EXAM QUESTIONS SCREEN                           -->
+    <!-- =================================================================== -->
+    <form id="step2Exam" class="hidden space-y-6">
+
+      <!-- Active Student Pill Bar -->
+      <div class="bg-[#131e32] border border-slate-700/80 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="text-slate-300 font-semibold">
+          Student: <span id="activeStudentName" class="text-white font-extrabold"></span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 font-bold">
+            Class: <span id="activeStudentClass"></span>
+          </span>
+          <button type="button" onclick="backToStep1()" class="text-slate-400 hover:text-white underline font-semibold cursor-pointer">
+            Edit Info
+          </button>
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- PART 1: TRUE OR FALSE (5 MARKS)                                 -->
+      <!-- =============================================================== -->
+      <section class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+        <div class="bg-[#0f172a] px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+          <h2 class="text-white font-extrabold text-base sm:text-lg">
+            Part 1: Put (✓) True or (✗) False
+          </h2>
+          <span class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 text-xs font-extrabold">
+            5 Marks
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5">
+          <!-- Q1 -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <p class="font-bold text-slate-800 text-sm sm:text-base leading-relaxed">
+              <span class="text-emerald-700 font-extrabold">1.</span> A padlock icon next to the website address and a URL starting with <code class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-900 font-mono text-xs">https</code> indicate a safe and encrypted website.
+            </p>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q1" value="T" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>✓ True</span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q1" value="F" onchange="updateProgress()" class="w-4 h-4 accent-rose-600" />
+                <span>✗ False</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <p class="font-bold text-slate-800 text-sm sm:text-base leading-relaxed">
+              <span class="text-emerald-700 font-extrabold">2.</span> The letter <code class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-900 font-mono text-xs">s</code> in <code class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-900 font-mono text-xs">https</code> means the website connection is unsafe and unencrypted.
+            </p>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q2" value="T" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>✓ True</span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q2" value="F" onchange="updateProgress()" class="w-4 h-4 accent-rose-600" />
+                <span>✗ False</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <p class="font-bold text-slate-800 text-sm sm:text-base leading-relaxed">
+              <span class="text-emerald-700 font-extrabold">3.</span> Pop-up advertisements, unknown links, and requests for bank details are signs of an unsafe website.
+            </p>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q3" value="T" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>✓ True</span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q3" value="F" onchange="updateProgress()" class="w-4 h-4 accent-rose-600" />
+                <span>✗ False</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <p class="font-bold text-slate-800 text-sm sm:text-base leading-relaxed">
+              <span class="text-emerald-700 font-extrabold">4.</span> A strong password should be at least 8 characters long and avoid names or birth dates.
+            </p>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q4" value="T" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>✓ True</span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q4" value="F" onchange="updateProgress()" class="w-4 h-4 accent-rose-600" />
+                <span>✗ False</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <p class="font-bold text-slate-800 text-sm sm:text-base leading-relaxed">
+              <span class="text-emerald-700 font-extrabold">5.</span> Fingerprint or facial recognition methods are more secure than a regular password, and MFA requires at least two ways of identifying yourself.
+            </p>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q5" value="T" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>✓ True</span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q5" value="F" onchange="updateProgress()" class="w-4 h-4 accent-rose-600" />
+                <span>✗ False</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- PART 2: MULTIPLE CHOICE (5 MARKS)                               -->
+      <!-- =============================================================== -->
+      <section class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+        <div class="bg-[#0f172a] px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+          <h2 class="text-white font-extrabold text-base sm:text-lg">
+            Part 2: Choose the Correct Answer
+          </h2>
+          <span class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 text-xs font-extrabold">
+            5 Marks
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5">
+          <!-- Q6 -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <p class="font-bold text-slate-800 text-sm sm:text-base">
+              <span class="text-emerald-700 font-extrabold">6.</span> Which of the following is a feature of a <strong>safe website</strong>?
+            </p>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q6" value="a" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>It has a Privacy Policy page and an organized design</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q6" value="b" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>It asks for your bank details immediately</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q6" value="c" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>It contains many spelling and grammar mistakes</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q7 -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <p class="font-bold text-slate-800 text-sm sm:text-base">
+              <span class="text-emerald-700 font-extrabold">7.</span> If your personal data is exposed to risk or theft, what should you do?
+            </p>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q7" value="a" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Inform your parents or a trusted person and report to responsible authorities</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q7" value="b" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Ignore it and tell nobody</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q7" value="c" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Post your password on social media</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q8 -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <p class="font-bold text-slate-800 text-sm sm:text-base">
+              <span class="text-emerald-700 font-extrabold">8.</span> Which security measure protects your information by encoding it?
+            </p>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q8" value="a" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Full Encryption Programs</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q8" value="b" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Pop-up Advertisements</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q8" value="c" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Unknown Links</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q9 -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <p class="font-bold text-slate-800 text-sm sm:text-base">
+              <span class="text-emerald-700 font-extrabold">9.</span> Before downloading any file from the internet, you should always:
+            </p>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q9" value="a" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Check the source and use updated antivirus software</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q9" value="b" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Turn off your security software</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q9" value="c" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Click on random pop-up banners</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q10 -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <p class="font-bold text-slate-800 text-sm sm:text-base">
+              <span class="text-emerald-700 font-extrabold">10.</span> Which authentication type scans your face using your device's camera?
+            </p>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q10" value="a" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Facial Recognition</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q10" value="b" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Fingerprint Authentication</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q10" value="c" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Regular Password</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- PART 3: INTERACTIVE PRACTICAL LABS (8 MARKS - 2 MARKS EACH)     -->
+      <!-- =============================================================== -->
+      <section class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+        <div class="bg-gradient-to-r from-[#0f292e] to-[#065f46] px-5 py-4 flex items-center justify-between">
+          <div>
+            <h2 class="text-white font-extrabold text-base sm:text-lg">
+              Part 3: Interactive Practical Labs
+            </h2>
+            <p class="font-ar text-emerald-300 text-xs font-semibold" dir="rtl">
+              الأسئلة العملية التفاعلية (تعليمات بالإنجليزية وترجمتها بالعربية)
+            </p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold">
+            8 Marks
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-6">
+
+          <!-- PRACTICAL TASK 1: SAFE VS UNSAFE WEBSITE (PADLOCK & HTTPS) -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border-2 border-emerald-200 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                Practical Task 1 • 2 Marks
+              </span>
+              <span class="text-xs font-bold text-slate-500">Padlock &amp; HTTPS</span>
+            </div>
+
+            <!-- Bilingual Instructions -->
+            <div>
+              <p class="font-bold text-slate-900 text-sm sm:text-base">
+                Switch between the two links below, inspect the padlock icon and protocol (<code class="font-mono text-emerald-700">https</code> vs <code class="font-mono text-rose-700">http</code>), then select the correct conclusion.
+              </p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
+                بدّل بين الرابطين بالأسفل، وافحص علامة القفل (Padlock) وبروتوكول الاتصال (https مقابل http)، ثم اختر الاستنتاج الصحيح.
+              </p>
+            </div>
+
+            <!-- Interactive Toggle Buttons -->
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button type="button" onclick="inspectWebsite('safe')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition cursor-pointer">
+                Inspect Link 1 (Official School)
+              </button>
+              <button type="button" onclick="inspectWebsite('unsafe')" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition cursor-pointer">
+                Inspect Link 2 (Unsecured Site)
+              </button>
+            </div>
+
+            <!-- Simulated Browser Address Bar -->
+            <div id="browserAddressBar" class="bg-slate-900 text-emerald-400 font-mono text-xs sm:text-sm px-4 py-3 rounded-xl flex items-center gap-2 overflow-x-auto border border-slate-700">
+              <span>🔒</span>
+              <span>https://school-portal.edu.eg/student-login</span>
+            </div>
+
+            <div id="browserInspectHint" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-semibold">
+              Notice the <strong>Padlock icon (🔒)</strong> and <strong>https</strong>: the "s" means secure and encrypted.
+            </div>
+
+            <!-- Answer Choices -->
+            <div class="space-y-2 pt-1">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold">
+                <input type="radio" name="p1" value="correct" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Link 1 (<code class="font-mono">https</code> + padlock) is safe and encrypted, while Link 2 (<code class="font-mono">http</code> without padlock) is unsafe.</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold">
+                <input type="radio" name="p1" value="wrong1" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Link 2 (<code class="font-mono">http</code> without padlock) is safer than Link 1.</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold">
+                <input type="radio" name="p1" value="wrong2" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Both links have the exact same level of encryption.</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- PRACTICAL TASK 2: SCAM WEBSITE WITH POP-UPS, UNKNOWN URL, SPELLING MISTAKES & BANK REQUEST -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border-2 border-emerald-200 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                Practical Task 2 • 2 Marks
+              </span>
+              <span class="text-xs font-bold text-slate-500">Unsafe Website Simulation</span>
+            </div>
+
+            <!-- Bilingual Instructions -->
+            <div>
+              <p class="font-bold text-slate-900 text-sm sm:text-base">
+                Try closing the pop-up ad in the suspicious webpage below. Notice the unknown links, spelling mistakes, and request for your password and bank details, then choose the safest action.
+              </p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
+                جرّب إغلاق الإعلان المنبثق في الصفحة المشبوهة بالأسفل، ولاحظ العناوين المجهولة والأخطاء الإملائية وطلب الباسورد وتفاصيل الحساب البنكي، ثم اختر التصرف الآمن.
+              </p>
+            </div>
+
+            <!-- Interactive Suspicious Browser Window -->
+            <div class="bg-white border-2 border-rose-300 rounded-2xl p-4 space-y-3 shadow-inner">
+              <div id="scamUrlBar" class="bg-rose-50 border border-rose-200 text-rose-800 font-mono text-xs px-3 py-2 rounded-lg overflow-x-auto">
+                ⚠️ http://win-free-prize99.unknown-link.xyz/bank-login
+              </div>
+
+              <div class="text-xs sm:text-sm text-rose-700 font-bold">
+                "Congratulashuns!! You win big cash prize! Pleez enter your <span class="underline">pasword</span> and <span class="underline">bank detales</span> right now!!"
+              </div>
+
+              <!-- Spawning Pop-up Ad -->
+              <div id="scamPopupCard" class="popup-animate bg-amber-50 border-2 border-amber-500 rounded-xl p-3.5 shadow-md">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span id="scamPopupTitle" class="font-extrabold text-amber-900 text-xs sm:text-sm">
+                    🚨 Pop-up Ad #1: Urgent Prize Claim!
+                  </span>
+                  <button
+                    type="button"
+                    onclick="triggerNextPopup()"
+                    aria-label="Close Pop-up Ad"
+                    class="w-7 h-7 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs flex items-center justify-center shrink-0 cursor-pointer transition"
+                  >
+                    ✕
+                  </button>
+                </div>
+                <p id="scamPopupDesc" class="text-xs text-amber-950 font-semibold">
+                  Click ✕ to close this pop-up and watch what happens on an unsafe website!
+                </p>
+              </div>
+            </div>
+
+            <div id="scamFeedbackMsg" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-semibold"></div>
+
+            <!-- Answer Choices -->
+            <div class="space-y-2 pt-1">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold">
+                <input type="radio" name="p2" value="correct" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Leave/close the website immediately and never enter my password or bank details.</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold">
+                <input type="radio" name="p2" value="wrong1" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Type my bank details and password so the pop-up ads stop appearing.</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold">
+                <input type="radio" name="p2" value="wrong2" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Click on the unknown links inside the pop-up advertisement.</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- PRACTICAL TASK 3: CREATE A STRONG PASSWORD -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border-2 border-emerald-200 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                Practical Task 3 • 2 Marks
+              </span>
+              <span class="text-xs font-bold text-slate-500">Strong Password Builder</span>
+            </div>
+
+            <!-- Bilingual Instructions -->
+            <div>
+              <p class="font-bold text-slate-900 text-sm sm:text-base">
+                Create a strong password below (8 or more characters, capital &amp; small letters, numbers, symbols, and avoid names or birth dates).
+              </p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
+                أنشئ كلمة مرور قوية بالأسفل (8 أحرف أو أكثر، حروف كبيرة وصغيرة، أرقام، رموز، وتجنب الأسماء أو تواريخ الميلاد).
+              </p>
+            </div>
+
+            <input
+              type="text"
+              id="strongPasswordInput"
+              oninput="checkStrongPassword()"
+              placeholder="Type your strong password here (e.g. G6#Safe2026!)"
+              class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 bg-white font-mono text-sm sm:text-base focus:outline-none focus:border-emerald-600"
+            />
+
+            <!-- Live 6-Rule Checklist -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold">
+              <div id="ruleLen" class="p-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">
+                ✗ At least 8 characters (8 أحرف فأكثر)
+              </div>
+              <div id="ruleUpper" class="p-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">
+                ✗ Capital letter A-Z (حرف كبير)
+              </div>
+              <div id="ruleLower" class="p-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">
+                ✗ Small letter a-z (حرف صغير)
+              </div>
+              <div id="ruleNum" class="p-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">
+                ✗ Number 0-9 (رقم)
+              </div>
+              <div id="ruleSym" class="p-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">
+                ✗ Symbol !@#$%* (رمز خاص)
+              </div>
+              <div id="ruleNoPersonal" class="p-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">
+                ✗ No common name/birth year (بدون اسم أو تاريخ ميلاد)
+              </div>
+            </div>
+
+            <div id="passwordLabStatus" class="p-3 rounded-xl bg-slate-200/70 text-slate-700 text-xs sm:text-sm font-semibold">
+              Status: Incomplete — satisfy all 6 rules to earn the 2 marks.
+            </div>
+          </div>
+
+          <!-- PRACTICAL TASK 4: MULTI-FACTOR AUTHENTICATION (MFA) -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border-2 border-emerald-200 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                Practical Task 4 • 2 Marks
+              </span>
+              <span class="text-xs font-bold text-slate-500">Multi-Factor Authentication (MFA)</span>
+            </div>
+
+            <!-- Bilingual Instructions -->
+            <div>
+              <p class="font-bold text-slate-900 text-sm sm:text-base">
+                Enter a username and password, click "Send Code to Phone" to receive a 6-digit verification code on your phone, then enter the code to unlock the account.
+              </p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
+                أدخل اسم المستخدم وكلمة المرور، واضغط على "إرسال الكود للهاتف" لاستلام رمز تحقق من 6 أرقام على هاتفك، ثم أدخل الكود ليتم فتح الحساب.
+              </p>
+            </div>
+
+            <!-- Interactive MFA Login Widget -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="mfaUsername" class="block text-xs font-bold text-slate-700 mb-1">Username</label>
+                  <input
+                    type="text"
+                    id="mfaUsername"
+                    placeholder="student.g6"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600"
+                  />
+                </div>
+                <div>
+                  <label for="mfaPassword" class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+                  <input
+                    type="password"
+                    id="mfaPassword"
+                    placeholder="••••••••"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="sendPhoneCode()"
+                class="px-4 py-2.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-emerald-400 font-extrabold text-xs sm:text-sm transition cursor-pointer"
+              >
+                1. Send Code to Phone / إرسال الكود للهاتف
+              </button>
+
+              <!-- Simulated SMS Notification -->
+              <div id="phoneSmsBanner" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs sm:text-sm font-bold"></div>
+
+              <!-- Step 2 OTP Verification Input -->
+              <div id="mfaCodeSection" class="hidden pt-1 space-y-2">
+                <label for="mfaOtpInput" class="block text-xs font-bold text-slate-700">
+                  2. Enter the 6-digit verification code sent to your phone:
+                </label>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <input
+                    type="text"
+                    id="mfaOtpInput"
+                    maxlength="6"
+                    placeholder="000000"
+                    class="w-36 px-3.5 py-2.5 rounded-xl border-2 border-slate-300 font-mono font-extrabold text-center tracking-widest text-base focus:outline-none focus:border-emerald-600"
+                  />
+                  <button
+                    type="button"
+                    onclick="verifyPhoneCode()"
+                    class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer"
+                  >
+                    Verify &amp; Unlock Account
+                  </button>
+                </div>
+              </div>
+
+              <div id="mfaStatusBanner" class="hidden p-3 rounded-xl text-xs sm:text-sm font-bold"></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Submit Exam Button -->
+      <button
+        type="submit"
+        class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-base sm:text-lg shadow-xl shadow-emerald-950/40 transition cursor-pointer"
+      >
+        Submit Exam &amp; View Score / تسليم الاختبار وعرض النتيجة
+      </button>
+    </form>
+
+    <!-- =================================================================== -->
+    <!-- STEP 3: SUBMISSION RESULT CARD (MATCHING SCREENSHOT 2)              -->
+    <!-- =================================================================== -->
+    <section id="step3Result" class="hidden bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
+      <!-- Dark Emerald Gradient Top Card with Medal Icon -->
+      <div class="bg-gradient-to-br from-[#0f292e] via-[#0d3b36] to-[#065f46] px-6 py-8 text-center text-white">
+        <div class="w-16 h-16 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mx-auto mb-4 shadow-lg">
+          <svg class="w-9 h-9 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="6"></circle>
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+          </svg>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+          Exam Submitted<br />Successfully!
+        </h2>
+        <p class="font-ar text-emerald-300 font-bold text-sm sm:text-base mt-2" dir="rtl">
+          تم تسليم الاختبار وتسجيل نتيجتك بنجاح
+        </p>
+      </div>
+
+      <!-- White Result Summary Body -->
+      <div class="p-6 sm:p-8 text-center space-y-6">
+        <!-- Student Name & Class -->
+        <div>
+          <h3 id="resStudentName" class="text-2xl sm:text-3xl font-extrabold text-slate-900"></h3>
+          <p class="text-emerald-700 font-extrabold text-sm sm:text-base mt-1">
+            Class: <span id="resStudentClass"></span>
+          </p>
+        </div>
+
+        <!-- Light Emerald Score Box -->
+        <div class="rounded-3xl border-2 border-emerald-200 bg-emerald-50/30 p-5 sm:p-6 space-y-4">
+          <div class="text-xs tracking-widest uppercase font-extrabold text-slate-500">
+            TOTAL SCORE
+          </div>
+
+          <div class="text-4xl sm:text-5xl font-black text-emerald-600">
+            <span id="resScoreValue">0</span>
+            <span class="text-2xl sm:text-3xl text-slate-400 font-extrabold">/ 18</span>
+          </div>
+
+          <div class="text-sm sm:text-base font-extrabold text-slate-800">
+            Percentage: <span id="resPercentage">0%</span>
+          </div>
+
+          <!-- Sub-score Breakdown Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+            <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-xs">
+              <div class="text-[11px] font-bold text-slate-500">Theory</div>
+              <div id="resTheory" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 10</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-xs">
+              <div class="text-[11px] font-bold text-slate-500">Safe / Scam</div>
+              <div id="resSafeScam" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 4</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-xs">
+              <div class="text-[11px] font-bold text-slate-500">Password</div>
+              <div id="resPassword" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 2</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-xs">
+              <div class="text-[11px] font-bold text-slate-500">MFA Login</div>
+              <div id="resMfa" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 2</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Green Confirmation Pill -->
+        <div id="googleFormBanner" class="rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3.5 flex items-center justify-center gap-3 text-emerald-800">
+          <div class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+              <path d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <div class="text-xs sm:text-sm font-extrabold text-left">
+            <div>Score recorded successfully in Google Form! /</div>
+            <div class="font-ar text-right" dir="rtl">تم تسجيل الدرجة بنجاح</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * Google Forms Integration Configuration for Grade 6
+     * Form: "Ict6 Tests"  ->  responses sheet: "Ict6 Tests (الردود)" (tab: ردود النموذج 1)
+     * The three form questions are Student Name, Class and Score. Score carries "X / Y (Z%)".
+     */
+    const GOOGLE_FORM_CONFIG = {
+      enabled: true,
+      actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeLBWxGdbz6ahiycKVA4vTpqdEt047AQQDel0cb1x3kRXrZew/formResponse",
+      entries: {
+        studentName: "entry.151874635",
+        studentClass: "entry.1437957044",
+        score: "entry.467006984"
+      }
+    };
+
+    // Interactive Labs State
+    let scamPopupCount = 1;
+    let passwordPassed = false;
+    let currentOtpCode = "";
+    let mfaUnlocked = false;
+
+    const scamPopupList = [
+      {
+        title: "🚨 Pop-up Ad #2: Account Verification Required!",
+        desc: "You closed #1 and Pop-up #2 immediately appeared! Notice the unknown URL and request for your bank details.",
+        url: "⚠️ http://urgent-verify-882.random-host.xyz/password"
+      },
+      {
+        title: "🚨 Pop-up Ad #3: Last Chance to Claim!",
+        desc: "Every time you close a pop-up on an unsafe website, another one pops up with spelling mistakes!",
+        url: "⚠️ http://free-money-404.fake-domain.top/bank-details"
+      }
+    ];
+
+    /**
+     * Step 1 -> Step 2 transition after validating Student Name and Class.
+     */
+    function startExam() {
+      try {
+        const nameVal = document.getElementById("studentName").value.trim();
+        const classVal = document.getElementById("studentClass").value.trim();
+        const errorBox = document.getElementById("step1Error");
+
+        if (!nameVal || !classVal) {
+          errorBox.classList.remove("hidden");
+          return;
+        }
+
+        errorBox.classList.add("hidden");
+        document.getElementById("activeStudentName").textContent = nameVal;
+        document.getElementById("activeStudentClass").textContent = classVal;
+
+        document.getElementById("step1Card").classList.add("hidden");
+        document.getElementById("step2Exam").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        console.error("Error in startExam:", err);
+      }
+    }
+
+    /**
+     * Allow student to edit Name or Class if needed.
+     */
+    function backToStep1() {
+      document.getElementById("step2Exam").classList.add("hidden");
+      document.getElementById("step1Card").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * Practical Task 1: Switch between safe HTTPS + padlock and unsafe HTTP links.
+     */
+    function inspectWebsite(type) {
+      try {
+        const bar = document.getElementById("browserAddressBar");
+        const hint = document.getElementById("browserInspectHint");
+
+        if (type === "safe") {
+          bar.className = "bg-slate-900 text-emerald-400 font-mono text-xs sm:text-sm px-4 py-3 rounded-xl flex items-center gap-2 overflow-x-auto border border-slate-700";
+          bar.innerHTML = "<span>🔒</span><span>https://school-portal.edu.eg/student-login</span>";
+          hint.className = "p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-semibold";
+          hint.innerHTML = 'Notice the <strong>Padlock icon (🔒)</strong> and <strong>https</strong>: the "s" means secure and encrypted.';
+        } else {
+          bar.className = "bg-slate-900 text-rose-400 font-mono text-xs sm:text-sm px-4 py-3 rounded-xl flex items-center gap-2 overflow-x-auto border border-rose-800";
+          bar.innerHTML = "<span>⚠️</span><span>http://free-games-download.example.com</span>";
+          hint.className = "p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs sm:text-sm font-semibold";
+          hint.innerHTML = 'Warning: No padlock icon and starts with <strong>http</strong> (without "s"), so the connection is unencrypted and unsafe.';
+        }
+      } catch (err) {
+        console.error("Error in inspectWebsite:", err);
+      }
+    }
+
+    /**
+     * Practical Task 2: Spawn another pop-up ad whenever the student closes the current one.
+     */
+    function triggerNextPopup() {
+      try {
+        const card = document.getElementById("scamPopupCard");
+        const item = scamPopupList[(scamPopupCount - 1) % scamPopupList.length];
+        scamPopupCount += 1;
+
+        document.getElementById("scamPopupTitle").textContent = item.title;
+        document.getElementById("scamPopupDesc").textContent = item.desc;
+        document.getElementById("scamUrlBar").textContent = item.url;
+
+        card.classList.remove("popup-animate");
+        void card.offsetWidth;
+        card.classList.add("popup-animate");
+
+        const fb = document.getElementById("scamFeedbackMsg");
+        fb.classList.remove("hidden");
+        fb.textContent = `Pop-up #${scamPopupCount} appeared! Unsafe sites keep opening pop-ups, use unknown links, contain spelling mistakes, and ask for passwords or bank details.`;
+      } catch (err) {
+        console.error("Error in triggerNextPopup:", err);
+      }
+    }
+
+    /**
+     * Helper to update checklist visual state.
+     */
+    function updateRuleBadge(id, passed, text) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = (passed ? "✓ " : "✗ ") + text;
+      el.className = passed
+        ? "p-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-300"
+        : "p-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200";
+    }
+
+    /**
+     * Practical Task 3: Live validation for strong password criteria.
+     */
+    function checkStrongPassword() {
+      try {
+        const pwd = document.getElementById("strongPasswordInput").value;
+        const hasLen = pwd.length >= 8;
+        const hasUpper = /[A-Z]/.test(pwd);
+        const hasLower = /[a-z]/.test(pwd);
+        const hasNum = /[0-9]/.test(pwd);
+        const hasSym = /[^A-Za-z0-9]/.test(pwd);
+        const lower = pwd.toLowerCase();
+        const hasPersonal = /(ahmed|ali|omar|sara|mona|mariam|password|1234|2010|2011|2012|2013|2014|2015|2020|2025|2026)/.test(lower);
+        const noPersonal = pwd.length > 0 && !hasPersonal;
+
+        updateRuleBadge("ruleLen", hasLen, "At least 8 characters (8 أحرف فأكثر)");
+        updateRuleBadge("ruleUpper", hasUpper, "Capital letter A-Z (حرف كبير)");
+        updateRuleBadge("ruleLower", hasLower, "Small letter a-z (حرف صغير)");
+        updateRuleBadge("ruleNum", hasNum, "Number 0-9 (رقم)");
+        updateRuleBadge("ruleSym", hasSym, "Symbol !@#$%* (رمز خاص)");
+        updateRuleBadge("ruleNoPersonal", noPersonal, "No common name/birth year (بدون اسم أو تاريخ ميلاد)");
+
+        passwordPassed = hasLen && hasUpper && hasLower && hasNum && hasSym && noPersonal;
+        const statusEl = document.getElementById("passwordLabStatus");
+
+        if (passwordPassed) {
+          statusEl.className = "p-3 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs sm:text-sm font-extrabold";
+          statusEl.textContent = "Status: Strong Password Created! (2 / 2 Marks earned) / كلمة مرور قوية وممتازة!";
+        } else {
+          statusEl.className = "p-3 rounded-xl bg-slate-200/70 text-slate-700 text-xs sm:text-sm font-semibold";
+          statusEl.textContent = "Status: Incomplete — satisfy all 6 rules to earn the 2 marks.";
+        }
+
+        updateProgress();
+      } catch (err) {
+        console.error("Error in checkStrongPassword:", err);
+      }
+    }
+
+    /**
+     * Practical Task 4 Step 1: Send 6-digit MFA code to phone.
+     */
+    function sendPhoneCode() {
+      try {
+        const user = document.getElementById("mfaUsername").value.trim();
+        const pass = document.getElementById("mfaPassword").value.trim();
+        const statusBanner = document.getElementById("mfaStatusBanner");
+
+        if (!user || !pass) {
+          statusBanner.classList.remove("hidden");
+          statusBanner.className = "p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-bold";
+          statusBanner.textContent = "Please enter a username and password first (Factor 1).";
+          return;
+        }
+
+        currentOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+        const smsBanner = document.getElementById("phoneSmsBanner");
+        smsBanner.classList.remove("hidden");
+        smsBanner.innerHTML = `📱 SMS Message on your phone: Your MFA verification code is <span class="px-2 py-0.5 rounded bg-white border border-emerald-400 font-mono text-base text-emerald-800">${currentOtpCode}</span>`;
+
+        document.getElementById("mfaCodeSection").classList.remove("hidden");
+        statusBanner.classList.remove("hidden");
+        statusBanner.className = "p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-xs sm:text-sm font-semibold";
+        statusBanner.textContent = "Enter the 6-digit code shown in your phone SMS above to complete MFA login.";
+      } catch (err) {
+        console.error("Error in sendPhoneCode:", err);
+      }
+    }
+
+    /**
+     * Practical Task 4 Step 2: Verify the 6-digit MFA code and unlock account.
+     */
+    function verifyPhoneCode() {
+      try {
+        const enteredCode = document.getElementById("mfaOtpInput").value.trim();
+        const statusBanner = document.getElementById("mfaStatusBanner");
+        statusBanner.classList.remove("hidden");
+
+        if (!currentOtpCode) {
+          statusBanner.className = "p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-bold";
+          statusBanner.textContent = "Click 'Send Code to Phone' first.";
+          return;
+        }
+
+        if (enteredCode === currentOtpCode) {
+          mfaUnlocked = true;
+          statusBanner.className = "p-3 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-950 text-xs sm:text-sm font-extrabold";
+          statusBanner.textContent = "✓ Account Unlocked! MFA verified using Password + Phone Code (2 / 2 Marks earned).";
+        } else {
+          mfaUnlocked = false;
+          statusBanner.className = "p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-bold";
+          statusBanner.textContent = "Incorrect verification code. Check the 6-digit SMS code on your phone and try again.";
+        }
+
+        updateProgress();
+      } catch (err) {
+        console.error("Error in verifyPhoneCode:", err);
+      }
+    }
+
+    /**
+     * Updates top sticky progress bar across all 14 tasks (10 theory + 4 practical).
+     */
+    function updateProgress() {
+      try {
+        const radioNames = ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "p1", "p2"];
+        let completed = 0;
+
+        radioNames.forEach((name) => {
+          if (document.querySelector(`input[name="${name}"]:checked`)) {
+            completed += 1;
+          }
+        });
+
+        if (passwordPassed) completed += 1;
+        if (mfaUnlocked) completed += 1;
+
+        const totalTasks = 14;
+        const pct = Math.round((completed / totalTasks) * 100);
+        document.getElementById("progressBarFill").style.width = `${pct}%`;
+        document.getElementById("progressCounter").textContent = `${completed} / ${totalTasks}`;
+      } catch (err) {
+        console.error("Error in updateProgress:", err);
+      }
+    }
+
+    /**
+     * Grades the exam, submits to Google Forms if configured, and shows Step 3 Result screen.
+     */
+    document.getElementById("step2Exam").addEventListener("submit", function (e) {
+      e.preventDefault();
+      try {
+        const studentName = document.getElementById("studentName").value.trim();
+        const studentClass = document.getElementById("studentClass").value.trim();
+
+        const theoryKey = {
+          q1: "T",
+          q2: "F",
+          q3: "T",
+          q4: "T",
+          q5: "T",
+          q6: "a",
+          q7: "a",
+          q8: "a",
+          q9: "a",
+          q10: "a"
+        };
+
+        let theoryScore = 0;
+        Object.keys(theoryKey).forEach((q) => {
+          const checked = document.querySelector(`input[name="${q}"]:checked`);
+          if (checked && checked.value === theoryKey[q]) {
+            theoryScore += 1;
+          }
+        });
+
+        let safeScamScore = 0;
+        const p1Checked = document.querySelector('input[name="p1"]:checked');
+        const p2Checked = document.querySelector('input[name="p2"]:checked');
+        if (p1Checked && p1Checked.value === "correct") safeScamScore += 2;
+        if (p2Checked && p2Checked.value === "correct") safeScamScore += 2;
+
+        const pwdScore = passwordPassed ? 2 : 0;
+        const mfaScore = mfaUnlocked ? 2 : 0;
+
+        const totalScore = theoryScore + safeScamScore + pwdScore + mfaScore;
+        const maxScore = 18;
+        const percentage = Math.round((totalScore / maxScore) * 100);
+
+        // Ensure progress bar hits 14/14 upon submission
+        document.getElementById("progressBarFill").style.width = "100%";
+        document.getElementById("progressCounter").textContent = "14 / 14";
+
+        // Populate Step 3 Result Card
+        document.getElementById("resStudentName").textContent = studentName;
+        document.getElementById("resStudentClass").textContent = studentClass;
+        document.getElementById("resScoreValue").textContent = totalScore;
+        document.getElementById("resPercentage").textContent = `${percentage}%`;
+
+        document.getElementById("resTheory").textContent = `${theoryScore} / 10`;
+        document.getElementById("resSafeScam").textContent = `${safeScamScore} / 4`;
+        document.getElementById("resPassword").textContent = `${pwdScore} / 2`;
+        document.getElementById("resMfa").textContent = `${mfaScore} / 2`;
+
+        // Optional Google Form POST submission
+        if (GOOGLE_FORM_CONFIG.enabled && !GOOGLE_FORM_CONFIG.actionUrl.includes("YOUR_GRADE6_FORM_ID")) {
+          const payload = new URLSearchParams();
+          payload.append(GOOGLE_FORM_CONFIG.entries.studentName, studentName);
+          payload.append(GOOGLE_FORM_CONFIG.entries.studentClass, studentClass);
+          payload.append(GOOGLE_FORM_CONFIG.entries.score, `${totalScore} / ${maxScore} (${percentage}%)`);
+
+          fetch(GOOGLE_FORM_CONFIG.actionUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: payload.toString()
+          }).catch((err) => console.error("Google Form sync error:", err));
+        }
+
+        // Switch screens cleanly
+        document.getElementById("step2Exam").classList.add("hidden");
+        document.getElementById("step3Result").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        console.error("Error submitting exam:", err);
+      }
+    });
+  </script>
+</body>
+</html>
