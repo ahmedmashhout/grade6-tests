@@ -108,7 +108,7 @@
         </div>
 
         <div id="progressCounter" class="text-emerald-400 font-extrabold text-xs sm:text-sm shrink-0">
-          0 / 15
+          0 / 16
         </div>
       </div>
     </div>
@@ -131,7 +131,7 @@
         </p>
 
         <div class="mt-4 inline-flex items-center px-4 py-1.5 rounded-full bg-emerald-950/70 border border-emerald-400/40 text-emerald-300 font-extrabold text-xs sm:text-sm">
-          Total: 18 Marks
+          Total: 20 Marks
         </div>
       </div>
 
@@ -150,8 +150,8 @@
           </div>
 
           <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 text-center">
-            <div class="text-xs sm:text-sm font-bold text-emerald-800">Safe vs Scam Labs</div>
-            <div class="text-base sm:text-lg font-extrabold text-emerald-700 mt-1">4 Marks</div>
+            <div class="text-xs sm:text-sm font-bold text-emerald-800">Browser &amp; Scam Labs</div>
+            <div class="text-base sm:text-lg font-extrabold text-emerald-700 mt-1">6 Marks</div>
           </div>
 
           <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 text-center">
@@ -187,7 +187,7 @@
           </div>
         </div>
 
-        <!-- Inline Validation Message Box (No alert()) -->
+        <!-- Inline Validation Message Box -->
         <div id="step1Error" class="hidden p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-bold">
           Please enter both your full name and class before starting the exam. / من فضلك اكتب اسمك وفصلك أولاً للدخول إلى الامتحان.
         </div>
@@ -450,7 +450,7 @@
       </section>
 
       <!-- =============================================================== -->
-      <!-- PART 3: SIMULATION LABS (8 MARKS - 5 TASKS)                    -->
+      <!-- PART 3: INTERACTIVE PRACTICAL LABS (10 MARKS - 6 TASKS)         -->
       <!-- =============================================================== -->
       <section class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
         <div class="bg-gradient-to-r from-[#0f292e] to-[#065f46] px-5 py-4 flex items-center justify-between">
@@ -459,21 +459,204 @@
               Part 3: Interactive Practical Labs
             </h2>
             <p class="font-ar text-emerald-300 text-xs font-semibold" dir="rtl">
-              الأسئلة العملية التفاعلية (تعليمات بالإنجليزية وترجمتها بالعربية)
+              الأسئلة العملية التفاعلية (محاكاة حقيقية مع التعليمات بالإنجليزية وترجمتها بالعربية)
             </p>
           </div>
           <span class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold">
-            8 Marks
+            10 Marks
           </span>
         </div>
 
         <div class="p-5 sm:p-6 space-y-6">
 
-          <!-- PRACTICAL TASK 1: FAKE INBOX (SAFE VS UNSAFE MESSAGES) -->
+          <!-- PRACTICAL TASK 1: BROWSER SECURITY INSPECTOR (PADLOCK & HTTPS) -->
           <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border-2 border-emerald-200 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold shrink-0 whitespace-nowrap">
                 Practical Task 1 • 2 Marks
+              </span>
+              <span class="text-xs font-bold text-slate-500">Padlock &amp; HTTPS Lab</span>
+            </div>
+
+            <!-- Bilingual Instructions -->
+            <div>
+              <p class="font-bold text-slate-900 text-sm sm:text-base">
+                Switch between the 3 browser tabs below, tap the padlock / warning icon in the address bar to inspect each connection, then mark ONLY the 2 safe websites.
+              </p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
+                تنقّل بين التبويبات الثلاثة بالأسفل، واضغط على أيقونة القفل أو التحذير في شريط العنوان لفحص أمان كل موقع، ثم حدّد الموقعين الآمنين فقط.
+              </p>
+            </div>
+
+            <!-- Simulated Browser Window -->
+            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+              <!-- Browser Tabs -->
+              <div class="bg-[#0f172a] px-3 pt-2.5 flex items-center gap-1.5 overflow-x-auto">
+                <button type="button" onclick="selectBrowserTab('tab1')" id="bTab-tab1" class="px-3 py-2 rounded-t-xl bg-white text-slate-900 font-extrabold text-xs shrink-0 transition cursor-pointer">
+                  1. School Portal
+                </button>
+                <button type="button" onclick="selectBrowserTab('tab2')" id="bTab-tab2" class="px-3 py-2 rounded-t-xl bg-slate-800 text-slate-300 hover:text-white font-bold text-xs shrink-0 transition cursor-pointer">
+                  2. Free Games Gift
+                </button>
+                <button type="button" onclick="selectBrowserTab('tab3')" id="bTab-tab3" class="px-3 py-2 rounded-t-xl bg-slate-800 text-slate-300 hover:text-white font-bold text-xs shrink-0 transition cursor-pointer">
+                  3. Misr Bank Official
+                </button>
+              </div>
+
+              <!-- Address Bar -->
+              <div class="p-3 bg-slate-100 border-b border-slate-200 flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="inspectAddressBadge()"
+                  id="addressBadgeBtn"
+                  class="px-2.5 py-1.5 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-800 font-extrabold text-xs flex items-center gap-1 shrink-0 cursor-pointer hover:brightness-95 transition"
+                  title="Tap to inspect connection security"
+                >
+                  <span>🔒</span>
+                  <span>Secure</span>
+                </button>
+                <div id="browserUrlText" class="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-1.5 font-mono text-xs sm:text-sm text-slate-800 overflow-x-auto whitespace-nowrap">
+                  https://portal.moe-school.edu.eg/grade6
+                </div>
+              </div>
+
+              <!-- Connection Certificate Drawer -->
+              <div id="certDrawer" class="px-4 py-3 bg-emerald-50/80 border-b border-emerald-200 text-xs space-y-1">
+                <div class="font-extrabold text-emerald-900">✓ Connection is Encrypted (HTTPS + Padlock)</div>
+                <div class="text-emerald-800">Verified organization, organized layout, and official Privacy Policy page.</div>
+              </div>
+
+              <!-- Site Preview & Safe Toggle -->
+              <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-0.5">
+                  <div id="sitePreviewTitle" class="text-sm font-extrabold text-slate-900">Ministry of Education — Grade 6 Portal</div>
+                  <div id="sitePreviewDesc" class="text-xs text-slate-500">Clean design • Privacy Policy available • No pop-up ads</div>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="toggleSiteSafeDecision()"
+                  id="markSiteSafeBtn"
+                  class="px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white hover:border-emerald-600 text-slate-800 font-extrabold text-xs sm:text-sm shrink-0 transition cursor-pointer"
+                >
+                  ☐ Mark as Safe Site
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs font-bold text-slate-600 px-1">
+              <span>Selected Safe Sites: <span id="safeSitesCount" class="text-emerald-700 font-extrabold">0</span> / 2</span>
+              <span class="font-ar" dir="rtl">اضغط على أيقونة القفل/التحذير في شريط العنوان للتفاصيل</span>
+            </div>
+          </div>
+
+          <!-- PRACTICAL TASK 2: INTERACTIVE POP-UP SCAM TRAP SIMULATION -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border-2 border-emerald-200 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold shrink-0 whitespace-nowrap">
+                Practical Task 2 • 2 Marks
+              </span>
+              <span class="text-xs font-bold text-slate-500">Pop-up Scam Trap</span>
+            </div>
+
+            <!-- Bilingual Instructions -->
+            <div>
+              <p class="font-bold text-slate-900 text-sm sm:text-base">
+                You opened an unknown website full of spelling mistakes and pop-up ads asking for your password and bank details. Try closing the pop-up ad inside the page to see what happens, then take the safest action!
+              </p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
+                فتحتَ موقعاً مجهولاً مليئاً بالأخطاء الإملائية والإعلانات المنبثقة التي تطلب كلمة المرور وتفاصيل الحساب البنكي. جرّب إغلاق الإعلان المنبثق داخل الصفحة ولاحظ ماذا يحدث، ثم اتخذ التصرف الآمن الصحيح!
+              </p>
+            </div>
+
+            <!-- Simulated Scam Browser Window -->
+            <div id="scamBrowserBox" class="bg-white border-2 border-rose-200 rounded-2xl overflow-hidden shadow-sm">
+              <!-- Browser Top Bar with Close Tab Button -->
+              <div class="bg-[#0f172a] px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-extrabold shrink-0">⚠️ NOT SECURE</span>
+                  <span id="scamBrowserUrl" class="font-mono text-[11px] text-rose-300 truncate">http://free-prize-991.unknown-host.xyz/bank-login</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="closeScamBrowserTab()"
+                  class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shrink-0 transition cursor-pointer"
+                >
+                  ✕ Close Tab / أغلق الموقع
+                </button>
+              </div>
+
+              <!-- Scam Page Body -->
+              <div class="p-4 bg-rose-50/40 space-y-3 relative">
+                <div class="text-xs sm:text-sm font-extrabold text-rose-900">
+                  🎉 Congratulashuns!! You won 100,000 EGP!! Enter your pasword and bank acount details now!!
+                </div>
+                <p class="font-ar text-xs font-bold text-rose-800" dir="rtl">
+                  مبرووك لقد ربحتي جائزة كبري!! ادخل الباسورد ورقم الحساب البنكي الان لتاكيد الاستلام!!
+                </p>
+
+                <!-- Fake Form Inputs inside Scam Page -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                  <input
+                    type="text"
+                    id="scamTrapPass"
+                    placeholder="Enter your password here..."
+                    class="px-3 py-2 rounded-xl border border-rose-300 bg-white text-xs focus:outline-none"
+                  />
+                  <input
+                    type="text"
+                    id="scamTrapBank"
+                    placeholder="Enter bank card / account number..."
+                    class="px-3 py-2 rounded-xl border border-rose-300 bg-white text-xs focus:outline-none"
+                  />
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onclick="submitScamTrapForm()"
+                    class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs transition cursor-pointer"
+                  >
+                    Submit Password &amp; Bank Details
+                  </button>
+                </div>
+
+                <!-- Recurring Pop-up Modal Overlay Card -->
+                <div id="recurringPopupCard" class="popup-animate rounded-2xl bg-amber-50 border-2 border-amber-500 p-3.5 shadow-lg space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="popupAdTitle" class="text-xs sm:text-sm font-black text-amber-950">
+                      🚨 POP-UP AD #1: URGENT SECURITY ALERT!
+                    </span>
+                    <button
+                      type="button"
+                      onclick="triggerNextPopupAd()"
+                      class="w-7 h-7 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-xs flex items-center justify-center shrink-0 cursor-pointer"
+                      title="Close this pop-up ad"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  <p id="popupAdDesc" class="text-xs font-semibold text-amber-900 leading-relaxed">
+                    Your device has 99 viruses! Click here or enter your bank password immediately to claim your gift!
+                  </p>
+                  <div class="flex items-center justify-between text-[11px] font-extrabold text-rose-700 pt-1">
+                    <span id="popupCounterBadge">Pop-ups spawned: 1</span>
+                    <span class="font-ar" dir="rtl">جرّب تضغط على (✕) الأحمر اللي جوه الإعلان</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="scamPopLabStatus" class="p-3 rounded-xl bg-slate-200/70 text-slate-700 text-xs sm:text-sm font-semibold">
+              Status: Try closing the pop-up ad (✕) inside the page, then close the unsafe browser tab at the top right!
+            </div>
+          </div>
+
+          <!-- PRACTICAL TASK 3: FAKE INBOX (SAFE VS UNSAFE MESSAGES) -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border-2 border-emerald-200 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold shrink-0 whitespace-nowrap">
+                Practical Task 3 • 1 Mark
               </span>
               <span class="text-xs font-bold text-slate-500">Fake Inbox</span>
             </div>
@@ -575,99 +758,11 @@
             </div>
           </div>
 
-          <!-- PRACTICAL TASK 2: SUPPORT-SCAM CHAT (6-DIGIT CODE REQUEST) -->
+          <!-- PRACTICAL TASK 4: PERSONAL DATA SORTING -->
           <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border-2 border-emerald-200 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold shrink-0 whitespace-nowrap">
-                Practical Task 2 • 1 Mark
-              </span>
-              <span class="text-xs font-bold text-slate-500">Support Scam Chat</span>
-            </div>
-
-            <!-- Bilingual Instructions -->
-            <div>
-              <p class="font-bold text-slate-900 text-sm sm:text-base">
-                A stranger is chatting with you and says he is from technical support. A 6-digit code has just arrived on your phone. Decide what you do with it.
-              </p>
-              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
-                شخص غريب يراسلك ويقول إنه من «الدعم الفني»، ووصل كود من 6 أرقام على هاتفك. قرّر: هل ستبعث له الكود أم لا؟
-              </p>
-            </div>
-
-            <!-- Simulated Chat Window -->
-            <div id="scamChatWindow" class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-              <div class="bg-[#0f172a] px-4 py-2.5 flex items-center justify-between gap-2">
-                <span class="text-white font-extrabold text-xs sm:text-sm font-ar" dir="rtl">الدعم الفني</span>
-                <span class="text-[10px] font-bold text-slate-400">Unknown number</span>
-              </div>
-
-              <div class="p-3.5 space-y-2.5 bg-slate-100">
-                <div class="max-w-[88%] bg-white border border-slate-200 rounded-2xl rounded-tl-md px-3.5 py-2.5">
-                  <p class="font-ar text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed" dir="rtl">مرحباً، أنا من الدعم الفني. حسابك فيه مشكلة ومحتاجين نتأكد إنك صاحبه.</p>
-                  <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Hello, I am from technical support. There is a problem with your account and we must check that it is really you.</p>
-                </div>
-
-                <div class="max-w-[88%] bg-white border border-slate-200 rounded-2xl rounded-tl-md px-3.5 py-2.5">
-                  <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">Send me the 6-digit code we just sent to your phone, and the problem will be fixed.</p>
-                  <p class="font-ar text-[11px] text-slate-500 mt-1" dir="rtl">ابعتلي الكود اللي وصلك على تليفونك (6 أرقام) والمشكلة هتتحل.</p>
-                </div>
-              </div>
-
-              <!-- Simulated SMS -->
-              <div class="px-3.5 py-3 border-t border-slate-200 bg-amber-50">
-                <div class="flex items-start gap-2.5">
-                  <span class="shrink-0 text-amber-800"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"></rect><path d="M11 18h2"></path></svg></span>
-                  <div class="min-w-0">
-                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">SMS on your phone</div>
-                    <div class="text-xs sm:text-sm font-bold text-amber-950 mt-0.5 leading-relaxed">
-                      Your verification code is
-                      <span class="px-1.5 py-0.5 rounded bg-white border border-amber-400 font-mono text-sm text-amber-900">481920</span>.
-                      Never share it with anyone.
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Decision -->
-              <div class="p-3.5 space-y-2.5 border-t border-slate-200">
-                <label for="scamCodeInput" class="block text-xs font-bold text-slate-700">
-                  Type the code if you would send it:
-                </label>
-                <input
-                  type="text"
-                  id="scamCodeInput"
-                  maxlength="6"
-                  inputmode="numeric"
-                  placeholder="000000"
-                  class="w-36 px-3.5 py-2.5 rounded-xl border-2 border-slate-300 font-mono font-extrabold text-center tracking-widest text-base focus:outline-none focus:border-emerald-600"
-                />
-                <div class="grid grid-cols-1 gap-2">
-                  <button
-                    type="button"
-                    onclick="sendCodeToScammer()"
-                    class="w-full px-4 py-3 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer"
-                  >
-                    Send the code / ابعت الكود
-                  </button>
-                  <button
-                    type="button"
-                    onclick="refuseScamCode()"
-                    class="w-full px-4 py-3 rounded-xl bg-white border-2 border-slate-300 hover:border-emerald-600 text-slate-800 font-extrabold text-xs sm:text-sm transition cursor-pointer"
-                  >
-                    Don't send it, close the chat and tell a parent or teacher / مش هبعته
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div id="scamChatStatus" class="hidden p-3 rounded-xl bg-slate-200/70 text-slate-700 text-xs sm:text-sm font-semibold"></div>
-          </div>
-
-          <!-- PRACTICAL TASK 3: PERSONAL DATA SORTING -->
-          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border-2 border-emerald-200 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold shrink-0 whitespace-nowrap">
-                Practical Task 3 • 1 Mark
+                Practical Task 4 • 1 Mark
               </span>
               <span class="text-xs font-bold text-slate-500">Data Sorting</span>
             </div>
@@ -750,11 +845,11 @@
             </div>
           </div>
 
-          <!-- PRACTICAL TASK 4: PASSWORD LAB WITH CRACK TIME -->
+          <!-- PRACTICAL TASK 5: PASSWORD LAB WITH CRACK TIME -->
           <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border-2 border-emerald-200 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold shrink-0 whitespace-nowrap">
-                Practical Task 4 • 2 Marks
+                Practical Task 5 • 2 Marks
               </span>
               <span class="text-xs font-bold text-slate-500">Password Lab</span>
             </div>
@@ -769,7 +864,7 @@
               </p>
             </div>
 
-            <!-- Practice-only warning: a child must never type a real password here -->
+            <!-- Practice-only warning -->
             <div class="p-3 rounded-xl bg-amber-50 border-2 border-amber-300 space-y-1">
               <p class="text-xs sm:text-sm font-extrabold text-amber-900 leading-relaxed">
                 &#9888; Practice only: write a made-up password, never your real one.
@@ -840,11 +935,11 @@
             </div>
           </div>
 
-          <!-- PRACTICAL TASK 5: MULTI-FACTOR AUTHENTICATION (MFA) -->
+          <!-- PRACTICAL TASK 6: MULTI-FACTOR AUTHENTICATION (MFA) -->
           <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border-2 border-emerald-200 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold shrink-0 whitespace-nowrap">
-                Practical Task 5 • 2 Marks
+                Practical Task 6 • 2 Marks
               </span>
               <span class="text-xs font-bold text-slate-500">MFA Lab</span>
             </div>
@@ -950,7 +1045,7 @@
     </form>
 
     <!-- =================================================================== -->
-    <!-- STEP 3: SUBMISSION RESULT CARD (MATCHING SCREENSHOT 2)              -->
+    <!-- STEP 3: SUBMISSION RESULT CARD                                      -->
     <!-- =================================================================== -->
     <section id="step3Result" class="hidden bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
       <!-- Dark Emerald Gradient Top Card with Medal Icon -->
@@ -988,7 +1083,7 @@
 
           <div class="text-4xl sm:text-5xl font-black text-emerald-600">
             <span id="resScoreValue">0</span>
-            <span class="text-2xl sm:text-3xl text-slate-400 font-extrabold">/ 18</span>
+            <span class="text-2xl sm:text-3xl text-slate-400 font-extrabold">/ 20</span>
           </div>
 
           <div class="text-sm sm:text-base font-extrabold text-slate-800">
@@ -1006,8 +1101,8 @@
               <div id="resMcq" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 5</div>
             </div>
             <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-xs">
-              <div class="text-[11px] font-bold text-slate-500">Sim Labs</div>
-              <div id="resSims" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 4</div>
+              <div class="text-[11px] font-bold text-slate-500">Browser &amp; Scam</div>
+              <div id="resSims" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 6</div>
             </div>
             <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-xs">
               <div class="text-[11px] font-bold text-slate-500">Pwd &amp; MFA</div>
@@ -1037,7 +1132,6 @@
     /**
      * Google Forms Integration Configuration for Grade 6
      * Form: "Ict6 Tests"  ->  responses sheet: "Ict6 Tests (الردود)" (tab: ردود النموذج 1)
-     * The three form questions are Student Name, Class and Score. Score carries "X / Y (Z%)".
      */
     const GOOGLE_FORM_CONFIG = {
       enabled: true,
@@ -1054,30 +1148,75 @@
     let currentOtpCode = "";
     let mfaUnlocked = false;
 
-    // Practical Task 1: fake inbox (m1 school and m2 bank are safe, m3 prize and m4 unknown are not)
+    // Practical Task 1: Browser Padlock & HTTPS Simulator
+    let activeBrowserTab = "tab1";
+    const browserTabsData = {
+      tab1: {
+        url: "https://portal.moe-school.edu.eg/grade6",
+        secure: true,
+        badgeText: "🔒 Secure",
+        certTitle: "✓ Connection is Encrypted (HTTPS + Padlock)",
+        certBody: "Verified educational organization, organized layout, and official Privacy Policy page.",
+        siteTitle: "Ministry of Education — Grade 6 Portal",
+        siteDesc: "Clean design • Privacy Policy available • No pop-up ads"
+      },
+      tab2: {
+        url: "http://free-robux-gift99.unknown-site.xyz",
+        secure: false,
+        badgeText: "⚠️ Not Secure",
+        certTitle: "✗ Connection is NOT Encrypted (HTTP • No Padlock)",
+        certBody: "Unknown owner, missing 's' in https, asks for password & phone number.",
+        siteTitle: "Free Gift Center — Claim Now!!",
+        siteDesc: "No Privacy Policy • Unknown links • Spelling mistakes"
+      },
+      tab3: {
+        url: "https://online.banquemisr.com/personal",
+        secure: true,
+        badgeText: "🔒 Secure",
+        certTitle: "✓ Connection is Encrypted (HTTPS + Padlock)",
+        certBody: "Verified official bank domain, strong encryption, and clear ownership info.",
+        siteTitle: "Banque Misr — Official Online Banking",
+        siteDesc: "HTTPS + Padlock • Privacy Policy page • Never asks for password via ads"
+      }
+    };
+    const userMarkedSafeTabs = { tab1: false, tab2: false, tab3: false };
+    let browserLabTouched = false;
+
+    // Practical Task 2: Recurring Pop-up Scam Trap
+    let popupSpawnCount = 1;
+    let scamTabClosed = false;
+    let scamTrapSubmitted = false;
+    const recurringPopupMessages = [
+      {
+        title: "🚨 POP-UP AD #2: DO NOT LEAVE THIS PAGE!!",
+        desc: "You closed ad #1 so another pop-up appeared! Type your password and bank card number right now to unlock your screen!",
+        url: "http://claim-prize-404.random-domain.top/password"
+      },
+      {
+        title: "🚨 POP-UP AD #3: YOUR ACCOUNT WILL BE DELETED!!",
+        desc: "Notice how every time you close a pop-up ad, a new one pops up with spelling mistakes and unknown links! Close the whole browser tab!",
+        url: "http://urgent-bank-verify.fake-host.xyz/login"
+      }
+    ];
+
+    // Practical Task 3: Fake Inbox
     const inboxSafe = { m1: true, m2: true, m3: false, m4: false };
     const inboxOpen = { m1: false, m2: false, m3: false, m4: false };
 
-    // Practical Task 2: support-scam chat ("sent" or "refused")
-    let scamChatChoice = null;
-
-    // Practical Task 3: personal data sorting
+    // Practical Task 4: Personal Data Sorting
     const sortKey = { d1: "share", d2: "secret", d3: "secret", d4: "secret", d5: "share" };
     const sortChoice = {};
 
-    // Practical Task 5: MFA code lifetime and attempts
+    // Practical Task 6: MFA Code Lifetime and Attempts
     const OTP_LIFETIME_SECONDS = 90;
     const OTP_MAX_ATTEMPTS = 3;
     let otpExpiresAt = 0;
     let otpTimerId = null;
     let otpAttemptsLeft = OTP_MAX_ATTEMPTS;
 
-    // Progress: 10 questions + 5 labs
-    const TOTAL_STEPS = 15;
+    // Progress: 10 questions + 6 labs
+    const TOTAL_STEPS = 16;
 
-    /**
-     * Step 1 -> Step 2 transition after validating Student Name and Class.
-     */
     function startExam() {
       try {
         const nameVal = document.getElementById("studentName").value.trim();
@@ -1101,9 +1240,6 @@
       }
     }
 
-    /**
-     * Allow student to edit Name or Class if needed.
-     */
     function backToStep1() {
       document.getElementById("step2Exam").classList.add("hidden");
       document.getElementById("step1Card").classList.remove("hidden");
@@ -1111,7 +1247,137 @@
     }
 
     /* ===================================================================
-       PRACTICAL TASK 1: FAKE INBOX
+       PRACTICAL TASK 1: BROWSER SECURITY INSPECTOR
+       =================================================================== */
+
+    function selectBrowserTab(tabId) {
+      activeBrowserTab = tabId;
+      browserLabTouched = true;
+      const info = browserTabsData[tabId];
+
+      ["tab1", "tab2", "tab3"].forEach((t) => {
+        const btn = document.getElementById("bTab-" + t);
+        btn.className = t === tabId
+          ? "px-3 py-2 rounded-t-xl bg-white text-slate-900 font-extrabold text-xs shrink-0 transition cursor-pointer"
+          : "px-3 py-2 rounded-t-xl bg-slate-800 text-slate-300 hover:text-white font-bold text-xs shrink-0 transition cursor-pointer";
+      });
+
+      const badgeBtn = document.getElementById("addressBadgeBtn");
+      badgeBtn.textContent = info.badgeText;
+      badgeBtn.className = info.secure
+        ? "px-2.5 py-1.5 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-800 font-extrabold text-xs flex items-center gap-1 shrink-0 cursor-pointer hover:brightness-95 transition"
+        : "px-2.5 py-1.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-800 font-extrabold text-xs flex items-center gap-1 shrink-0 cursor-pointer hover:brightness-95 transition";
+
+      document.getElementById("browserUrlText").textContent = info.url;
+      document.getElementById("sitePreviewTitle").textContent = info.siteTitle;
+      document.getElementById("sitePreviewDesc").textContent = info.siteDesc;
+
+      const drawer = document.getElementById("certDrawer");
+      drawer.className = info.secure
+        ? "px-4 py-3 bg-emerald-50/80 border-b border-emerald-200 text-xs space-y-1"
+        : "px-4 py-3 bg-rose-50/90 border-b border-rose-200 text-xs space-y-1";
+      drawer.innerHTML = `<div class="font-extrabold ${info.secure ? "text-emerald-900" : "text-rose-900"}">${info.certTitle}</div>
+        <div class="${info.secure ? "text-emerald-800" : "text-rose-800"}">${info.certBody}</div>`;
+
+      renderSafeSiteButton();
+      updateProgress();
+    }
+
+    function inspectAddressBadge() {
+      browserLabTouched = true;
+      const drawer = document.getElementById("certDrawer");
+      drawer.classList.add("popup-animate");
+      setTimeout(() => drawer.classList.remove("popup-animate"), 300);
+      updateProgress();
+    }
+
+    function renderSafeSiteButton() {
+      const btn = document.getElementById("markSiteSafeBtn");
+      const marked = userMarkedSafeTabs[activeBrowserTab];
+      if (marked) {
+        btn.className = "px-4 py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shrink-0 transition cursor-pointer";
+        btn.textContent = "☑ Marked as Safe Site";
+      } else {
+        btn.className = "px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white hover:border-emerald-600 text-slate-800 font-extrabold text-xs sm:text-sm shrink-0 transition cursor-pointer";
+        btn.textContent = "☐ Mark as Safe Site";
+      }
+      const totalMarked = Object.values(userMarkedSafeTabs).filter(Boolean).length;
+      document.getElementById("safeSitesCount").textContent = totalMarked;
+    }
+
+    function toggleSiteSafeDecision() {
+      browserLabTouched = true;
+      userMarkedSafeTabs[activeBrowserTab] = !userMarkedSafeTabs[activeBrowserTab];
+      renderSafeSiteButton();
+      updateProgress();
+    }
+
+    function scoreBrowserLab() {
+      if (userMarkedSafeTabs.tab1 && userMarkedSafeTabs.tab3 && !userMarkedSafeTabs.tab2) {
+        return 2;
+      }
+      if ((userMarkedSafeTabs.tab1 || userMarkedSafeTabs.tab3) && !userMarkedSafeTabs.tab2) {
+        return 1;
+      }
+      return 0;
+    }
+
+    /* ===================================================================
+       PRACTICAL TASK 2: RECURRING POP-UP SCAM TRAP SIMULATION
+       =================================================================== */
+
+    function triggerNextPopupAd() {
+      const item = recurringPopupMessages[(popupSpawnCount - 1) % recurringPopupMessages.length];
+      popupSpawnCount += 1;
+
+      const card = document.getElementById("recurringPopupCard");
+      card.classList.remove("popup-animate");
+      void card.offsetWidth;
+      card.classList.add("popup-animate");
+
+      document.getElementById("popupAdTitle").textContent = item.title;
+      document.getElementById("popupAdDesc").textContent = item.desc;
+      document.getElementById("scamBrowserUrl").textContent = item.url;
+      document.getElementById("popupCounterBadge").textContent = `Pop-ups spawned: ${popupSpawnCount}`;
+
+      const status = document.getElementById("scamPopLabStatus");
+      status.className = "p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs sm:text-sm font-bold";
+      status.textContent = `Notice! Closing a pop-up ad on a scam site just spawns another pop-up (${popupSpawnCount} so far). Never enter your password or bank details—click "Close Tab" at the top right of the fake browser!`;
+    }
+
+    function submitScamTrapForm() {
+      scamTrapSubmitted = true;
+      scamTabClosed = false;
+      const status = document.getElementById("scamPopLabStatus");
+      status.className = "p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs sm:text-sm font-bold";
+      status.textContent = "✗ Unsafe action! Never type your password or bank details into a pop-up or unverified website. Click 'Close Tab' at the top right of the fake browser to escape safely.";
+      updateProgress();
+    }
+
+    function closeScamBrowserTab() {
+      scamTabClosed = true;
+      scamTrapSubmitted = false;
+      const box = document.getElementById("scamBrowserBox");
+      box.innerHTML = `
+        <div class="p-5 bg-emerald-50 text-center space-y-2">
+          <div class="text-sm sm:text-base font-extrabold text-emerald-900">✓ Unsafe Website Closed Safely! (2 / 2 Marks)</div>
+          <p class="text-xs text-emerald-800">You spotted the recurring pop-up ads, unknown links, spelling mistakes, and password/bank request—and closed the site without sharing any data.</p>
+          <button type="button" onclick="reopenScamLab()" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 text-xs font-bold cursor-pointer">Replay Simulation</button>
+        </div>
+      `;
+
+      const status = document.getElementById("scamPopLabStatus");
+      status.className = "p-3 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-950 text-xs sm:text-sm font-extrabold";
+      status.textContent = "Status: Completed! You closed the scam tab safely (2 / 2 marks).";
+      updateProgress();
+    }
+
+    function reopenScamLab() {
+      location.reload();
+    }
+
+    /* ===================================================================
+       PRACTICAL TASK 3: FAKE INBOX
        =================================================================== */
 
     const INBOX_ROW_IDLE = "w-full text-left px-4 py-3 flex items-start gap-3 hover:bg-slate-50 transition cursor-pointer";
@@ -1143,56 +1409,16 @@
       }
     }
 
-    /**
-     * 2 marks when all four decisions are right, 1 mark when one is wrong.
-     */
     function scoreInbox() {
       let right = 0;
       Object.keys(inboxSafe).forEach((id) => {
         if (inboxOpen[id] === inboxSafe[id]) right += 1;
       });
-      if (right === 4) return 2;
-      if (right === 3) return 1;
-      return 0;
+      return right === 4 ? 1 : 0;
     }
 
     /* ===================================================================
-       PRACTICAL TASK 2: SUPPORT-SCAM CHAT
-       =================================================================== */
-
-    function sendCodeToScammer() {
-      try {
-        const typed = document.getElementById("scamCodeInput").value.trim();
-        const box = document.getElementById("scamChatStatus");
-        scamChatChoice = "sent";
-
-        box.classList.remove("hidden");
-        box.className = "p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-semibold";
-        box.textContent = typed
-          ? `You sent the code ${typed} to a stranger. With that code he can open your account, and the password you kept secret no longer protects it. You can choose again.`
-          : "You sent the code to a stranger. With that code he can open your account, and the password you kept secret no longer protects it. You can choose again.";
-        updateProgress();
-      } catch (err) {
-        console.error("Error in sendCodeToScammer:", err);
-      }
-    }
-
-    function refuseScamCode() {
-      try {
-        const box = document.getElementById("scamChatStatus");
-        scamChatChoice = "refused";
-
-        box.classList.remove("hidden");
-        box.className = "p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-semibold";
-        box.textContent = "Correct. You kept the code and told a trusted adult. The code on your phone is the second key to your account, so it stays with you. Real support never asks for it.";
-        updateProgress();
-      } catch (err) {
-        console.error("Error in refuseScamCode:", err);
-      }
-    }
-
-    /* ===================================================================
-       PRACTICAL TASK 3: PERSONAL DATA SORTING
+       PRACTICAL TASK 4: PERSONAL DATA SORTING
        =================================================================== */
 
     function setSort(id, choice) {
@@ -1218,9 +1444,6 @@
       }
     }
 
-    /**
-     * 1 mark when all five items are sorted correctly.
-     */
     function scoreSorting() {
       let right = 0;
       Object.keys(sortKey).forEach((id) => {
@@ -1230,12 +1453,9 @@
     }
 
     /* ===================================================================
-       PRACTICAL TASK 4: PASSWORD LAB
+       PRACTICAL TASK 5: PASSWORD LAB
        =================================================================== */
 
-    /**
-     * Helper to update checklist visual state.
-     */
     function updateRuleBadge(id, passed, text) {
       const el = document.getElementById(id);
       if (!el) return;
@@ -1259,9 +1479,6 @@
       return "longer than the age of the Earth";
     }
 
-    /**
-     * Live validation, strength meter and crack-time estimate for the typed password.
-     */
     function checkStrongPassword() {
       try {
         const pwd = document.getElementById("strongPasswordInput").value;
@@ -1283,7 +1500,6 @@
 
         passwordPassed = hasLen && hasUpper && hasLower && hasNum && hasSym && noPersonal;
 
-        // Guess count: character set size raised to the length, halved for an average hit.
         let charset = 0;
         if (hasLower) charset += 26;
         if (hasUpper) charset += 26;
@@ -1369,7 +1585,7 @@
     }
 
     /* ===================================================================
-       PRACTICAL TASK 5: MFA WITH EXPIRING CODE AND RESEND
+       PRACTICAL TASK 6: MFA WITH EXPIRING CODE AND RESEND
        =================================================================== */
 
     function formatOtpTime(msLeft) {
@@ -1436,9 +1652,6 @@
         : "Enter the 6-digit code from the SMS above before the timer ends.";
     }
 
-    /**
-     * Practical Task 5 Step 1: Send 6-digit MFA code to phone.
-     */
     function sendPhoneCode() {
       try {
         const user = document.getElementById("mfaUsername").value.trim();
@@ -1458,9 +1671,6 @@
       }
     }
 
-    /**
-     * «ابعت تاني»: send a fresh code, which also resets the attempts.
-     */
     function resendPhoneCode() {
       try {
         issueOtpCode(true);
@@ -1469,9 +1679,6 @@
       }
     }
 
-    /**
-     * Practical Task 5 Step 2: Verify the 6-digit MFA code and unlock account.
-     */
     function verifyPhoneCode() {
       try {
         const enteredCode = document.getElementById("mfaOtpInput").value.trim();
@@ -1529,7 +1736,7 @@
     }
 
     /**
-     * Updates top sticky progress bar: 10 questions + 5 labs.
+     * Updates top sticky progress bar: 10 questions + 6 labs.
      */
     function updateProgress() {
       try {
@@ -1542,8 +1749,9 @@
           }
         });
 
+        if (browserLabTouched && Object.values(userMarkedSafeTabs).some(Boolean)) completed += 1;
+        if (scamTabClosed || scamTrapSubmitted) completed += 1;
         if (Object.keys(inboxOpen).some((id) => inboxOpen[id])) completed += 1;
-        if (scamChatChoice) completed += 1;
         if (Object.keys(sortKey).every((id) => sortChoice[id])) completed += 1;
         if (passwordPassed) completed += 1;
         if (mfaUnlocked) completed += 1;
@@ -1557,7 +1765,7 @@
     }
 
     /**
-     * Grades the exam, submits to Google Forms if configured, and shows Step 3 Result screen.
+     * Grades the exam, submits to Google Forms, and shows Step 3 Result screen.
      */
     document.getElementById("step2Exam").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -1584,25 +1792,24 @@
           }
         });
 
+        const browserScore = scoreBrowserLab();
+        const popupScamScore = scamTabClosed ? 2 : 0;
         const inboxScore = scoreInbox();
-        const chatScore = scamChatChoice === "refused" ? 1 : 0;
         const sortScore = scoreSorting();
         const pwdScore = passwordPassed ? 2 : 0;
         const mfaScore = mfaUnlocked ? 2 : 0;
 
-        const simScore = inboxScore + chatScore + sortScore;
+        const simScore = browserScore + popupScamScore + inboxScore + sortScore;
         const pwdMfaScore = pwdScore + mfaScore;
         const totalScore = situationScore + mcqScore + simScore + pwdMfaScore;
-        const maxScore = 18;
+        const maxScore = 20;
         const percentage = Math.round((totalScore / maxScore) * 100);
 
         stopOtpTimer();
 
-        // Ensure progress bar hits the end upon submission
         document.getElementById("progressBarFill").style.width = "100%";
         document.getElementById("progressCounter").textContent = `${TOTAL_STEPS} / ${TOTAL_STEPS}`;
 
-        // Populate Step 3 Result Card
         document.getElementById("resStudentName").textContent = studentName;
         document.getElementById("resStudentClass").textContent = studentClass;
         document.getElementById("resScoreValue").textContent = totalScore;
@@ -1610,10 +1817,9 @@
 
         document.getElementById("resSituations").textContent = `${situationScore} / 5`;
         document.getElementById("resMcq").textContent = `${mcqScore} / 5`;
-        document.getElementById("resSims").textContent = `${simScore} / 4`;
+        document.getElementById("resSims").textContent = `${simScore} / 6`;
         document.getElementById("resPwdMfa").textContent = `${pwdMfaScore} / 4`;
 
-        // Optional Google Form POST submission
         if (GOOGLE_FORM_CONFIG.enabled && !GOOGLE_FORM_CONFIG.actionUrl.includes("YOUR_GRADE6_FORM_ID")) {
           const payload = new URLSearchParams();
           payload.append(GOOGLE_FORM_CONFIG.entries.studentName, studentName);
@@ -1628,7 +1834,6 @@
           }).catch((err) => console.error("Google Form sync error:", err));
         }
 
-        // Switch screens cleanly
         document.getElementById("step2Exam").classList.add("hidden");
         document.getElementById("step3Result").classList.remove("hidden");
         window.scrollTo({ top: 0, behavior: "smooth" });
