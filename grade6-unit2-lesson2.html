@@ -509,7 +509,7 @@
                       <span class="block text-xs sm:text-sm font-extrabold text-slate-900">Ashmoun Primary School</span>
                       <span id="inboxMark-m1" class="shrink-0 px-2 py-0.5 rounded-lg bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-extrabold">CLOSED</span>
                     </span>
-                    <span class="block font-mono text-[10px] text-slate-500 break-all">office@ashmoun-school.edu.eg</span>
+                    <span class="block font-mono text-[10px] text-slate-500 break-all">office@ashmoun-school.example</span>
                     <span class="block text-[11px] sm:text-xs font-bold text-slate-700 mt-1">Unit 2 revision sheet is on the portal</span>
                     <span class="block text-[11px] text-slate-500 leading-relaxed mt-0.5">Dear Grade 6, the revision sheet for Unit 2 is ready. Sign in to the portal with the account your teacher gave you.</span>
                   </span>
@@ -528,7 +528,7 @@
                       <span class="block text-xs sm:text-sm font-extrabold text-slate-900">Misr Digital Bank</span>
                       <span id="inboxMark-m2" class="shrink-0 px-2 py-0.5 rounded-lg bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-extrabold">CLOSED</span>
                     </span>
-                    <span class="block font-mono text-[10px] text-slate-500 break-all">alerts@misrdigitalbank.com.eg</span>
+                    <span class="block font-mono text-[10px] text-slate-500 break-all">alerts@misr-bank.example</span>
                     <span class="block text-[11px] sm:text-xs font-bold text-slate-700 mt-1">Your November statement is ready</span>
                     <span class="block text-[11px] text-slate-500 leading-relaxed mt-0.5">Your statement is inside the bank app. We never ask for your password, card number or codes by email.</span>
                   </span>
@@ -769,6 +769,16 @@
               </p>
             </div>
 
+            <!-- Practice-only warning: a child must never type a real password here -->
+            <div class="p-3 rounded-xl bg-amber-50 border-2 border-amber-300 space-y-1">
+              <p class="text-xs sm:text-sm font-extrabold text-amber-900 leading-relaxed">
+                &#9888; Practice only: write a made-up password, never your real one.
+              </p>
+              <p class="font-ar text-xs sm:text-sm font-extrabold text-amber-900 leading-relaxed" dir="rtl">
+                &#9888; للتدريب فقط: اكتب كلمة مرور وهمية من تأليفك، ولا تكتب كلمة مرورك الحقيقية أبداً.
+              </p>
+            </div>
+
             <input
               type="text"
               id="strongPasswordInput"
@@ -795,6 +805,9 @@
                 <span class="text-[10px] font-bold text-slate-400">10 billion guesses per second</span>
               </div>
               <div id="pwdCrackTime" class="text-base sm:text-lg font-black text-slate-400">Type a password first</div>
+              <div id="pwdCrackNote" class="hidden text-[11px] sm:text-xs font-bold text-rose-700 leading-relaxed">
+                Cracking tools try names and birth years first, so a password built on them falls in seconds.
+              </div>
               <div id="pwdWhy" class="text-[11px] sm:text-xs font-semibold text-slate-600 leading-relaxed">
                 Why it is weak: nothing typed yet.
               </div>
@@ -1282,6 +1295,7 @@
         const fill = document.getElementById("pwdStrengthFill");
         const label = document.getElementById("pwdStrengthLabel");
         const crackTime = document.getElementById("pwdCrackTime");
+        const crackNote = document.getElementById("pwdCrackNote");
         const why = document.getElementById("pwdWhy");
 
         const fillTone = {
@@ -1302,6 +1316,7 @@
           label.textContent = "—";
           crackTime.className = "text-base sm:text-lg font-black text-slate-400";
           crackTime.textContent = "Type a password first";
+          crackNote.classList.add("hidden");
           why.textContent = "Why it is weak: nothing typed yet.";
         } else {
           let band = "Strong";
@@ -1322,7 +1337,8 @@
           label.className = "text-[11px] font-extrabold " + textTone[tone];
           label.textContent = band;
           crackTime.className = "text-base sm:text-lg font-black " + textTone[tone];
-          crackTime.textContent = hasPersonal ? "less than 1 second" : humanizeCrackTime(seconds);
+          crackTime.textContent = hasPersonal ? "seconds" : humanizeCrackTime(seconds);
+          crackNote.classList.toggle("hidden", !hasPersonal);
 
           const reasons = [];
           if (!hasLen) reasons.push(`it is only ${pwd.length} character${pwd.length === 1 ? "" : "s"} long and 8 is the minimum`);
@@ -1330,7 +1346,7 @@
           if (!hasLower) reasons.push("it has no small letter");
           if (!hasNum) reasons.push("it has no number");
           if (!hasSym) reasons.push("it has no symbol");
-          if (hasPersonal) reasons.push("it contains a name, the word password, or a birth year, and a cracking program tries those first");
+          if (hasPersonal) reasons.push("it contains a name, the word password, or a birth year, which cracking tools try first");
 
           why.textContent = reasons.length
             ? "Why it is weak: " + reasons.join("; ") + "."
