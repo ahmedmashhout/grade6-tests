@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Primary 6 • First Term • Lesson 2 | Future Technology Interactive Exam</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -51,7 +52,8 @@
     .arFloorZone{position:absolute;left:0;right:0;bottom:0;height:46%;border-top:2px dashed #34d39999;pointer-events:none;z-index:2}
     .arModel{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;z-index:4;filter:drop-shadow(0 12px 10px #0005);text-align:center}
     .arModel.dragging{cursor:grabbing;filter:drop-shadow(0 18px 14px #0006)}
-    .arModel svg{width:92px;height:74px;display:block}
+    .arModel svg,.arModel img,#arModel img{width:92px;height:74px;display:block;object-fit:contain;-webkit-user-drag:none;pointer-events:none}
+    .arModel::before,.arTray #arModel::before{content:"";position:absolute;left:6px;right:6px;bottom:13px;height:12px;border-radius:50%;background:radial-gradient(#000a,transparent 70%);z-index:-1}
     .arModel i{font-style:normal;font-size:9px;font-weight:800;color:#052e16;background:#34d399;border-radius:6px;padding:0 5px;margin-top:1px}
     .arModel.locked{cursor:default;filter:drop-shadow(0 10px 8px #0007)}
     .arTray{position:relative;height:78px;border:2px dashed #34d399;border-radius:14px;background:#052e2b;display:flex;align-items:center;justify-content:center;gap:8px;color:#6ee7b7;font-weight:800;font-size:12px;touch-action:none}
@@ -1150,6 +1152,76 @@
       }));
     })();
 
+    /* ---------------- Realistic 3D dinosaur (three.js, pre-rendered turntable) ---------------- */
+
+    const DINO = { frames: [], n: 18, i: 0, ok: false };
+    function dinoBuild() {
+      try {
+        if (typeof THREE === "undefined") return;
+        const W = 240, H = 192;
+        const R = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
+        R.setSize(W, H); R.setPixelRatio(1); R.setClearColor(0x000000, 0);
+        const c = document.createElement("canvas"); c.width = c.height = 256;
+        const g = c.getContext("2d");
+        g.fillStyle = "#5f9e3d"; g.fillRect(0, 0, 256, 256);
+        for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+          g.fillStyle = "hsl(" + (92 + Math.random() * 22) + ",45%," + (38 + Math.random() * 28) + "%)";
+          g.beginPath(); g.ellipse((x + (y % 2) * 0.5) * 16 + 8, y * 16 + 8, 7.5, 7.5, 0, 0, 7); g.fill();
+        }
+        g.fillStyle = "rgba(40,80,25,.35)"; for (let i = 0; i < 7; i++) g.fillRect(0, i * 40 + 10, 256, 12);
+        const tex = new THREE.CanvasTexture(c); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(3, 2);
+        const M = (o) => new THREE.MeshStandardMaterial(o);
+        const skin = M({ map: tex, bumpMap: tex, bumpScale: 0.8, roughness: 0.8, metalness: 0 });
+        const belly = M({ color: 0xd8cf8a, roughness: 0.9 }), dark = M({ color: 0x2d4a1f, roughness: 0.8 });
+        const spike = M({ color: 0xe07b2a, roughness: 0.6 }), claw = M({ color: 0xf2ead0, roughness: 0.5 });
+        const white = new THREE.MeshBasicMaterial({ color: 0xfff6d0 }), black = new THREE.MeshBasicMaterial({ color: 0x111111 });
+        const S = new THREE.Scene(), P = new THREE.Group(), G = new THREE.Group();
+        G.position.x = 0.5; P.add(G); S.add(P);
+        const ell = (rx, ry, rz, x, y, z, m) => { const o = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), m || skin); o.scale.set(rx, ry, rz); o.position.set(x, y, z); G.add(o); };
+        const cyl = (r1, r2, hh, x, y, z, rz) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, hh, 16), skin); o.position.set(x, y, z); o.rotation.z = rz; G.add(o); };
+        const cone = (r, hh, x, y, z, rx, rz, m) => { const o = new THREE.Mesh(new THREE.ConeGeometry(r, hh, 10), m); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); G.add(o); };
+        ell(1.6, 1.05, 1, 0, 2.2, 0); ell(1.45, 0.75, 0.88, 0.05, 1.85, 0, belly);
+        for (let k = 0; k <= 4; k++) { const t = k / 4, r = 0.62 - 0.2 * t; ell(r * 1.1, r, r, 1.2 + t, 2.5 + 1.2 * t, 0); }
+        ell(0.85, 0.5, 0.52, 2.45, 3.95, 0); ell(0.75, 0.34, 0.4, 3.1, 3.85, 0); ell(0.85, 0.17, 0.33, 2.95, 3.52, 0, dark);
+        for (let k = 0; k <= 8; k++) { const t = k / 8, r = 0.85 * (1 - t) + 0.08; ell(r * 1.3, r, r, -1.3 - t * 3.4, 2.1 - t, Math.sin(t * 3) * 0.35); if (k > 0 && k < 8) cone(0.12 * (1 - t) + 0.04, 0.4 * (1 - t) + 0.12, -1.3 - t * 3.4, 2.1 - t + r + 0.1, Math.sin(t * 3) * 0.35, 0, 0.2, spike); }
+        [-1, 1].forEach((s) => {
+          ell(0.14, 0.14, 0.12, 2.65, 4.12, s * 0.42, white); ell(0.07, 0.07, 0.06, 2.74, 4.12, s * 0.5, black);
+          ell(0.25, 0.07, 0.17, 2.65, 4.28, s * 0.4, dark); ell(0.05, 0.05, 0.05, 3.7, 3.95, s * 0.15, black);
+          for (let x = 2.8; x < 3.6; x += 0.2) cone(0.045, 0.14, x, 3.66, s * 0.3, Math.PI, 0, claw);
+          ell(0.75, 1.0, 0.55, -0.4, 1.45, s * 0.8); cyl(0.18, 0.26, 0.95, -0.7, 0.62, s * 0.8, 0.3); ell(0.55, 0.14, 0.3, -0.45, 0.14, s * 0.8);
+          for (let k = -1; k <= 1; k++) cone(0.07, 0.3, -0.05, 0.12, s * 0.8 + k * 0.18, 0, -Math.PI / 2, claw);
+          cyl(0.1, 0.13, 0.7, 1.45, 1.35, s * 0.78, -0.9); cone(0.04, 0.2, 1.75, 1.1, s * 0.78, 0, -1.6, claw);
+        });
+        [-1.2, -0.6, 0, 0.6, 1.1].forEach((x) => cone(0.2, 0.55, x, 2.2 + 1.05 * Math.sqrt(1 - Math.pow(x / 1.6, 2)) + 0.3, 0, 0, 0.15, spike));
+        for (let k = 1; k <= 3; k++) { const t = k / 4; cone(0.16, 0.45, 1.2 + t - 0.1, 2.5 + 1.2 * t + 0.6 * (0.62 - 0.2 * t) + 0.3, 0, 0, 0.5, spike); }
+        S.add(new THREE.HemisphereLight(0xffffff, 0x6b5a40, 0.9));
+        const d1 = new THREE.DirectionalLight(0xffffff, 1.0); d1.position.set(5, 8, 6); S.add(d1);
+        const d2 = new THREE.DirectionalLight(0x9ec5ff, 0.5); d2.position.set(-5, 3, -6); S.add(d2);
+        const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
+        cam.position.set(0, 4.2, 13.5); cam.lookAt(0, 2.1, 0);
+        for (let i = 0; i < DINO.n; i++) {
+          P.rotation.y = -0.55 + i * (Math.PI * 2 / DINO.n);
+          R.render(S, cam);
+          DINO.frames.push(R.domElement.toDataURL("image/png"));
+        }
+        R.dispose();
+        DINO.ok = true;
+        document.querySelectorAll("#arModel svg").forEach((s) => {
+          const im = new Image(); im.className = "dino"; im.alt = "3D dinosaur"; im.draggable = false; im.src = DINO.frames[0]; s.replaceWith(im);
+        });
+      } catch (err) { console.error("dinoBuild:", err); }
+    }
+    function dinoShow(i) {
+      DINO.i = ((i % DINO.n) + DINO.n) % DINO.n;
+      const im = $("arModel").querySelector("img.dino");
+      if (im) im.src = DINO.frames[DINO.i];
+    }
+    let dRot = null;
+    function dinoRotStart(e) { if (!DINO.ok) return; e.preventDefault(); dRot = { x: e.clientX, i: DINO.i }; }
+    document.addEventListener("pointermove", (e) => { if (dRot) dinoShow(dRot.i + Math.round((e.clientX - dRot.x) / 14)); });
+    document.addEventListener("pointerup", () => { dRot = null; });
+    dinoBuild();
+
     /* ---------------- Part 4: AR lab ---------------- */
 
     let arCamera = false, arPlaced = false, arLocked = false, arScale = 100, arStream = null, arInBand = false;
@@ -1219,7 +1291,8 @@
       };
 
       model.addEventListener("pointerdown", (e) => {
-        if (arPlaced || arLocked) return;
+        if (arLocked) return;
+        if (arPlaced) { dinoRotStart(e); return; }
         e.preventDefault();
         ghost = model.cloneNode(true);
         ghost.style.cssText = "position:fixed;z-index:99;pointer-events:none;left:" + (e.clientX - 28) + "px;top:" + (e.clientY - 40) + "px;width:64px;filter:drop-shadow(0 10px 8px #0006)";
@@ -1261,7 +1334,7 @@
         $("arHint").style.display = "none";
         $("arLockBtn").disabled = false;
         arResize(arScale);
-        note("arStatus", "✓ النموذج على الأرض. ظبط الحجم من الشريط لحد ما يبان طبيعي، وبعدها اضغط «ثبّت».", true);
+        note("arStatus", "✓ النموذج على الأرض. ظبط الحجم من الشريط لحد ما يبان طبيعي، وبعدها اضغط «ثبّت». ولفّه بإصبعك تشوفه من كل الجهات (3D).", true);
       });
     })();
 
