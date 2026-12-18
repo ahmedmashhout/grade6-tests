@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primary 6 • First Term • Lesson 2 | Future Technology Interactive Exam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: "Cairo", "Inter", system-ui, -apple-system, sans-serif; background-color: #0b1320; }
+    .font-ar { font-family: "Cairo", "Inter", sans-serif; }
+    .en { font-family: "Inter", "Cairo", sans-serif; direction: ltr; text-align: left; }
+    @keyframes popBounce { 0% { transform: scale(0.92) translateY(6px); opacity: 0.4; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+    .popup-animate { animation: popBounce 0.25s ease-out; }
+    label:has(input[type=radio]:checked){border-color:#059669;background:#ecfdf5;box-shadow:0 0 0 2px #05966933}
+    button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #34d399;outline-offset:2px}
+    .pulse{animation:pulse2 1.2s infinite}
+    @keyframes pulse2{50%{box-shadow:0 0 0 6px #fbbf2466}}
+    /* ---- VR ---- */
+    .vrStage{position:relative;height:250px;overflow:hidden;border-radius:14px;background:#0b1f4d;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+    .vrStage.grabbing{cursor:grabbing}
+    .vrSky{position:absolute;inset:0;background:linear-gradient(#0b1f4d 0%,#1e3a8a 38%,#2563eb 62%,#38bdf8 84%,#7dd3fc 100%)}
+    .vrGround{position:absolute;left:0;right:0;bottom:0;height:32%;background:linear-gradient(#0f766e,#042f2e)}
+    .vrStrip{position:absolute;top:0;left:0;height:100%;will-change:transform}
+    .vrDecor{position:absolute;bottom:29%;transform:translateX(-50%);opacity:.8}
+    .vrDecor svg{width:38px;height:38px;display:block}
+    .vrObj{position:absolute;bottom:24%;transform:translateX(-50%);width:98px;display:flex;flex-direction:column;align-items:center;gap:1px;border-radius:16px;border:2px solid #ffffff40;background:#0f172ab3;color:#fff;cursor:pointer;padding:6px 2px}
+    .vrObj svg{width:40px;height:40px;display:block}
+    .vrObj.found svg{filter:drop-shadow(0 0 6px #34d399)}
+    .vrObj small{font-size:9px;font-weight:800;line-height:11px;text-align:center;display:block}
+    .vrObj.found{border-color:#34d399;background:#05966999;box-shadow:0 0 0 3px #34d39955}
+    .vrObj.wrong{border-color:#fca5a5;background:#dc262699}
+    .vrCover{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#0b1320e6;color:#fff;text-align:center;padding:14px}
+    /* ---- AR ---- */
+    .arStage{position:relative;height:270px;overflow:hidden;border-radius:14px;background:#0f172a;touch-action:none}
+    .arStage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .arRoom{position:absolute;inset:0;overflow:hidden}
+    .arWall{position:absolute;left:0;right:0;top:0;height:56%;background:linear-gradient(#e2e8f0,#cbd5e1)}
+    .arFloor{position:absolute;left:0;right:0;bottom:0;height:44%;background:linear-gradient(#d6c3a5,#a9855b)}
+    .arWindow{position:absolute;left:8%;top:10%;width:26%;height:34%;background:linear-gradient(#bae6fd,#7dd3fc);border:4px solid #94a3b8;border-radius:6px}
+    .arSofa{position:absolute;right:6%;bottom:34%;width:38%;height:20%;background:#64748b;border-radius:10px 10px 4px 4px;box-shadow:0 6px 0 #475569}
+    .arModel{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;z-index:3;filter:drop-shadow(0 12px 10px #0005);text-align:center}
+    .arModel.dragging{cursor:grabbing;filter:drop-shadow(0 18px 14px #0006)}
+    .arModel svg{width:92px;height:74px;display:block}
+    .arModel i{font-style:normal;font-size:9px;font-weight:800;color:#052e16;background:#34d399;border-radius:6px;padding:0 5px;margin-top:1px}
+    .arModel i{display:block;font-style:normal;font-size:9px;font-weight:800;color:#fff;background:#0f172acc;border-radius:6px;padding:1px 5px;margin-top:2px}
+    .arTray{position:relative;height:78px;border:2px dashed #34d399;border-radius:14px;background:#052e2b;display:flex;align-items:center;justify-content:center;gap:8px;color:#6ee7b7;font-weight:800;font-size:12px;touch-action:none}
+    /* ---- AI ---- */
+    .aiPhone{max-width:250px;margin:0 auto;border:8px solid #0f172a;border-radius:26px;background:#0f172a;overflow:hidden}
+    .aiScreen{position:relative;height:210px;background:radial-gradient(circle at 50% 30%,#1e293b,#020617);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#e2e8f0;text-align:center;padding:10px}
+    .aiFace{position:relative;width:92px;height:92px;border-radius:50%;border:3px solid #38bdf8aa;display:flex;align-items:center;justify-content:center;font-size:46px;overflow:hidden}
+    .aiScanline{position:absolute;left:-10%;width:120%;height:6px;background:#38bdf8cc;box-shadow:0 0 12px #38bdf8;top:-10%;opacity:0}
+    .aiScanline.on{opacity:1;animation:scanmove 1.1s linear infinite}
+    @keyframes scanmove{0%{top:0}100%{top:100%}}
+    .predChip{font-weight:800;font-size:12px;padding:6px 10px;border-radius:10px;background:#ecfdf5;border:1px solid #34d399;color:#065f46;cursor:pointer}
+    .predChip:hover{background:#d1fae5}
+    .lock{opacity:.35;pointer-events:none}
+    @media (prefers-reduced-motion:reduce){.pulse,.popup-animate,.aiScanline.on{animation:none}}
+  </style>
+</head>
+<body class="bg-[#0b1320] text-slate-900 min-h-screen antialiased selection:bg-emerald-500 selection:text-white">
+
+  <div class="sticky top-0 z-50 shadow-xl">
+    <header class="bg-[#0f172a] border-b border-slate-800 px-4 py-3.5 sm:px-6">
+      <div class="max-w-3xl mx-auto flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shrink-0 shadow-lg shadow-emerald-950/50">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M12 2 3 7v10l9 5 9-5V7z"></path><path d="M3 7l9 5 9-5M12 12v10"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="inline-flex items-center px-3 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-500/40 text-emerald-400 text-xs font-bold mb-1">
+                Primary 6 • Lesson 2
+              </div>
+              <h1 class="text-white font-extrabold text-base sm:text-xl leading-snug">
+                Future Technology
+              </h1>
+              <div class="font-ar text-emerald-300 font-bold text-xs sm:text-sm mt-0.5">التكنولوجيا المستقبلية</div>
+            </div>
+          </div>
+          <span class="font-ar text-slate-300 font-bold text-xs sm:text-sm text-left shrink-0">
+            الصف السادس<br class="sm:hidden" /> الابتدائي
+          </span>
+        </div>
+        <div class="flex justify-start">
+          <div class="bg-[#162236] border border-slate-700/80 rounded-xl px-3.5 py-1.5 text-left">
+            <div class="text-[10px] tracking-wider uppercase font-bold text-slate-400">PREPARED BY</div>
+            <div class="text-emerald-400 font-extrabold text-xs sm:text-sm flex items-center justify-start gap-1.5">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle>
+              </svg>
+              <span>Mr Ahmed Mashhout</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="bg-[#131e32] border-b border-slate-800 px-4 py-2.5 sm:px-6">
+      <div class="max-w-3xl mx-auto flex items-center gap-3" dir="ltr">
+        <div class="flex items-center gap-1.5 text-slate-300 text-xs sm:text-sm font-bold shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Progress:</span>
+        </div>
+        <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700/60">
+          <div id="progressBarFill" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div id="progressCounter" class="text-emerald-400 font-extrabold text-xs sm:text-sm shrink-0">0 / 13</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-3xl mx-auto px-3 sm:px-6 py-6 pb-14">
+
+    <section id="step1Card" class="bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-gradient-to-br from-[#0f292e] via-[#0d3b36] to-[#065f46] px-6 py-7 text-white">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">بيانات الطالب <span class="en text-emerald-200 text-lg sm:text-xl font-bold">Student Information</span></h2>
+        <p class="font-ar text-emerald-300 font-semibold text-sm sm:text-base mt-1">مطلوبة لتسجيل الدرجة في الشيت</p>
+        <div class="mt-4 inline-flex items-center px-4 py-1.5 rounded-full bg-emerald-950/70 border border-emerald-400/40 text-emerald-300 font-extrabold text-xs sm:text-sm">
+          Total: 25 Marks
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-6">
+        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-center">
+            <div class="text-xs sm:text-sm font-semibold text-slate-500">اختيار من متعدد<br /><span class="en text-[11px] text-slate-400">Multiple Choice</span></div>
+            <div dir="ltr" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">5 Marks</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-center">
+            <div class="text-xs sm:text-sm font-semibold text-slate-500">صح وخطأ<br /><span class="en text-[11px] text-slate-400">True or False</span></div>
+            <div dir="ltr" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">5 Marks</div>
+          </div>
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 text-center">
+            <div class="text-xs sm:text-sm font-bold text-emerald-800">مهمة الواقع الافتراضي<br /><span class="en text-[11px] text-emerald-600">VR Lab</span></div>
+            <div dir="ltr" class="text-base sm:text-lg font-extrabold text-emerald-700 mt-1">5 Marks</div>
+          </div>
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 text-center">
+            <div class="text-xs sm:text-sm font-bold text-emerald-800">مهمة الواقع المعزز<br /><span class="en text-[11px] text-emerald-600">AR Lab</span></div>
+            <div dir="ltr" class="text-base sm:text-lg font-extrabold text-emerald-700 mt-1">5 Marks</div>
+          </div>
+          <div class="col-span-2 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 text-center">
+            <div class="text-xs sm:text-sm font-bold text-emerald-800">مهمة الذكاء الاصطناعي<br /><span class="en text-[11px] text-emerald-600">AI Lab</span></div>
+            <div dir="ltr" class="text-base sm:text-lg font-extrabold text-emerald-700 mt-1">5 Marks</div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="studentName" class="block text-sm font-extrabold text-slate-800 mb-2">
+              اسم الطالب <span class="en font-semibold text-slate-500">(Student Name)</span> <span class="text-rose-600">*</span>
+            </label>
+            <input type="text" id="studentName" placeholder="اكتب اسمك بالكامل" autocomplete="name"
+              class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition text-sm sm:text-base font-medium" />
+          </div>
+          <div>
+            <label for="studentNumber" class="block text-sm font-extrabold text-slate-800 mb-2">
+              رقم الطالب <span class="en font-semibold text-slate-500">(Student Number)</span> <span class="text-rose-600">*</span>
+            </label>
+            <input type="text" id="studentNumber" inputmode="numeric" placeholder="مثال: 1147" autocomplete="off"
+              class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition text-sm sm:text-base font-medium tracking-widest" />
+            <p class="text-[11px] sm:text-xs text-slate-500 font-semibold mt-1.5">نفس الرقم اللي بتدخل بيه المنصة — عليه بتتسجل درجتك.</p>
+          </div>
+        </div>
+
+        <div id="step1Error" class="hidden p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-bold">
+          اكتب اسمك ورقم الطالب الأول للدخول للامتحان.<br /><span class="en font-semibold">Please enter your name and student number before starting the exam.</span>
+        </div>
+
+        <button type="button" onclick="startExam()"
+          class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-emerald-900/20 flex items-center justify-center gap-2 transition cursor-pointer">
+          <span>ابدأ الامتحان</span>
+          <span class="en font-bold text-emerald-100">Start Exam</span>
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5m7 7-7-7 7-7"></path></svg>
+        </button>
+      </div>
+    </section>
+
+    <form id="step2Exam" class="hidden space-y-6">
+
+      <div class="bg-[#131e32] border border-slate-700/80 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="text-slate-300 font-semibold">الطالب: <span id="activeStudentName" class="text-white font-extrabold"></span></div>
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 font-bold">رقم الطالب: <span id="activeStudentNumber"></span></span>
+          <button type="button" onclick="backToStep1()" class="text-slate-400 hover:text-white underline font-semibold cursor-pointer">تعديل البيانات</button>
+        </div>
+      </div>
+
+      <section class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+        <div class="bg-[#0f172a] px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-white font-extrabold text-base sm:text-lg">الجزء الأول: اختر الإجابة الصحيحة</h2>
+            <p class="en text-emerald-400 text-[11px] sm:text-xs font-bold">Part 1: Choose the Correct Answer</p>
+          </div>
+          <span dir="ltr" class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 text-xs font-extrabold shrink-0 whitespace-nowrap">5 Marks</span>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5">
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">1.</span> أي نوع من التكنولوجيا يجمع بين العالم الحقيقي والعالم الافتراضي بعرض نماذج ثلاثية الأبعاد تبدو مثل العالم الحقيقي؟
+              </p>
+              <p class="en text-slate-600 text-xs sm:text-sm font-semibold mt-1">
+                Which technology combines the real world with the virtual world by displaying 3D models that look like the real world?
+              </p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q1" value="a" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">الواقع الافتراضي<span class="en block text-[11px] text-slate-500 font-semibold">Virtual reality</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q1" value="b" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">الواقع المعزز<span class="en block text-[11px] text-slate-500 font-semibold">Augmented reality</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q1" value="c" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">سماعة الرأس<span class="en block text-[11px] text-slate-500 font-semibold">Headset</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">2.</span> ما هو الواقع الافتراضي؟
+              </p>
+              <p class="en text-slate-600 text-xs sm:text-sm font-semibold mt-1">
+                What is virtual reality?
+              </p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q2" value="a" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">بيئة ثلاثية الأبعاد افتراضية تسمح للمستخدم باستكشاف ما حوله والتفاعل معه كأنه في الواقع<span class="en block text-[11px] text-slate-500 font-semibold">A virtual 3D environment that lets the user explore and interact with the surroundings as if they were in reality</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q2" value="b" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">إضافة أشياء رقمية جديدة إلى عالمنا الحقيقي<span class="en block text-[11px] text-slate-500 font-semibold">Adding new digital things into our real world</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q2" value="c" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">قدرة الآلة على التفكير والتعلم<span class="en block text-[11px] text-slate-500 font-semibold">The ability of a machine to think and learn</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">3.</span> ماذا يرتدي المستخدم عادةً لتجربة الواقع الافتراضي؟
+              </p>
+              <p class="en text-slate-600 text-xs sm:text-sm font-semibold mt-1">
+                What does a user usually wear to experience VR?
+              </p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q3" value="a" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">سماعة الرأس<span class="en block text-[11px] text-slate-500 font-semibold">A VR headset</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q3" value="b" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">كاميرا الويب<span class="en block text-[11px] text-slate-500 font-semibold">A web camera</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q3" value="c" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">الماسح الضوئي<span class="en block text-[11px] text-slate-500 font-semibold">A scanner</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">4.</span> أي مما يأتي من تطبيقات الواقع الافتراضي؟
+              </p>
+              <p class="en text-slate-600 text-xs sm:text-sm font-semibold mt-1">
+                Which of these is an application of virtual reality?
+              </p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q4" value="a" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">زيارة المتاحف افتراضيًا<span class="en block text-[11px] text-slate-500 font-semibold">Visiting museums virtually</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q4" value="b" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">فتح الهاتف بالتعرف على الوجه<span class="en block text-[11px] text-slate-500 font-semibold">Unlocking your phone with facial recognition</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q4" value="c" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">توقع الكلمة التي ستكتبها<span class="en block text-[11px] text-slate-500 font-semibold">Predicting the word you will write</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">5.</span> أي مما يأتي من تطبيقات الذكاء الاصطناعي؟
+              </p>
+              <p class="en text-slate-600 text-xs sm:text-sm font-semibold mt-1">
+                Which of these is an application of artificial intelligence?
+              </p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q5" value="a" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">لعب لعبة فيديو تجعلك تشعر أنك تطير بطائرة<span class="en block text-[11px] text-slate-500 font-semibold">Playing a video game that makes you feel like flying a plane</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q5" value="b" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">فتح الهاتف بالتعرف على الوجه<span class="en block text-[11px] text-slate-500 font-semibold">Unlocking your phone with facial recognition</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q5" value="c" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">رؤية ديناصور يقف بجوار مقعدك عبر شاشة الهاتف<span class="en block text-[11px] text-slate-500 font-semibold">Seeing a dinosaur standing next to your seat through your phone screen</span></span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+        <div class="bg-[#0f172a] px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-white font-extrabold text-base sm:text-lg">الجزء الثاني: ضع (✓) صح أو (✗) خطأ</h2>
+            <p class="en text-emerald-400 text-[11px] sm:text-xs font-bold">Part 2: Put (✓) True or (✗) False</p>
+          </div>
+          <span dir="ltr" class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 text-xs font-extrabold shrink-0 whitespace-nowrap">5 Marks</span>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5">
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">1.</span> الواقع المعزز يجمع بين العالم الحقيقي والعالم الافتراضي.
+              </p>
+              <p class="en text-slate-600 text-xs sm:text-sm font-semibold mt-1">
+                Augmented reality combines the real world with the virtual world.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q6" value="T" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span>✓ صح<span class="en block text-[10px] font-bold text-slate-500">True</span></span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q6" value="F" onchange="updateProgress()" class="w-4 h-4 accent-rose-600 shrink-0" />
+                <span>✗ خطأ<span class="en block text-[10px] font-bold text-slate-500">False</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">2.</span> في الواقع الافتراضي يمكنك أن ترى ديناصورًا واقفًا بجوار مقعدك في غرفتك من خلال شاشة الهاتف.
+              </p>
+              <p class="en text-slate-600 text-xs sm:text-sm font-semibold mt-1">
+                In virtual reality you can see a dinosaur standing next to your seat in your living room through your phone screen.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q7" value="T" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span>✓ صح<span class="en block text-[10px] font-bold text-slate-500">True</span></span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q7" value="F" onchange="updateProgress()" class="w-4 h-4 accent-rose-600 shrink-0" />
+                <span>✗ خطأ<span class="en block text-[10px] font-bold text-slate-500">False</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">3.</span> الكمبيوتر يتعلم عن طريق تحليل المعلومات المتاحة له.
+              </p>
+              <p class="en text-slate-600 text-xs sm:text-sm font-semibold mt-1">
+                A computer learns by analyzing the provided information.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q8" value="T" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span>✓ صح<span class="en block text-[10px] font-bold text-slate-500">True</span></span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q8" value="F" onchange="updateProgress()" class="w-4 h-4 accent-rose-600 shrink-0" />
+                <span>✗ خطأ<span class="en block text-[10px] font-bold text-slate-500">False</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">4.</span> الواقع الافتراضي هو قدرة الآلة على التفكير والتعلم والاستنتاج.
+              </p>
+              <p class="en text-slate-600 text-xs sm:text-sm font-semibold mt-1">
+                Virtual reality is the ability of a machine to think, learn and deduce.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q9" value="T" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span>✓ صح<span class="en block text-[10px] font-bold text-slate-500">True</span></span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q9" value="F" onchange="updateProgress()" class="w-4 h-4 accent-rose-600 shrink-0" />
+                <span>✗ خطأ<span class="en block text-[10px] font-bold text-slate-500">False</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">5.</span> التكنولوجيا المتقدمة تساعد الأشخاص أصحاب الهمم في مهامهم اليومية.
+              </p>
+              <p class="en text-slate-600 text-xs sm:text-sm font-semibold mt-1">
+                Advanced technology helps people of determination in their daily tasks.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q10" value="T" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span>✓ صح<span class="en block text-[10px] font-bold text-slate-500">True</span></span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q10" value="F" onchange="updateProgress()" class="w-4 h-4 accent-rose-600 shrink-0" />
+                <span>✗ خطأ<span class="en block text-[10px] font-bold text-slate-500">False</span></span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+        <div class="bg-gradient-to-r from-[#0f292e] to-[#065f46] px-5 py-4 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-white font-extrabold text-base sm:text-lg">الجزء الثالث: مهمة عملية — الواقع الافتراضي (VR)</h2>
+            <p class="en text-emerald-300 text-[11px] sm:text-xs font-bold">Part 3: Practical Simulation — A VR Scene You Can Look Around</p>
+          </div>
+          <span dir="ltr" class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold shrink-0 whitespace-nowrap">5 Marks</span>
+        </div>
+
+        <div class="p-3 sm:p-6 space-y-4">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">البس سماعة الرأس، ولف حولك في المشهد، واضغط على الأشياء الأربعة اللي تقدر تزورها أو تعملها في الواقع الافتراضي حسب الدرس.</p>
+          <p class="en text-slate-600 text-xs sm:text-sm font-semibold">Put on the VR headset, look around the scene, and tap the four things you can visit or do in VR as the lesson says.</p>
+          <div class="grid grid-cols-3 gap-1.5 text-center">
+            <div id="vrStep1" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">1<br />السماعة<br /><span class="en text-[9px]">Headset</span></div>
+            <div id="vrStep2" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">2<br />لف حولك<br /><span class="en text-[9px]">Look around</span></div>
+            <div id="vrStep3" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">3<br />اضغط ٤ حاجات<br /><span class="en text-[9px]">Tap 4 things</span></div>
+          </div>
+
+          <div class="os rounded-xl overflow-hidden border-4 border-slate-800" dir="ltr">
+            <div id="vrStage" class="vrStage">
+              <div class="vrSky"></div>
+              <div class="vrGround"></div>
+              <div id="vrStrip" class="vrStrip"></div>
+              <div id="vrCover" class="vrCover">
+                <div class="w-14 h-14"><svg viewBox="0 0 64 64" fill="none" stroke="#a7f3d0" stroke-width="3"><rect x="6" y="22" width="52" height="20" rx="9"/><path d="M6 32H2m60 0h-4"/><circle cx="20" cy="32" r="6" fill="#34d399" stroke="none"/><circle cx="44" cy="32" r="6" fill="#34d399" stroke="none"/></svg></div>
+                <div class="font-extrabold text-sm">محتاج تلبس سماعة الرأس الأول</div>
+                <div class="en text-[11px] font-bold text-slate-300">You need to put on the VR headset first</div>
+                <button type="button" onclick="vrWearHeadset()" class="mt-1 px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-sm cursor-pointer">البس السماعة / Put it on</button>
+              </div>
+            </div>
+            <div class="bg-slate-900 flex items-center justify-between px-2 py-1.5 text-xs text-white">
+              <button type="button" onclick="vrLook(-1)" class="px-3 py-1 rounded bg-slate-700 font-bold" aria-label="Look left">◀ لف يسار</button>
+              <span id="vrCount" dir="ltr" class="font-extrabold text-emerald-400">0 / 4</span>
+              <button type="button" onclick="vrLook(1)" class="px-3 py-1 rounded bg-slate-700 font-bold" aria-label="Look right">لف يمين ▶</button>
+            </div>
+          </div>
+          <div id="vrStatus" aria-live="polite" class="p-3 rounded-xl bg-slate-200/70 text-slate-700 text-xs sm:text-sm font-semibold">الحالة: اضغط على سماعة الرأس عشان تدخل المشهد.</div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+        <div class="bg-gradient-to-r from-[#0f292e] to-[#065f46] px-5 py-4 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-white font-extrabold text-base sm:text-lg">الجزء الرابع: مهمة عملية — الواقع المعزز (AR)</h2>
+            <p class="en text-emerald-300 text-[11px] sm:text-xs font-bold">Part 4: Practical Simulation — Place a 3D Model in Your Room</p>
+          </div>
+          <span dir="ltr" class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold shrink-0 whitespace-nowrap">5 Marks</span>
+        </div>
+
+        <div class="p-3 sm:p-6 space-y-4">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">شغّل الكاميرا، واسحب الديناصور (نموذج ثلاثي الأبعاد) وحطه في وسط الغرفة، وكبّره أو صغّره عشان يبان واقف على الأرض، وبعدها أجب على السؤالين.</p>
+          <p class="en text-slate-600 text-xs sm:text-sm font-semibold">Start the camera, drag the dinosaur (a 3D model) into the room, resize it so it stands on the floor, then answer the two questions.</p>
+          <div class="grid grid-cols-4 gap-1.5 text-center">
+            <div id="arStep1" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">1<br />الكاميرا<br /><span class="en text-[9px]">Camera</span></div>
+            <div id="arStep2" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">2<br />ضع النموذج<br /><span class="en text-[9px]">Place it</span></div>
+            <div id="arStep3" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">3<br />كبّر أو صغّر<br /><span class="en text-[9px]">Resize</span></div>
+            <div id="arStep4" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">4<br />أجب<br /><span class="en text-[9px]">Answer</span></div>
+          </div>
+
+          <button type="button" id="arCamBtn" onclick="arStartCamera()" class="w-full py-3 rounded-xl bg-slate-900 text-emerald-400 font-extrabold text-sm cursor-pointer">شغّل الكاميرا / Start the camera</button>
+
+          <div class="os rounded-xl overflow-hidden border-4 border-slate-800" dir="ltr">
+            <div id="arStage" class="arStage">
+              <video id="arVideo" autoplay playsinline muted></video>
+              <div id="arRoom" class="arRoom">
+                <div class="arWall"></div>
+                <div class="arWindow"></div>
+                <div class="arSofa"></div>
+                <div class="arFloor"></div>
+              </div>
+              <div id="arHint" class="absolute inset-x-0 bottom-2 text-center text-[11px] font-extrabold text-white bg-slate-900/70 py-1">اسحب النموذج من تحت وحطه هنا</div>
+            </div>
+          </div>
+          <div id="arTray" class="arTray">
+            <span class="text-[11px]">اسحب من هنا / Drag from here</span>
+            <div id="arModel" class="relative" style="display:flex;flex-direction:column;align-items:center">
+              <svg viewBox="0 0 100 80" fill="#4ade80"><path d="M4 40 20 32l-2 12z"/><ellipse cx="42" cy="42" rx="22" ry="15"/><path d="M52 38 62 14h8l-8 26z"/><ellipse cx="68" cy="14" rx="11" ry="7"/><rect x="30" y="52" width="9" height="22" rx="3"/><rect x="46" y="52" width="9" height="22" rx="3"/><path d="M60 52h14v6H60z"/><circle cx="72" cy="12" r="2" fill="#052e16"/></svg><i>3D</i>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+            <span class="text-[11px] font-extrabold text-slate-600 shrink-0">الحجم / Size</span>
+            <input id="arSize" type="range" min="40" max="150" value="100" oninput="arResize(this.value)" class="flex-1 accent-emerald-600" />
+            <span id="arSizeVal" class="text-[11px] font-extrabold text-emerald-700 shrink-0">100%</span>
+          </div>
+          <div id="arStatus" aria-live="polite" class="p-3 rounded-xl bg-slate-200/70 text-slate-700 text-xs sm:text-sm font-semibold">الحالة: ابدأ بالكاميرا.</div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base"><span class="text-emerald-700 font-extrabold">أ)</span> النموذج ثلاثي الأبعاد ده ظهر جوه غرفتك الحقيقية. إيه التكنولوجيا اللي عملت كده؟</p>
+              <p class="en text-slate-600 text-xs sm:text-sm font-semibold mt-1">This 3D model appeared inside your real room. Which technology did that?</p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="ar1" value="a" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">الواقع المعزز<span class="en block text-[11px] text-slate-500 font-semibold">Augmented reality</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="ar1" value="b" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">الواقع الافتراضي<span class="en block text-[11px] text-slate-500 font-semibold">Virtual reality</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="ar1" value="c" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">التعرف على الوجه<span class="en block text-[11px] text-slate-500 font-semibold">Facial recognition</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base"><span class="text-emerald-700 font-extrabold">ب)</span> إيه اللي بتعمله التكنولوجيا دي بالظبط؟</p>
+              <p class="en text-slate-600 text-xs sm:text-sm font-semibold mt-1">What does this technology do exactly?</p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="ar2" value="a" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">تجمع بين العالم الحقيقي والعالم الافتراضي بعرض نماذج ثلاثية الأبعاد تشبه العالم الحقيقي<span class="en block text-[11px] text-slate-500 font-semibold">It combines the real world with the virtual world by displaying 3D models that look like the real world</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="ar2" value="b" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">بتستبدل العالم الحقيقي بالكامل بعالم افتراضي<span class="en block text-[11px] text-slate-500 font-semibold">It replaces the real world completely with an imaginary world</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="ar2" value="c" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">بتخلي الكمبيوتر يتعلم من المعلومات<span class="en block text-[11px] text-slate-500 font-semibold">It makes the computer learn from the information</span></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+        <div class="bg-gradient-to-r from-[#0f292e] to-[#065f46] px-5 py-4 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-white font-extrabold text-base sm:text-lg">الجزء الخامس: مهمة عملية — الذكاء الاصطناعي (AI)</h2>
+            <p class="en text-emerald-300 text-[11px] sm:text-xs font-bold">Part 5: Practical Simulation — The Machine Recognises and Predicts</p>
+          </div>
+          <span dir="ltr" class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold shrink-0 whitespace-nowrap">5 Marks</span>
+        </div>
+
+        <div class="p-3 sm:p-6 space-y-4">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">جرّب التعرف على الوجه، وبعدها اكتب في الصندوق وشوف الكمبيوتر بيتوقع الكلمة الجاية، واضغط عليها عشان تكمل، وبعدها أجب على السؤالين.</p>
+          <p class="en text-slate-600 text-xs sm:text-sm font-semibold">Try facial recognition, then type in the box and watch the computer predict your next word, tap the prediction, then answer the two questions.</p>
+          <div class="grid grid-cols-3 gap-1.5 text-center">
+            <div id="aiStep1" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">1<br />امسح وجهك<br /><span class="en text-[9px]">Face scan</span></div>
+            <div id="aiStep2" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">2<br />توقع الكلمة<br /><span class="en text-[9px]">Predict</span></div>
+            <div id="aiStep3" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">3<br />أجب<br /><span class="en text-[9px]">Answer</span></div>
+          </div>
+
+          <div class="aiPhone" dir="ltr">
+            <div class="aiScreen">
+              <div class="aiFace" id="aiFace"><span id="aiFaceIcon" class="flex items-center justify-center w-full h-full"><svg viewBox="0 0 64 64" fill="none" stroke="#e2e8f0" stroke-width="3"><circle cx="32" cy="32" r="18"/><circle cx="25" cy="27" r="2.6" fill="#e2e8f0" stroke="none"/><circle cx="39" cy="27" r="2.6" fill="#e2e8f0" stroke="none"/><path d="M23 38c3 4 6 6 9 6s6-2 9-6"/></svg></span><div class="aiScanline" id="aiScanline"></div></div>
+              <div id="aiFaceStatus" class="text-[11px] font-extrabold text-slate-300">الهاتف مقفول — امسح وجهك عشان يفتح</div>
+              <button type="button" id="aiFaceBtn" onclick="aiScanFace()" class="px-4 py-2 rounded-xl bg-sky-500 text-slate-950 font-extrabold text-xs cursor-pointer">امسح وجهك / Scan your face</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3 space-y-2" dir="ltr">
+            <label for="aiInput" class="block text-[11px] font-extrabold text-slate-600">اكتب جملة قصيرة / Type a short sentence</label>
+            <input id="aiInput" type="text" autocomplete="off" placeholder="The future ..." oninput="aiPredict()"
+              class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:border-emerald-600" />
+            <div id="predRow" class="flex flex-wrap gap-2 min-h-[34px] items-center">
+              <span class="text-[11px] font-bold text-slate-400">اكتب ٣ حروف على الأقل عشان الكمبيوتر يتوقع / Type 3 letters so the AI can predict</span>
+            </div>
+            <div id="aiPredStatus" class="text-[11px] font-extrabold text-slate-500">الكمبيوتر بيتعلم من الكلمات اللي كتبتها.</div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base"><span class="text-emerald-700 font-extrabold">أ)</span> الهاتف اتفتح لوحده أول ما شاف وجهك. ده تطبيق من تطبيقات إيه؟</p>
+              <p class="en text-slate-600 text-xs sm:text-sm font-semibold mt-1">The phone unlocked by itself when it saw your face. Which application is this?</p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="ai1" value="a" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">التعرف على الوجه بالذكاء الاصطناعي<span class="en block text-[11px] text-slate-500 font-semibold">Facial recognition in artificial intelligence</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="ai1" value="b" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">الواقع المعزز<span class="en block text-[11px] text-slate-500 font-semibold">Augmented reality</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="ai1" value="c" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">سماعة الرأس<span class="en block text-[11px] text-slate-500 font-semibold">Headset</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base"><span class="text-emerald-700 font-extrabold">ب)</span> إزاي الكمبيوتر عرف يتوقع الكلمة اللي جاية؟</p>
+              <p class="en text-slate-600 text-xs sm:text-sm font-semibold mt-1">How did the computer know the next word to predict?</p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="ai2" value="a" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">اتعلم عن طريق تحليل المعلومات المتاحة له<span class="en block text-[11px] text-slate-500 font-semibold">It learned by analyzing the provided information</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="ai2" value="b" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">بيخمّن أي كلمة بشكل عشوائي<span class="en block text-[11px] text-slate-500 font-semibold">It guesses any word at random</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="ai2" value="c" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="text-sm font-semibold text-slate-900">بيشوف الغرفة من خلال الكاميرا ويلاقي الكلمة<span class="en block text-[11px] text-slate-500 font-semibold">It looks at the room through the camera and finds the word</span></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <button type="submit"
+        class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-base sm:text-lg shadow-xl shadow-emerald-950/40 transition cursor-pointer">
+        سلّم الاختبار وشوف درجتك / Submit Exam &amp; View Score
+      </button>
+    </form>
+
+    <section id="step3Result" class="hidden bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-gradient-to-br from-[#0f292e] via-[#0d3b36] to-[#065f46] px-6 py-8 text-center text-white">
+        <div class="w-16 h-16 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mx-auto mb-4 shadow-lg">
+          <svg class="w-9 h-9 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="6"></circle>
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+          </svg>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">تم تسليم الاختبار<br />بنجاح!</h2>
+        <p class="en text-emerald-300 font-bold text-sm sm:text-base mt-2">Exam Submitted Successfully!</p>
+      </div>
+
+      <div class="p-6 sm:p-8 text-center space-y-6">
+        <div>
+          <h3 id="resStudentName" class="text-2xl sm:text-3xl font-extrabold text-slate-900"></h3>
+          <p class="text-emerald-700 font-extrabold text-sm sm:text-base mt-1">رقم الطالب: <span id="resStudentNumber"></span></p>
+        </div>
+
+        <div class="rounded-3xl border-2 border-emerald-200 bg-emerald-50/30 p-5 sm:p-6 space-y-4">
+          <div class="text-xs tracking-widest uppercase font-extrabold text-slate-500">الدرجة النهائية / TOTAL SCORE</div>
+          <div dir="ltr" class="text-4xl sm:text-5xl font-black text-emerald-600">
+            <span id="resScoreValue">0</span>
+            <span class="text-2xl sm:text-3xl text-slate-400 font-extrabold">/ 25</span>
+          </div>
+          <div class="text-sm sm:text-base font-extrabold text-slate-800">النسبة / Percentage: <span id="resPercentage">0%</span></div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-2">
+            <div class="bg-white rounded-2xl border border-slate-200 p-3">
+              <div class="text-[11px] font-bold text-slate-500">اختياري<br /><span class="en text-[10px]">Multiple Choice</span></div>
+              <div id="resMcq" dir="ltr" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 5</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-3">
+              <div class="text-[11px] font-bold text-slate-500">صح وخطأ<br /><span class="en text-[10px]">True / False</span></div>
+              <div id="resTf" dir="ltr" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 5</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-3">
+              <div class="text-[11px] font-bold text-slate-500">مهمة VR<br /><span class="en text-[10px]">VR Lab</span></div>
+              <div id="resVr" dir="ltr" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 5</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-3">
+              <div class="text-[11px] font-bold text-slate-500">مهمة AR<br /><span class="en text-[10px]">AR Lab</span></div>
+              <div id="resAr" dir="ltr" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 5</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-3">
+              <div class="text-[11px] font-bold text-slate-500">مهمة AI<br /><span class="en text-[10px]">AI Lab</span></div>
+              <div id="resAi" dir="ltr" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 5</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="googleFormBanner" class="rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3.5 flex items-center justify-center gap-3 text-emerald-800">
+          <div class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>
+          </div>
+          <div class="text-xs sm:text-sm font-extrabold text-right">
+            <div>تم تسجيل الدرجة بنجاح في الشيت</div>
+            <div class="en text-left">Score recorded successfully in the Google Form sheet</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * Google Forms integration — Grade 6 (Primary 6)
+     * Form: "Ict6 Tests" -> responses sheet: "Ict6 Tests (الردود)" (tab: ردود النموذج 1)
+     * Verified against the live published form on 2026-12-18:
+     *   questions: Student Name (entry.151874635), Class (entry.1437957044), Score (entry.467006984)
+     * The exam gate now collects the student NUMBER instead of the class, so the number is sent
+     * in the form's second field (the sheet's third column) and the name in the first.
+     */
+    const GOOGLE_FORM_CONFIG = {
+      enabled: true,
+      actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeLBWxGdbz6ahiycKVA4vTpqdEt047AQQDel0cb1x3kRXrZew/formResponse",
+      entries: {
+        studentName: "entry.151874635",
+        studentNumber: "entry.1437957044",
+        score: "entry.467006984"
+      }
+    };
+
+    const TOTAL_STEPS = 13;
+    const MAX_SCORE = 25;
+    const $ = (id) => document.getElementById(id);
+
+    function arDigitsToLatin(s) {
+      return String(s || "")
+        .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+        .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
+        .replace(/\s+/g, "");
+    }
+
+    /* ---------------- Gate: name + student number ---------------- */
+
+    function startExam() {
+      try {
+        const nameVal = $("studentName").value.trim().replace(/\s+/g, " ");
+        const numVal = arDigitsToLatin($("studentNumber").value);
+        const errorBox = $("step1Error");
+
+        if (!nameVal || !/^\d{3,6}$/.test(numVal)) {
+          errorBox.classList.remove("hidden");
+          return;
+        }
+
+        errorBox.classList.add("hidden");
+        $("activeStudentName").textContent = nameVal;
+        $("activeStudentNumber").textContent = numVal;
+
+        $("step1Card").classList.add("hidden");
+        $("step2Exam").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        console.error("Error in startExam:", err);
+      }
+    }
+
+    function backToStep1() {
+      $("step2Exam").classList.add("hidden");
+      $("step1Card").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function studentName() { return $("studentName").value.trim().replace(/\s+/g, " "); }
+    function studentNumber() { return arDigitsToLatin($("studentNumber").value); }
+
+    /* ---------------- Shared helpers ---------------- */
+
+    function note(id, msg, ok) {
+      const b = $(id);
+      b.className = "p-3 rounded-xl border text-xs sm:text-sm font-bold " + (ok ? "bg-emerald-100 border-emerald-300 text-emerald-900" : "bg-amber-50 border-amber-300 text-amber-900");
+      b.textContent = msg;
+    }
+    function stepDone(id) {
+      const el = $(id);
+      el.className = "rounded-xl border border-emerald-400 bg-emerald-100 px-1 py-2 text-[10px] font-extrabold text-emerald-900 leading-tight";
+      if (!el.innerHTML.startsWith("✓")) el.innerHTML = "✓<br>" + el.innerHTML.replace(/^\d+<br \/>/, "");
+    }
+
+    /* ---------------- Part 3: VR scene (drag to look around) ---------------- */
+
+    const ICON = {
+      museum: '<svg viewBox="0 0 64 64" fill="none" stroke="#e2e8f0" stroke-width="3"><path d="M6 22 32 8l26 14"/><path d="M10 26h44M14 26v22M26 26v22M38 26v22M50 26v22M8 50h48M6 56h52"/></svg>',
+      plane: '<svg viewBox="0 0 64 64" fill="#e2e8f0"><path d="M4 34 58 12l-6 16-26 8 26 6-4 14-18-12-8 6z"/></svg>',
+      space: '<svg viewBox="0 0 64 64" fill="none" stroke="#e2e8f0" stroke-width="3"><path d="M32 8c8 6 12 16 12 24l-6 8H26l-6-8c0-8 4-18 12-24z"/><circle cx="32" cy="26" r="5"/><path d="M26 40 18 52l8-2M38 40l8 12-8-2M32 44v12"/></svg>',
+      dino: '<svg viewBox="0 0 100 80" fill="#4ade80"><path d="M4 40 20 32l-2 12z"/><ellipse cx="42" cy="42" rx="22" ry="15"/><path d="M52 38 62 14h8l-8 26z"/><ellipse cx="68" cy="14" rx="11" ry="7"/><rect x="30" y="52" width="9" height="22" rx="3"/><rect x="46" y="52" width="9" height="22" rx="3"/><path d="M60 52h14v6H60z"/><circle cx="72" cy="12" r="2" fill="#052e16"/></svg>',
+      pizza: '<svg viewBox="0 0 64 64" fill="none" stroke="#fbbf24" stroke-width="3"><circle cx="32" cy="34" r="22"/><circle cx="26" cy="28" r="3" fill="#f87171" stroke="none"/><circle cx="38" cy="36" r="3" fill="#f87171" stroke="none"/><circle cx="30" cy="44" r="3" fill="#f87171" stroke="none"/></svg>',
+      guitar: '<svg viewBox="0 0 64 64" fill="none" stroke="#f0abfc" stroke-width="3"><path d="M40 22 54 8"/><circle cx="26" cy="40" r="14"/><circle cx="26" cy="40" r="4"/><path d="M36 30 46 20"/></svg>'
+    };
+    const DECOR = {
+      tree: '<svg viewBox="0 0 64 64"><path d="M32 8 46 30H38l10 16H16l10-16h-8z" fill="#166534"/><rect x="29" y="46" width="6" height="12" fill="#7c2d12"/></svg>',
+      hill: '<svg viewBox="0 0 64 64"><path d="M2 54 22 22l14 20 8-10 18 22z" fill="#0f766e"/><path d="M2 54 22 22l8 12-8 20z" fill="#115e59"/></svg>',
+      star: '<svg viewBox="0 0 64 64"><path d="M32 10 38 26l17 1-13 11 4 17-14-9-14 9 4-17L9 27l17-1z" fill="#fde68a"/></svg>',
+      cloud: '<svg viewBox="0 0 64 64"><ellipse cx="24" cy="34" rx="14" ry="10" fill="#e0f2fe" opacity=".85"/><ellipse cx="40" cy="32" rx="12" ry="8" fill="#e0f2fe" opacity=".85"/></svg>'
+    };
+    const VR_ITEMS = [
+      { k: "museum", ar: "متحف", en: "Museum", pos: 9, ok: true },
+      { k: "plane", ar: "طائرة", en: "Plane", pos: 24, ok: true },
+      { k: "space", ar: "الفضاء", en: "Space", pos: 39, ok: true },
+      { k: "dino", ar: "ديناصورات", en: "Dinosaurs", pos: 54, ok: true },
+      { k: "pizza", ar: "بيتزا", en: "Pizza", pos: 69, ok: false },
+      { k: "guitar", ar: "جيتار", en: "Guitar", pos: 84, ok: false }
+    ];
+    const VR_DECOR = [
+      { t: "tree", pos: 2 }, { t: "hill", pos: 16 }, { t: "star", pos: 31 }, { t: "tree", pos: 46 },
+      { t: "cloud", pos: 61 }, { t: "hill", pos: 76 }, { t: "star", pos: 91 }
+    ];
+    let vrHeadset = false, vrFound = new Set(), vrBuilt = false, vrOffset = 0, vrDragged = false;
+
+    function vrBuild() {
+      if (vrBuilt) return;
+      vrBuilt = true;
+      const stage = $("vrStage"), strip = $("vrStrip");
+      strip.style.width = (stage.clientWidth * 2) + "px";
+      strip.innerHTML = VR_DECOR.map((d) => `<span class="vrDecor" style="left:${d.pos}%">${DECOR[d.t]}</span>`).join("")
+        + VR_ITEMS.map((it) => `<button type="button" class="vrObj" data-k="${it.k}" style="left:${it.pos}%">${ICON[it.k]}<small>${it.ar}<br />${it.en}</small></button>`).join("");
+      strip.querySelectorAll(".vrObj").forEach((el) => {
+        el.addEventListener("click", (e) => { e.stopPropagation(); if (!vrDragged) vrTap(el); });
+      });
+      vrApply();
+    }
+
+    function vrMaxOffset() { return Math.max(0, $("vrStrip").scrollWidth - $("vrStage").clientWidth); }
+    function vrApply() { $("vrStrip").style.transform = "translateX(" + (-vrOffset) + "px)"; }
+    function vrClamp(v) { return Math.max(0, Math.min(v, vrMaxOffset())); }
+
+    function vrWearHeadset() {
+      vrBuild();
+      vrHeadset = true;
+      $("vrCover").classList.add("hidden");
+      stepDone("vrStep1"); stepDone("vrStep2");
+      note("vrStatus", "✓ لبست السماعة ودخلت المشهد. لف حولك بالسحب (أو بالأسهم) وشوف حواليك.", true);
+      updateProgress();
+    }
+
+    function vrLook(dir) {
+      if (!vrHeadset) return note("vrStatus", "البس سماعة الرأس الأول.");
+      vrOffset = vrClamp(vrOffset + dir * $("vrStage").clientWidth * 0.4);
+      vrApply();
+      stepDone("vrStep2");
+      updateProgress();
+    }
+
+    function vrTap(el) {
+      if (!vrHeadset) return;
+      const item = VR_ITEMS.find((i) => i.k === el.dataset.k);
+      if (item.ok) {
+        if (vrFound.has(item.k)) return;
+        vrFound.add(item.k);
+        el.classList.add("found");
+        $("vrCount").textContent = vrFound.size + " / 4";
+        stepDone("vrStep2");
+        if (vrFound.size === 4) {
+          stepDone("vrStep3");
+          note("vrStatus", "✓ تمام! دي كل تطبيقات الواقع الافتراضي اللي في الدرس: المتاحف، الطيران بطائرة، السفر للفضاء، والغابة اللي فيها ديناصورات.", true);
+        } else {
+          note("vrStatus", "✓ صح — ده من تطبيقات الواقع الافتراضي في الدرس. فاضل " + (4 - vrFound.size) + ".", true);
+        }
+      } else {
+        el.classList.add("wrong");
+        setTimeout(() => el.classList.remove("wrong"), 900);
+        note("vrStatus", "✗ " + item.ar + " مش من تطبيقات الواقع الافتراضي اللي في الدرس.");
+      }
+      updateProgress();
+    }
+
+    (function vrDrag() {
+      const stage = $("vrStage");
+      let start = null, base = 0;
+      stage.addEventListener("pointerdown", (e) => {
+        if (!vrHeadset) return;
+        start = e.clientX; base = vrOffset; vrDragged = false;
+        stage.classList.add("grabbing");
+      });
+      stage.addEventListener("pointermove", (e) => {
+        if (start === null) return;
+        const dx = e.clientX - start;
+        if (Math.abs(dx) > 6) vrDragged = true;
+        vrOffset = vrClamp(base - dx);
+        vrApply();
+      });
+      ["pointerup", "pointercancel", "pointerleave"].forEach((t) => stage.addEventListener(t, () => {
+        if (start !== null && vrDragged) stepDone("vrStep2");
+        start = null;
+        stage.classList.remove("grabbing");
+        setTimeout(() => { vrDragged = false; }, 60);
+      }));
+    })();
+
+    /* ---------------- Part 4: AR — place a 3D model in the camera view ---------------- */
+
+    let arCamera = false, arPlaced = false, arResized = false, arScale = 100, arStream = null;
+
+    function arStartCamera() {
+      stepDone("arStep1");
+      $("arCamBtn").textContent = "الكاميرا شغالة / Camera on";
+      $("arCamBtn").className = "w-full py-3 rounded-xl bg-emerald-700 text-white font-extrabold text-sm cursor-default";
+      arCamera = true;
+
+      const live = () => {
+        $("arVideo").style.display = "block";
+        $("arRoom").style.display = "none";
+        note("arStatus", "✓ الكاميرا شغالة — دي غرفتك الحقيقية. اسحب الديناصور من تحت وحطه جوه الصورة.", true);
+        updateProgress();
+      };
+      const simulated = () => {
+        note("arStatus", "الكاميرا مش متاحة على الجهاز ده، فبنستخدم غرفة تجريبية. اسحب الديناصور وحطه جوه الصورة.", true);
+        updateProgress();
+      };
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return simulated();
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false })
+        .then((stream) => { arStream = stream; const v = $("arVideo"); v.srcObject = stream; live(); })
+        .catch(() => simulated());
+    }
+
+    function arApplyScale() {
+      const m = $("arModel");
+      m.style.transform = arPlaced
+        ? `translate(-50%, -100%) scale(${arScale / 100})`
+        : `scale(1)`;
+    }
+
+    function arResize(v) {
+      arScale = Number(v);
+      $("arSizeVal").textContent = arScale + "%";
+      if (arPlaced) {
+        arApplyScale();
+        arResized = true;
+        stepDone("arStep3");
+        note("arStatus", "✓ ظبطت حجم النموذج. كده النموذج ثلاثي الأبعاد بقى جوه عالمك الحقيقي — ده الواقع المعزز.", true);
+      }
+      updateProgress();
+    }
+
+    (function arDrag() {
+      const model = $("arModel");
+      let ghost = null, start = null, over = false;
+
+      const insideStage = (x, y) => {
+        const r = $("arStage").getBoundingClientRect();
+        return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+      };
+
+      model.addEventListener("pointerdown", (e) => {
+        if (arPlaced) return;
+        e.preventDefault();
+        start = { x: e.clientX, y: e.clientY };
+        ghost = model.cloneNode(true);
+        ghost.style.cssText = "position:fixed;z-index:99;pointer-events:none;left:" + (e.clientX - 28) + "px;top:" + (e.clientY - 40) + "px;font-size:56px;line-height:1;filter:drop-shadow(0 10px 8px #0006)";
+        ghost.removeAttribute("id");
+        document.body.appendChild(ghost);
+        model.style.opacity = ".35";
+      });
+
+      document.addEventListener("pointermove", (e) => {
+        if (!ghost) return;
+        ghost.style.left = (e.clientX - 28) + "px";
+        ghost.style.top = (e.clientY - 40) + "px";
+        over = insideStage(e.clientX, e.clientY);
+        $("arStage").style.boxShadow = over ? "inset 0 0 0 4px #34d399" : "none";
+      });
+
+      document.addEventListener("pointerup", (e) => {
+        if (!ghost) return;
+        ghost.remove(); ghost = null;
+        model.style.opacity = "1";
+        $("arStage").style.boxShadow = "none";
+        if (!insideStage(e.clientX, e.clientY)) {
+          note("arStatus", "لسه بره الصورة. اسحب النموذج لحد ما يدخل جوه الكاميرا وسيبه.");
+          return;
+        }
+        const r = $("arStage").getBoundingClientRect();
+        $("arStage").appendChild(model);
+        model.className = "arModel";
+        model.style.left = Math.min(Math.max(e.clientX - r.left, 30), r.width - 30) + "px";
+        model.style.top = Math.min(Math.max(e.clientY - r.top + 24, 60), r.height - 6) + "px";
+        arPlaced = true;
+        arApplyScale();
+        stepDone("arStep2");
+        $("arHint").style.display = "none";
+        note("arStatus", "✓ حطيت النموذج جوه غرفتك. كبّره أو صغّره من الشريط عشان يبان واقف على الأرض.", true);
+        updateProgress();
+      });
+    })();
+
+    /* ---------------- Part 5: AI — recognise a face and predict a word ---------------- */
+
+    let aiScanned = false, aiPredicted = false, aiAccepted = false, aiLastWord = "";
+
+    const BIGRAM = {
+      the: ["future", "world", "headset"], future: ["technology"], virtual: ["reality"],
+      augmented: ["reality"], artificial: ["intelligence"], i: ["want", "can", "like"],
+      want: ["to"], to: ["learn", "see", "play", "visit"], my: ["phone", "room"],
+      phone: ["with"], in: ["the", "my"], a: ["virtual", "real", "headset"],
+      reality: ["headset", "world"], technology: ["helps", "makes"], is: ["a", "the"],
+      we: ["use", "can"], and: ["the", "my"]
+    };
+    const FALLBACK_PRED = ["technology", "virtual", "future"];
+
+    function aiScanFace() {
+      if (aiScanned) return;
+      $("aiScanline").classList.add("on");
+      $("aiFaceBtn").classList.add("lock");
+      $("aiFaceStatus").textContent = "بيحلل ملامح الوجه... / analyzing...";
+      setTimeout(() => {
+        $("aiScanline").classList.remove("on");
+        $("aiFaceIcon").innerHTML = '<svg viewBox="0 0 64 64" fill="none" stroke="#34d399" stroke-width="3"><circle cx="32" cy="32" r="18"/><path d="M22 28c1.5-2 4-2 5.5 0M36.5 28c1.5-2 4-2 5.5 0"/><path d="M22 38c3 5 7 7 10 7s7-2 10-7"/></svg>';
+        $("aiFace").style.borderColor = "#34d399";
+        $("aiFaceStatus").textContent = "✓ تم التعرف على وجهك — الهاتف اتفتح";
+        $("aiFaceBtn").textContent = "الهاتف مفتوح / Phone unlocked";
+        $("aiFaceBtn").classList.remove("lock");
+        aiScanned = true;
+        stepDone("aiStep1");
+        note("aiPredStatus", "✓ الآلة عرفت مين انت من غير كلمة سر — ده التعرف على الوجه.", true);
+        updateProgress();
+      }, 1300);
+    }
+
+    function aiRenderPreds(words) {
+      $("predRow").innerHTML = words.map((w) =>
+        `<button type="button" class="predChip" data-w="${w}" onclick="aiPick('${w}')">${w}</button>`).join("");
+    }
+
+    function aiPredict() {
+      const val = $("aiInput").value;
+      const words = val.trim().toLowerCase().replace(/[.,!?]/g, "").split(/\s+/).filter(Boolean);
+      const last = words.length ? words[words.length - 1] : "";
+
+      if (aiLastWord && last && aiLastWord !== last) {
+        BIGRAM[aiLastWord] = BIGRAM[aiLastWord] || [];
+        if (!BIGRAM[aiLastWord].includes(last)) BIGRAM[aiLastWord].push(last);
+      }
+      aiLastWord = last;
+
+      if (val.trim().length < 3) {
+        $("predRow").innerHTML = '<span class="text-[11px] font-bold text-slate-400">اكتب ٣ حروف على الأقل عشان الكمبيوتر يتوقع / Type 3 letters so the AI can predict</span>';
+        return;
+      }
+      const preds = (BIGRAM[last] || FALLBACK_PRED).slice(0, 3);
+      aiRenderPreds(preds);
+      if (!aiPredicted) {
+        aiPredicted = true;
+        stepDone("aiStep2");
+        note("aiPredStatus", "✓ الكمبيوتر توقع الكلمة الجاية من الكلمات اللي كتبتها. اضغط على واحدة.", true);
+      }
+      updateProgress();
+    }
+
+    function aiPick(word) {
+      const box = $("aiInput");
+      box.value = box.value.replace(/\s+$/, "") + " " + word;
+      aiAccepted = true;
+      aiLastWord = word;
+      aiPredict();
+      note("aiPredStatus", "✓ قبلت توقع الكمبيوتر. الكمبيوتر بيتعلم من الكلمات اللي انت كتبتها.", true);
+      updateProgress();
+    }
+
+    /* ---------------- Progress ---------------- */
+
+    function vrScore() { return (vrHeadset ? 1 : 0) + vrFound.size; }
+    function arScore() {
+      return (arCamera ? 1 : 0) + (arPlaced ? 1 : 0) + (arResized ? 1 : 0)
+        + (document.querySelector('input[name="ar1"]:checked')?.value === "a" ? 1 : 0)
+        + (document.querySelector('input[name="ar2"]:checked')?.value === "a" ? 1 : 0);
+    }
+    function aiScore() {
+      return (aiScanned ? 1 : 0) + (aiPredicted ? 1 : 0) + (aiAccepted ? 1 : 0)
+        + (document.querySelector('input[name="ai1"]:checked')?.value === "a" ? 1 : 0)
+        + (document.querySelector('input[name="ai2"]:checked')?.value === "a" ? 1 : 0);
+    }
+
+    function updateProgress() {
+      try {
+        let completed = 0;
+        ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10"].forEach((n) => {
+          if (document.querySelector('input[name="' + n + '"]:checked')) completed += 1;
+        });
+        if (document.querySelector('input[name="ar1"]:checked') && document.querySelector('input[name="ar2"]:checked')) stepDone("arStep4");
+        if (document.querySelector('input[name="ai1"]:checked') && document.querySelector('input[name="ai2"]:checked')) stepDone("aiStep3");
+        if (vrScore() === 5) completed += 1;
+        if (arScore() === 5) completed += 1;
+        if (aiScore() === 5) completed += 1;
+
+        const pct = Math.round((completed / TOTAL_STEPS) * 100);
+        $("progressBarFill").style.width = pct + "%";
+        $("progressCounter").textContent = completed + " / " + TOTAL_STEPS;
+      } catch (err) {
+        console.error("Error in updateProgress:", err);
+      }
+    }
+
+    /* ---------------- Grading and submit ---------------- */
+
+    $("step2Exam").addEventListener("submit", function (e) {
+      e.preventDefault();
+      try {
+        const name = studentName();
+        const num = studentNumber();
+
+        const mcqKey = { q1: "b", q2: "a", q3: "a", q4: "a", q5: "b" };
+        const tfKey = { q6: "T", q7: "F", q8: "T", q9: "F", q10: "T" };
+
+        let mcqScore = 0;
+        Object.keys(mcqKey).forEach((q) => {
+          const checked = document.querySelector('input[name="' + q + '"]:checked');
+          if (checked && checked.value === mcqKey[q]) mcqScore += 1;
+        });
+
+        let tfScore = 0;
+        Object.keys(tfKey).forEach((q) => {
+          const checked = document.querySelector('input[name="' + q + '"]:checked');
+          if (checked && checked.value === tfKey[q]) tfScore += 1;
+        });
+
+        const vr = vrScore(), ar = arScore(), ai = aiScore();
+        const theoryScore = mcqScore + tfScore;
+        const totalScore = theoryScore + vr + ar + ai;
+        const percentage = Math.round((totalScore / MAX_SCORE) * 100);
+
+        $("progressBarFill").style.width = "100%";
+        $("progressCounter").textContent = TOTAL_STEPS + " / " + TOTAL_STEPS;
+
+        $("resStudentName").textContent = name;
+        $("resStudentNumber").textContent = num;
+        $("resScoreValue").textContent = totalScore;
+        $("resPercentage").textContent = percentage + "%";
+        $("resMcq").textContent = mcqScore + " / 5";
+        $("resTf").textContent = tfScore + " / 5";
+        $("resVr").textContent = vr + " / 5";
+        $("resAr").textContent = ar + " / 5";
+        $("resAi").textContent = ai + " / 5";
+
+        if (GOOGLE_FORM_CONFIG.enabled) {
+          const payload = new URLSearchParams();
+          payload.append(GOOGLE_FORM_CONFIG.entries.studentName, name);
+          payload.append(GOOGLE_FORM_CONFIG.entries.studentNumber, num);
+          payload.append(
+            GOOGLE_FORM_CONFIG.entries.score,
+            totalScore + " / " + MAX_SCORE + " (" + percentage + "%) - Theory: " + theoryScore + "/10 | VR: " + vr + "/5 | AR: " + ar + "/5 | AI: " + ai + "/5"
+          );
+
+          fetch(GOOGLE_FORM_CONFIG.actionUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: payload.toString()
+          }).catch((err) => console.error("Google Form sync error:", err));
+        }
+
+        $("step2Exam").classList.add("hidden");
+        $("step3Result").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        console.error("Error submitting exam:", err);
+      }
+    });
+
+    $("studentNumber").addEventListener("input", function () {
+      this.value = arDigitsToLatin(this.value).replace(/[^\d]/g, "").slice(0, 6);
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>
