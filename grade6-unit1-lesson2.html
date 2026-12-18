@@ -72,6 +72,26 @@
     .prob .bar i{display:block;height:100%;background:#34d399}
 
     @media (prefers-reduced-motion:reduce){.pulse,.popup-animate,.aiScanline.on{animation:none}}
+      #vrStage{height:clamp(245px,78vw,370px);outline-offset:-4px}
+    #vrCanvas,.vrLens{width:100%;height:100%;position:absolute;inset:0;display:block}
+    .vrLens{pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 54%,#02061770 83%,#020617d9 100%)}
+    .vrReticle{top:50%;width:33px;height:33px;margin:-16.5px 0 0 -16.5px}
+    #vrStage.visiting .vrReticle{display:none}
+    #vrStage [hidden],#faceLab [hidden]{display:none!important}
+    .vr-controls{display:grid;grid-template-columns:44px 1fr auto 44px;gap:7px;align-items:center;padding:8px;background:#0f172a;color:#e2e8f0}
+    .vr-controls button,.face-controls button,.face-next{min-height:44px;padding:5px 8px;border-radius:10px;font-size:12px;font-weight:800;background:#253752;color:white;line-height:1.2}
+    .vr-controls #vrSelectBtn,.face-next{background:#047857}.vr-controls button:disabled,.face-controls button:disabled{opacity:.48}
+    .vr-controls small,.face-controls small,.face-next small,.face-profiles small{display:block;margin-top:3px;font-size:10px;direction:rtl}
+    .face-phone{max-width:350px;margin-inline:auto;border:5px solid #0f172a;border-radius:26px;overflow:hidden;background:linear-gradient(145deg,#112a42,#0a1221);box-shadow:0 8px 20px #182c4735;color:#e4f1fa;padding:0 10px 11px;text-align:center}
+    .face-notch{margin:0 auto 8px;width:55px;height:9px;border-radius:0 0 8px 8px;background:#0a1221}
+    .face-lock{display:flex;align-items:center;justify-content:center;gap:7px;min-height:43px;margin-bottom:5px;font-size:12px;font-weight:800}
+    .face-lock svg{width:22px;height:22px;color:#9be8f1}.face-lock:has([data-state=open]){color:#86efac}.face-lock:has([data-state=rejected]){color:#fecaca}
+    .face-profiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px}.face-profiles>div{border:1px solid #41647d;border-radius:11px;padding:6px;background:#112a40}
+    .face-portrait{max-width:98px;margin:0 auto 4px;position:relative;overflow:hidden}.face-portrait svg{display:block;width:100%}
+    .face-scanning::after{content:'';position:absolute;left:0;right:0;height:2px;background:#8dfcf4;box-shadow:0 0 9px #8dfcf4;animation:scanmove .6s linear infinite}
+    .face-comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:7px}.face-comparison>div{background:#423046;color:#fecaca;border-radius:7px;padding:5px 2px;font-size:9px;line-height:1.3}.face-comparison>div[data-match=true]{background:#16433b;color:#bbf7d0}
+    .face-controls{display:grid;grid-template-columns:1fr 1fr;gap:6px}.face-controls button[aria-pressed=true]{background:#075985;box-shadow:inset 0 0 0 2px #7dd3fc}.face-controls #faceScan{grid-column:1/-1;background:#075985}.face-next{width:100%}
+    @media(prefers-reduced-motion:reduce){.face-scanning::after{animation:none;top:48%}}
   </style>
 </head>
 <body class="bg-[#0b1320] text-slate-900 min-h-screen antialiased selection:bg-emerald-500 selection:text-white">
@@ -170,7 +190,6 @@
             </label>
             <input type="text" id="studentName" placeholder="اكتب اسمك بالكامل" autocomplete="name"
               class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition text-sm sm:text-base font-medium" />
-            <p id="nameLockNote" class="hidden text-[11px] sm:text-xs text-emerald-700 font-extrabold mt-1.5">✓ الاسم متأكد من قايمة الأستاذ ومربوط برقمك<span class="en block text-emerald-600 font-bold">Name confirmed from the teacher's list and locked to your number</span></p>
           </div>
           <div>
             <label for="studentNumber" class="block text-sm font-extrabold text-slate-800 mb-2">
@@ -178,7 +197,7 @@
             </label>
             <input type="text" id="studentNumber" inputmode="numeric" placeholder="مثال: 1147" autocomplete="off"
               class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition text-sm sm:text-base font-medium tracking-widest" />
-            <p class="text-[11px] sm:text-xs text-slate-500 font-semibold mt-1.5">نفس الرقم اللي بتدخل بيه المنصة — عليه بتتسجل درجتك.</p>
+            <p class="text-[11px] sm:text-xs text-slate-500 font-semibold mt-1.5">اكتب اسمك ورقمك في المنصة. الامتحان بيتحقق من الرقم بس، والمدرس بيراجع الاسم مع النتيجة.</p>
           </div>
         </div>
 
@@ -433,8 +452,8 @@
         </div>
 
         <div class="p-3 sm:p-6 space-y-4">
-          <p class="en font-bold text-slate-900 text-sm sm:text-base" dir="ltr">Put on the headset, turn around the scene, and stop at each VR application from the lesson and select it with the reticle in the middle.</p>
-          <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold text-right" dir="rtl">البس السماعة، ولف حولك في المشهد، ووقف عند كل تطبيق من تطبيقات الواقع الافتراضي اللي في الدرس واختاره بالعلامة اللي في النص.</p>
+          <p class="en font-bold text-slate-900 text-sm sm:text-base" dir="ltr">Enter the virtual gallery. Drag to look around, or use the arrows. Aim the centre dot at an exhibit, enter it, and visit all four VR experiences.</p>
+          <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold text-right" dir="rtl">ادخل المعرض الافتراضي. اسحب عشان تبص حواليك أو استخدم الأسهم. وجّه النقطة اللي في النص للمعرض وادخله، وزُر تجارب الواقع الافتراضي الأربع.</p>
 
           <div class="grid grid-cols-3 gap-1.5 text-center">
             <div id="vrStep1" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">1<br /><span class="en text-[9px]" dir="ltr">Headset</span><br /><span class="font-ar text-[9px]" dir="rtl">السماعة</span></div>
@@ -446,29 +465,22 @@
           </div>
 
           <div class="os rounded-xl overflow-hidden border-4 border-slate-800" dir="ltr">
-            <div id="vrStage" class="vrStage">
-              <div class="vrSky"></div>
-              <div id="vrFar" class="vrLayer"></div>
-              <div id="vrNear" class="vrLayer"></div>
-              <div class="vrGround"></div>
-              <div id="vrStrip" class="vrStrip"></div>
-              <div class="vrReticle"><span></span></div>
-              <div id="vrHud" class="vrHud">0°</div>
+            <div id="vrStage" class="vrStage" tabindex="0" aria-label="Virtual reality gallery. Drag or use the arrow keys to look around.">
+              <canvas id="vrCanvas" aria-hidden="true"></canvas><div class="vrLens" aria-hidden="true"></div>
+              <div class="vrReticle" aria-hidden="true"><span></span></div><div id="vrHud" class="vrHud">0°</div>
               <div id="vrCover" class="vrCover">
-                <div class="w-12 h-12"><svg viewBox="0 0 64 64" fill="none" stroke="#a7f3d0" stroke-width="3"><rect x="6" y="22" width="52" height="20" rx="9"/><circle cx="20" cy="32" r="6" fill="#34d399" stroke="none"/><circle cx="44" cy="32" r="6" fill="#34d399" stroke="none"/></svg></div>
-                <div class="font-extrabold text-sm">محتاج تلبس سماعة الرأس الأول</div>
-                <div class="en text-[11px] font-bold text-slate-300">You need to put on the VR headset first</div>
-                <button type="button" onclick="vrWearHeadset()" class="mt-1 px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-sm cursor-pointer">البس السماعة / Put it on</button>
+                <div class="font-extrabold text-lg">Virtual gallery</div><div lang="ar" dir="rtl">المعرض الافتراضي</div>
+                <button type="button" onclick="vrWearHeadset()" class="mt-2 px-5 py-3 rounded-xl bg-emerald-500 text-slate-950 font-extrabold">Start headset simulation<small class="block" lang="ar">ابدأ محاكاة النظارة</small></button>
               </div>
             </div>
-            <div class="bg-slate-900 flex items-center justify-between gap-2 px-2 py-1.5 text-xs text-white">
-              <button type="button" onclick="vrLook(-1)" class="px-3 py-1 rounded bg-slate-700 font-bold" aria-label="Look left">◀</button>
-              <button type="button" id="vrSelectBtn" onclick="vrSelect()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-extrabold disabled:bg-slate-700 disabled:text-slate-400" disabled>اختار / Select</button>
-              <span id="vrCount" dir="ltr" class="font-extrabold text-emerald-400">0 / 4</span>
-              <button type="button" onclick="vrLook(1)" class="px-3 py-1 rounded bg-slate-700 font-bold" aria-label="Look right">▶</button>
+            <div class="vr-controls" dir="ltr">
+              <button type="button" onclick="vrLook(-1)" aria-label="Look left">◀</button>
+              <button type="button" id="vrSelectBtn" onclick="vrSelect()" disabled>Enter exhibit<small>ادخل المعرض</small></button>
+              <span id="vrCount" class="font-extrabold text-emerald-400">0 / 4</span>
+              <button type="button" onclick="vrLook(1)" aria-label="Look right">▶</button>
             </div>
           </div>
-          <div id="vrStatus" aria-live="polite" class="p-3 rounded-xl bg-slate-200/70 text-slate-700 text-xs sm:text-sm font-semibold">الحالة: اضغط على سماعة الرأس عشان تدخل المشهد.</div>
+          <div id="vrStatus" aria-live="polite" class="p-3 rounded-xl bg-slate-200/70 text-slate-700 text-xs sm:text-sm font-semibold"><span class="en block">Start the headset simulation to explore.</span><span class="font-ar block">ابدأ محاكاة النظارة عشان تستكشف المكان.</span></div>
         </div>
       </section>
 
@@ -591,23 +603,30 @@
           </div>
 
           <!-- 1: face unlock -->
-          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3 space-y-2">
-            <div class="text-[11px] font-extrabold text-slate-600">Unlock the phone with your face / ١) فتح الهاتف بالوجه</div>
-            <div class="aiPhone" dir="ltr">
-              <div class="aiScreen">
-                <div class="aiFace" id="aiFace"><span id="aiFaceIcon" class="flex items-center justify-center w-full h-full"><svg viewBox="0 0 64 64" fill="none" stroke="#e2e8f0" stroke-width="3"><circle cx="32" cy="32" r="18"/><circle cx="25" cy="27" r="2.6" fill="#e2e8f0" stroke="none"/><circle cx="39" cy="27" r="2.6" fill="#e2e8f0" stroke="none"/><path d="M23 38c3 4 6 6 9 6s6-2 9-6"/></svg></span><div class="aiScanline" id="aiScanline"></div></div>
-                <div id="aiFaceStatus" class="text-[11px] font-extrabold text-slate-300">الهاتف مقفول — امسح وجهك عشان يفتح</div>
-                <button type="button" id="aiFaceBtn" onclick="aiScanFace()" class="px-4 py-2 rounded-xl bg-sky-500 text-slate-950 font-extrabold text-xs cursor-pointer">امسح وجهك / Scan your face</button>
-              </div>
+          <div id="faceLab" class="rounded-2xl border border-slate-200 bg-slate-50 p-3 space-y-3">
+            <div><div class="en font-extrabold text-slate-900">1. Face unlock simulator</div><div class="font-ar text-sm font-bold">١. محاكاة فتح الهاتف بالوجه</div></div>
+            <div class="space-y-1 text-xs text-slate-700">
+              <p class="en">Compare the saved profile with the face at the lock screen. Predict what the phone will do, then scan to test your decision. Try both faces.</p>
+              <p class="font-ar">قارن الوجه المحفوظ بالوجه أمام شاشة القفل. توقّع ما سيفعله الهاتف، ثم شغّل الفحص لتختبر قرارك. جرّب الوجهين.</p>
+              <p class="en font-bold text-emerald-800">Fictional profiles only. This activity does not use your camera or face.</p>
+              <p class="font-ar font-bold text-emerald-800">شخصيات خيالية فقط. المهمة دي لا تستخدم كاميرتك أو وجهك.</p>
             </div>
-            <div id="aiFaceDecide" class="hidden space-y-2 pt-1">
-              <div class="text-[11px] font-extrabold text-slate-700">What made the phone open? Choose / إيه اللي خلّى الهاتف يفتح؟ اختار</div>
-              <div class="grid grid-cols-3 gap-2">
-                <button type="button" onclick="aiFacePick('face')" class="py-2 rounded-xl bg-white border-2 border-slate-200 text-[11px] font-extrabold text-slate-800 cursor-pointer">التعرف على الوجه<span class="en block text-[10px] text-slate-500">Facial recognition</span></button>
-                <button type="button" onclick="aiFacePick('predict')" class="py-2 rounded-xl bg-white border-2 border-slate-200 text-[11px] font-extrabold text-slate-800 cursor-pointer">توقع الكلمة<span class="en block text-[10px] text-slate-500">Word prediction</span></button>
-                <button type="button" onclick="aiFacePick('robot')" class="py-2 rounded-xl bg-white border-2 border-slate-200 text-[11px] font-extrabold text-slate-800 cursor-pointer">روبوت المصنع<span class="en block text-[10px] text-slate-500">Factory robot</span></button>
+            <div class="face-phone" dir="ltr">
+              <div class="face-notch" aria-hidden="true"></div>
+              <div class="face-lock"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path id="faceShackle" d="M8 11V7a4 4 0 1 1 8 0v4"/></svg><div id="aiFaceStatus" aria-live="polite"></div></div>
+              <div class="face-profiles">
+                <div><div class="face-portrait" id="faceReference"></div><strong>Saved: Lina</strong><small dir="rtl">المحفوظ: لينا</small></div>
+                <div><div class="face-portrait" id="faceCandidate"></div><strong id="faceTrial"></strong><small id="faceTrialAr" dir="rtl"></small></div>
               </div>
+              <div class="face-comparison" id="faceComparison" hidden></div>
             </div>
+            <div id="faceControls" class="face-controls" dir="ltr">
+              <button type="button" id="faceOpen" aria-pressed="false">Will unlock<small>هيفتح</small></button>
+              <button type="button" id="faceClosed" aria-pressed="false">Will stay locked<small>هيفضل مقفول</small></button>
+              <button type="button" id="faceScan" disabled>Scan demo face<small>افحص الوجه التجريبي</small></button>
+            </div>
+            <p id="faceFeedback" class="text-xs font-bold text-slate-700" aria-live="polite"></p>
+            <button type="button" id="faceNext" class="face-next hidden">Try the second face<small>جرّب الوجه الثاني</small></button>
           </div>
 
           <!-- 2: word prediction -->
@@ -651,8 +670,8 @@
 
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
             <div>
-              <p class="en font-bold text-slate-800 text-sm sm:text-base" dir="ltr"><span class="text-emerald-700 font-extrabold">أ)</span> The phone unlocked by itself when it saw your face. Which application is this?</p>
-              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">الهاتف اتفتح لوحده أول ما شاف وجهك. ده تطبيق من تطبيقات إيه؟</p>
+              <p class="en font-bold text-slate-800 text-sm sm:text-base" dir="ltr"><span class="text-emerald-700 font-extrabold">أ)</span> The demo phone unlocked when the face matched the saved profile. Which application is this?</p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">الهاتف التجريبي اتفتح لما الوجه طابق الوجه المحفوظ. ده تطبيق من تطبيقات إيه؟</p>
             </div>
             <div class="space-y-2">
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
@@ -796,13 +815,13 @@
     /* ---------------- Gate: name + student number ---------------- */
 
     const CHECKNUM_URL = "https://script.google.com/macros/s/AKfycbwdXZMzi5pAfxbH0uSDeOEho9fcmfru8nUW-KiOkhKH24bvqlQl4VcBGFTKwWONNIHg/exec";
-    let gateBusy = false, nameLocked = false;
+    let gateBusy = false, acceptedStudent = null, gateRevision = 0, nameForNumber = null;
 
     async function checkNumber(num) {
       try {
         const res = await fetch(CHECKNUM_URL + "?action=checknum&num=" + encodeURIComponent(num), { cache: "no-store" });
         const data = await res.json();
-        if (data && data.ok === true) return { ok: true, found: !!data.found, name: (data.name || "").trim() };
+        if (res.ok && data?.ok === true && typeof data.found === "boolean") return { ok: true, found: data.found };
         if (data && data.ok === false && data.error === "rate_limited") return { ok: false, rate: true };
         return { ok: false };
       } catch (e) {
@@ -824,6 +843,7 @@
 
     async function startExam() {
       if (gateBusy) return;
+      acceptedStudent = null;
       const numVal = arDigitsToLatin($("studentNumber").value);
       const nameVal = $("studentName").value.trim().replace(/\s+/g, " ");
       const errorBox = $("step1Error");
@@ -833,6 +853,8 @@
         return;
       }
 
+      nameForNumber = numVal;
+      const revision = gateRevision;
       errorBox.classList.add("hidden");
       const btn = $("startBtn");
       gateBusy = true;
@@ -841,11 +863,15 @@
       btn.innerHTML = '<span>بيتحقق من رقمك…</span><span class="en font-bold text-emerald-100">Checking your number…</span>';
 
       let res = await checkNumber(numVal);
-      if (!res.ok) res = await checkNumber(numVal);
+      if (!res.ok && revision === gateRevision) res = await checkNumber(numVal);
 
       gateBusy = false;
       btn.disabled = false;
       btn.innerHTML = btnHTML;
+      if (revision !== gateRevision || studentNumber() !== numVal || studentName() !== nameVal) {
+        gateMsg(MSG_TRY_AGAIN, "warn");
+        return;
+      }
 
       if (!res.ok) {
         gateMsg(res.rate ? MSG_RATE : MSG_TRY_AGAIN, "warn");
@@ -857,14 +883,8 @@
         return;
       }
 
-      const official = res.name || nameVal;
-      $("studentName").value = official;
-      $("studentName").readOnly = true;
-      $("studentName").classList.add("bg-emerald-50", "border-emerald-300");
-      $("nameLockNote").classList.remove("hidden");
-      nameLocked = true;
-
-      $("activeStudentName").textContent = official;
+      acceptedStudent = { name: nameVal, number: numVal };
+      $("activeStudentName").textContent = nameVal;
       $("activeStudentNumber").textContent = numVal;
 
       $("step1Card").classList.add("hidden");
@@ -872,16 +892,8 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function unlockName() {
-      if (!nameLocked) return;
-      nameLocked = false;
-      const el = $("studentName");
-      el.readOnly = false;
-      el.classList.remove("bg-emerald-50", "border-emerald-300");
-      $("nameLockNote").classList.add("hidden");
-    }
-
     function backToStep1() {
+      acceptedStudent = null;
       $("step2Exam").classList.add("hidden");
       $("step1Card").classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -981,7 +993,7 @@
       q10: { ok:"صح: التكنولوجيا المتقدمة بتساعد أصحاب الهمم في مهامهم اليومية.", okEn:"Right: advanced technology helps people of determination in their daily tasks.", hint:"فيه سطر في الدرس عن أصحاب الهمم.", hintEn:"The lesson has a line about people of determination." },
       ar1: { ok:"صح: ده الواقع المعزز.", okEn:"Right: this is augmented reality.", hint:"النموذج ظهر جوه عالمك الحقيقي، مش بدّله.", hintEn:"The model appeared inside your real world; it did not replace it." },
       ar2: { ok:"صح: بيجمع الحقيقي بالافتراضي بنماذج ثلاثية الأبعاد.", okEn:"Right: it combines real and virtual with 3D models.", hint:"التعريف في الدرس بيقول Combine.", hintEn:"The lesson definition says combine." },
-      ai1: { ok:"صح: التعرف على الوجه هو اللي فتح الهاتف.", okEn:"Right: facial recognition unlocked the phone.", hint:"الآلة عرفت وشك، يعني عرفت مين انت.", hintEn:"The machine knew your face, so it knew who you are." },
+      ai1: { ok:"صح: التعرف على الوجه هو اللي فتح الهاتف.", okEn:"Right: facial recognition unlocked the phone.", hint:"الهاتف قارن الوجه التجريبي بملامح الوجه المحفوظ.", hintEn:"The phone compared the demo face with the saved profile." },
       ai2: { ok:"صح: بيتعلم بتحليل المعلومات اللي عنده.", okEn:"Right: it learns by analyzing the information it has.", hint:"مش تخمين عشوائي، ولا كاميرا.", hintEn:"Not random guessing, and not a camera." }
     };
 
@@ -1014,142 +1026,113 @@
         : "<div class=\"en\">! " + info.hintEn + "</div><div class=\"font-ar text-[11px] mt-0.5 text-right\" dir=\"rtl\">" + info.hint + "</div>";
     }
 
-    /* ---------------- Part 3: VR lab ---------------- */
-
-    const ICON = {
-      museum: '<svg viewBox="0 0 64 64" fill="none" stroke="#e2e8f0" stroke-width="3"><path d="M6 22 32 8l26 14"/><path d="M10 26h44M14 26v22M26 26v22M38 26v22M50 26v22M8 50h48M6 56h52"/></svg>',
-      plane: '<svg viewBox="0 0 64 64" fill="#e2e8f0"><path d="M4 34 58 12l-6 16-26 8 26 6-4 14-18-12-8 6z"/></svg>',
-      space: '<svg viewBox="0 0 64 64" fill="none" stroke="#e2e8f0" stroke-width="3"><path d="M32 8c8 6 12 16 12 24l-6 8H26l-6-8c0-8 4-18 12-24z"/><circle cx="32" cy="26" r="5"/><path d="M26 40 18 52l8-2M38 40l8 12-8-2M32 44v12"/></svg>',
-      dino: '<svg viewBox="0 0 100 80" fill="#4ade80"><path d="M4 40 20 32l-2 12z"/><ellipse cx="42" cy="42" rx="22" ry="15"/><path d="M52 38 62 14h8l-8 26z"/><ellipse cx="68" cy="14" rx="11" ry="7"/><rect x="30" y="52" width="9" height="22" rx="3"/><rect x="46" y="52" width="9" height="22" rx="3"/><path d="M60 52h14v6H60z"/><circle cx="72" cy="12" r="2" fill="#052e16"/></svg>',
-      pizza: '<svg viewBox="0 0 64 64" fill="none" stroke="#fbbf24" stroke-width="3"><circle cx="32" cy="34" r="22"/><circle cx="26" cy="28" r="3" fill="#f87171" stroke="none"/><circle cx="38" cy="36" r="3" fill="#f87171" stroke="none"/><circle cx="30" cy="44" r="3" fill="#f87171" stroke="none"/></svg>',
-      guitar: '<svg viewBox="0 0 64 64" fill="none" stroke="#f0abfc" stroke-width="3"><path d="M40 22 54 8"/><circle cx="26" cy="40" r="14"/><circle cx="26" cy="40" r="4"/><path d="M36 30 46 20"/></svg>'
-    };
-    const DECOR = {
-      tree: '<svg viewBox="0 0 64 64"><path d="M32 8 46 30H38l10 16H16l10-16h-8z" fill="#166534"/><rect x="29" y="46" width="6" height="12" fill="#7c2d12"/></svg>',
-      hill: '<svg viewBox="0 0 64 64"><path d="M2 54 22 22l14 20 8-10 18 22z" fill="#0f766e"/></svg>',
-      star: '<svg viewBox="0 0 64 64"><path d="M32 10 38 26l17 1-13 11 4 17-14-9-14 9 4-17L9 27l17-1z" fill="#fde68a"/></svg>'
-    };
-    const VR_ITEMS = [
-      { k: "museum", ar: "متحف", en: "Museum", pos: 25, step: "vr:museum", ok: true },
-      { k: "plane", ar: "طائرة", en: "Plane", pos: 35, step: "vr:plane", ok: true },
-      { k: "space", ar: "الفضاء", en: "Space", pos: 45, step: "vr:space", ok: true },
-      { k: "dino", ar: "ديناصورات", en: "Dinosaurs", pos: 55, step: "vr:dino", ok: true },
-      { k: "pizza", ar: "بيتزا", en: "Pizza", pos: 65, ok: false },
-      { k: "guitar", ar: "جيتار", en: "Guitar", pos: 75, ok: false }
+    /* Headset simulator: perspective projection from inside a circular gallery. */
+    const vrBays = [
+      { key:'museum', angle:45, en:'Museum', ar:'المتحف', sky:'#776149', floor:'#c7884b', accent:'#f5c779' },
+      { key:'plane', angle:135, en:'Flight simulator', ar:'محاكاة الطيران', sky:'#2a6f97', floor:'#324753', accent:'#a5d8f3' },
+      { key:'space', angle:225, en:'Space journey', ar:'رحلة إلى الفضاء', sky:'#09152f', floor:'#42396a', accent:'#c6a9ff' },
+      { key:'dino', angle:315, en:'Dinosaur forest', ar:'غابة الديناصورات', sky:'#387477', floor:'#3d613a', accent:'#b4e68b' }
     ];
-    const VR_DECOR = [{ t:"tree", pos:2 }, { t:"hill", pos:16 }, { t:"star", pos:31 }, { t:"tree", pos:46 }, { t:"hill", pos:61 }, { t:"star", pos:76 }, { t:"tree", pos:91 }];
-
-    let vrHeadset = false, vrBuilt = false, vrOffset = 0, vrSwept = 0, vrDragged = false, vrHot = null;
+    let vrHeadset = false, vrYaw = 0, vrPitch = 0, vrHot = null, vrInside = null;
     const vrFound = new Set();
-
-    function vrBuild() {
-      if (vrBuilt) return;
-      vrBuilt = true;
-      const stage = $("vrStage"), strip = $("vrStrip");
-      strip.style.width = (stage.clientWidth * 2) + "px";
-      strip.innerHTML = VR_DECOR.map((d) => `<span class="vrDecor" style="left:${d.pos}%">${DECOR[d.t]}</span>`).join("")
-        + VR_ITEMS.map((it) => `<button type="button" class="vrObj" data-k="${it.k}" style="left:${it.pos}%">${ICON[it.k]}<small>${it.ar}<br />${it.en}</small></button>`).join("");
-      strip.querySelectorAll(".vrObj").forEach((el) => el.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (!vrDragged) vrSelect();
-      }));
-      vrApply();
-    }
-
-    function vrMaxOffset() { return Math.max(0, $("vrStrip").scrollWidth - $("vrStage").clientWidth); }
-    function vrClamp(v) { return Math.max(0, Math.min(v, vrMaxOffset())); }
-
-    function vrApply() {
-      $("vrStrip").style.transform = "translateX(" + (-vrOffset) + "px)";
-      $("vrFar").style.transform = "translateX(" + (-vrOffset * 0.35) + "px)";
-      $("vrNear").style.transform = "translateX(" + (-vrOffset * 0.7) + "px)";
-      const deg = Math.round((vrOffset / Math.max(1, vrMaxOffset())) * 360);
-      $("vrHud").textContent = deg + "° • " + (vrFound.size) + "/4";
-      vrFindHot();
-    }
-
-    function vrFindHot() {
-      const stage = $("vrStage");
-      const centre = stage.clientWidth / 2;
-      let best = null, bestD = 70;
-      stage.querySelectorAll(".vrObj").forEach((el) => {
-        const x = el.offsetLeft - vrOffset;
-        const d = Math.abs(x - centre);
-        if (d < bestD) { bestD = d; best = el; }
-      });
-      if (vrHot && vrHot !== best) vrHot.classList.remove("hot");
-      vrHot = best;
-      if (vrHot) vrHot.classList.add("hot");
-      document.querySelector(".vrReticle").classList.toggle("hot", !!vrHot);
-      $("vrSelectBtn").disabled = !vrHot || !vrHeadset;
-    }
-
-    function vrWearHeadset() {
-      vrBuild();
-      vrHeadset = true;
-      $("vrCover").classList.add("hidden");
-      note("vrStatus", "✓ لبست السماعة. لف حولك بالسحب، ووقف عند كل تطبيق من الدرس واختاره بالعلامة اللي في النص.", true);
-      vrApply();
-      updateProgress();
-    }
-
-    function vrTurnBy(delta) {
-      vrOffset = vrClamp(vrOffset + delta);
-      vrSwept += Math.abs(delta);
-      vrApply();
-      if (vrSwept > $("vrStage").clientWidth * 0.55) markStep("vr:turn");
-    }
-
-    function vrLook(dir) {
-      if (!vrHeadset) return note("vrStatus", "البس سماعة الرأس الأول.");
-      vrTurnBy(dir * $("vrStage").clientWidth * 0.2);
-    }
-
-    function vrSelect() {
-      if (!vrHeadset) return;
-      if (!vrHot) return note("vrStatus", "وقف عند حاجة الأول، وبعدين اختار.");
-      const item = VR_ITEMS.find((i) => i.k === vrHot.dataset.k);
-      if (item.ok) {
-        if (vrFound.has(item.k)) return note("vrStatus", "التطبيق ده اخترته خلاص.");
-        vrFound.add(item.k);
-        vrHot.classList.add("found");
-        vrHot.classList.remove("hot");
-        $("vrCount").textContent = vrFound.size + " / 4";
-        markStep(item.step);
-        note("vrStatus", vrFound.size === 4
-          ? "✓ تمام! دي تطبيقات الواقع الافتراضي الأربعة اللي في الدرس: المتاحف، الطيران بطائرة، السفر للفضاء، وغابة الديناصورات."
-          : "✓ صح — " + item.ar + " من تطبيقات الواقع الافتراضي في الدرس. فاضل " + (4 - vrFound.size) + ".", true);
-        vrApply();
+    const rad = a => a * Math.PI / 180;
+    const wrap = a => (a % 360 + 360) % 360;
+    const deltaAngle = (a,b) => wrap(a-b+180)-180;
+    function vrScene(g,b,w,h) {
+      g.save(); g.scale(w/360,h/240);
+      const grad=g.createLinearGradient(0,0,0,240); grad.addColorStop(0,b.sky);grad.addColorStop(1,b.floor);
+      g.fillStyle=grad; g.fillRect(0,0,360,240);
+      function shape(c,...pts){g.fillStyle=c;g.beginPath(); pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();}
+      function ell(c,x,y,rx,ry){g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill();}
+      if(b.key==='museum'){
+        shape('#30211c',[0,0],[90,38],[90,151],[0,220]);shape('#472b24',[360,0],[270,38],[270,151],[360,220]);
+        shape('#ebcda4',[90,38],[270,38],[270,151],[90,151]);shape('#8a5a3f',[0,240],[90,151],[270,151],[360,240]);
+        for(let i=0;i<3;i++){let x=104+i*54;g.fillStyle='#513028';g.fillRect(x,56,42,54);g.fillStyle=['#338a90','#b55040','#567399'][i];g.fillRect(x+4,60,34,46);ell('#f0ce7a',x+22,76,8,8);shape('#5e3d38',[x+4,103],[x+17,82],[x+38,103]);}
+        shape('#392c28',[146,190],[165,157],[198,157],[217,190]);ell('#e6c48f',181,140,15,18);
+        for(let i=0;i<5;i++) shape('#a97751',[0,i*14+210],[360,i*14+210],[360,i*14+211],[0,i*14+211]);
+      } else if(b.key==='plane'){
+        shape('#7fb7bd',[0,160],[180,85],[360,160],[360,230],[0,230]);shape('#3b4652',[71,217],[167,99],[194,99],[293,217]);
+        for(let i=0;i<6;i++){let y=112+i*i*3;shape('#dae9e8',[178-i,y],[183+i,y],[185+i,y+4+i],[177-i,y+4+i]);}
+        shape('#c8e4e5',[0,60],[52,49],[102,60],[49,67],[0,66]);shape('#accdd2',[246,76],[293,61],[338,70],[360,76],[360,82],[298,78]);
+        shape('#142530',[0,0],[15,0],[57,155],[303,155],[345,0],[360,0],[360,240],[0,240]);
+        shape('#304657',[0,175],[56,155],[303,155],[360,175],[360,180],[303,162],[56,162],[0,180]);
+        for(let i=0;i<5;i++){ell('#58677d',88+i*46,190,15,15);ell('#102836',88+i*46,190,12,12);shape('#72e1d4',[87+i*46,190],[96+i*46,184],[89+i*46,192]);}
+      } else if(b.key==='space'){
+        for(let i=0;i<68;i++)ell(i%3?'#c5d8fe':'#f4dba0',(i*83+17)%360,(i*i*7+13)%238,i%4===0?1.4:.6,i%4===0?1.4:.6);
+        ell('#8fd2f9',224,117,71,71);ell('#338acc',225,118,66,66);shape('#8fbc87',[193,72],[228,64],[255,89],[247,115],[225,103],[211,124],[181,112]);shape('#80b69e',[249,125],[274,125],[263,151],[243,160],[230,147]);
+        shape('#a8b9ca',[0,196],[94,159],[111,178],[80,207],[56,240],[0,240]);shape('#557fa8',[0,206],[74,181],[87,187],[53,221],[0,239]);
       } else {
-        vrHot.classList.add("wrong");
-        setTimeout(() => vrHot && vrHot.classList.remove("wrong"), 900);
-        note("vrStatus", "✗ " + item.ar + " مش من تطبيقات الواقع الافتراضي اللي في الدرس.");
+        for(let i=0;i<17;i++){let x=i*24;shape(i%2?'#224e4a':'#2e6561',[x,0],[x+16,0],[x+10,168],[x+4,190]);ell('#1d5046',x,22+i%3*13,31,22);}
+        shape('#668c54',[0,164],[189,145],[360,155],[360,240],[0,240]);ell('#304e32',181,192,101,11);ell('#829347',165,139,55,33);
+        shape('#556d3c',[123,135],[63,137],[29,118],[52,150],[128,158]);shape('#92a953',[197,131],[227,51],[243,48],[235,83],[216,159]);ell('#a9bd66',246,51,25,13);ell('#222923',254,48,3,3);
+        for(let x of [135,157,184,204])shape('#667e45',[x-9,148],[x+9,150],[x+10,191],[x-10,191]);
       }
+      g.restore();
     }
-
-    (function vrDrag() {
-      const stage = $("vrStage");
-      let start = null, base = 0;
-      stage.addEventListener("pointerdown", (e) => {
-        if (!vrHeadset) return;
-        start = e.clientX; base = vrOffset; vrDragged = false;
-        stage.classList.add("grabbing");
-      });
-      stage.addEventListener("pointermove", (e) => {
-        if (start === null) return;
-        const dx = e.clientX - start;
-        if (Math.abs(dx) > 6) vrDragged = true;
-        const next = vrClamp(base - dx);
-        vrSwept += Math.abs(next - vrOffset);
-        vrOffset = next;
-        vrApply();
-        if (vrSwept > stage.clientWidth * 0.55) markStep("vr:turn");
-      });
-      ["pointerup", "pointercancel", "pointerleave"].forEach((t) => stage.addEventListener(t, () => {
-        start = null;
-        stage.classList.remove("grabbing");
-        setTimeout(() => { vrDragged = false; }, 60);
-      }));
+    function vrApply() {
+      const c=$('vrCanvas'), w=c.clientWidth, h=c.clientHeight;
+      if(!w||!h)return;
+      const d=Math.min(devicePixelRatio||1,2);
+      if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);}
+      const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);
+      if(vrInside){vrScene(g,vrInside,w,h);vrHot=null;}
+      else {
+        const f=Math.min(w,h)*.89, a=rad(vrYaw), p=rad(vrPitch);
+        const project=([x,y,z])=>{const X=x*Math.cos(a)-z*Math.sin(a), Z=x*Math.sin(a)+z*Math.cos(a), Y=y*Math.cos(p)-Z*Math.sin(p);return [X,Y,y*Math.sin(p)+Z*Math.cos(p)];};
+        const screen=([x,y,z])=>[w/2+x*f/z,h/2-y*f/z];
+        const point=(ang,r,y)=>[Math.sin(rad(ang))*r,y,Math.cos(rad(ang))*r];
+        function poly(points,color,stroke){
+          const v=points.map(project), out=[];v.forEach((q,i)=>{const t=v[(i+1)%v.length];if(q[2]>=.12)out.push(q);if((q[2]>=.12)!==(t[2]>=.12)){const k=(.12-q[2])/(t[2]-q[2]);out.push([q[0]+k*(t[0]-q[0]),q[1]+k*(t[1]-q[1]),.12]);}});
+          if(out.length<3)return;g.beginPath();out.map(screen).forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=color;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=1;g.stroke();}
+        }
+        g.fillStyle='#0e1723';g.fillRect(0,0,w,h);
+        poly([[-30,2.1,-30],[30,2.1,-30],[30,2.1,30],[-30,2.1,30]],'#132534');
+        for(let i=0;i<8;i++){const L=i*45-2,R=i*45+2;poly([point(L,2.6,2.08),point(L,5.7,2.08),point(R,5.7,2.08),point(R,2.6,2.08)],'#8dd5d0');}
+        poly([[-30,-1.45,-30],[30,-1.45,-30],[30,-1.45,30],[-30,-1.45,30]],'#21364a');
+        for(let i=0;i<16;i++){
+          const A=i*22.5,B=A+22.5;
+          for(let r of [1,2,3,4,5,6])poly([point(A,r-.95,-1.44),point(A,r,-1.44),point(B,r,-1.44),point(B,r-.95,-1.44)],(r+i)%2?'#25384a':'#293e51','#3e576c');
+          poly([point(A,6,-1.45),point(B,6,-1.45),point(B,6,2.1),point(A,6,2.1)],i%2?'#182b3b':'#1e3244','#38546a');
+          poly([point(A,5.98,1.72),point(B,5.98,1.72),point(B,5.98,1.78),point(A,5.98,1.78)],'#42a998');
+        }
+        vrBays.forEach(b=>{
+          if(Math.abs(deltaAngle(b.angle,vrYaw))>77)return;
+          const q=project(point(b.angle,5.66,0));if(q[2]<.8)return;
+          const [x,y]=screen(q), scale=f/q[2], bw=scale*2.92,bh=scale*1.95;
+          if(x+bw/2<0||x-bw/2>w)return;
+          g.fillStyle=vrFound.has(b.key)?'#67dcb4':'#528aa1';g.fillRect(x-bw/2-4,y-bh/2-4,bw+8,bh+8);
+          g.save();g.translate(x-bw/2,y-bh/2);vrScene(g,b,bw,bh);g.restore();
+          g.fillStyle='#102638';g.fillRect(x-bw/2,y+bh/2+3,bw,19);
+          g.fillStyle='#e6f6ff';g.font='bold 11px system-ui';g.textAlign='center';g.fillText(b.en,x,y+bh/2+16,bw-4);
+        });
+        vrHot=vrHeadset ? vrBays.find(b=>Math.abs(deltaAngle(b.angle,vrYaw))<=13&&Math.abs(vrPitch)<12):null;
+      }
+      $('vrHud').textContent=vrInside?vrInside.en:`${Math.round(wrap(vrYaw))%360}° · ${vrFound.size}/4`;
+      $('vrStage').classList.toggle('visiting',!!vrInside);
+      $('vrStage').parentElement.querySelectorAll('.vr-controls button[aria-label]').forEach(btn=>{btn.disabled=!vrHeadset||!!vrInside;});
+      $('vrStage').querySelector('.vrReticle').classList.toggle('hot',!!vrHot);
+      $('vrSelectBtn').disabled=!vrHot&&!vrInside;
+      $('vrSelectBtn').innerHTML=vrInside?'Back to gallery<small>العودة للمعرض</small>':'Enter exhibit<small>ادخل المعرض</small>';
+    }
+    function vrWearHeadset(){vrHeadset=true;$('vrCover').hidden=true;$('vrStatus').replaceChildren(...vrWords('Turn until the centre dot lines up with an exhibit.','لف لحد ما النقطة اللي في النص تبقى على المعرض.'));vrApply();updateProgress();}
+    function vrRotate(y,p){if(!vrHeadset||vrInside)return;vrYaw=wrap(vrYaw+y);vrPitch=Math.max(-36,Math.min(36,vrPitch+p));if(Math.abs(deltaAngle(vrYaw,0))>=30)markStep('vr:turn');vrApply();}
+    function vrLook(dir){vrRotate(dir*15,0);}
+    function vrSelect(){
+      if(vrInside){vrInside=null;vrApply();return;}
+      if(!vrHot)return;
+      vrInside=vrHot;vrFound.add(vrInside.key);markStep('vr:'+vrInside.key);
+      $('vrCount').textContent=vrFound.size+' / 4';
+      $('vrStatus').replaceChildren(...vrWords(`${vrInside.en} visited · ${vrFound.size} of 4`, `تمت زيارة ${vrInside.ar} · ${vrFound.size} من ٤`));
+      vrApply();
+    }
+    function vrWords(en,ar){return [en,ar].map((text,i)=>{const el=document.createElement('span');el.textContent=text;el.lang=i?'ar':'en';el.dir=i?'rtl':'ltr';el.style.display='block';return el;});}
+    (()=>{
+      const stage=$('vrStage');let last=null;
+      stage.addEventListener('pointerdown',e=>{if(!vrHeadset||vrInside||e.button!==0)return;last=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId);});
+      stage.addEventListener('pointermove',e=>{if(!last)return;vrRotate((last[0]-e.clientX)*.5,(e.clientY-last[1])*.42);last=[e.clientX,e.clientY];});
+      for(const evt of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(evt,()=>{last=null;});
+      stage.addEventListener('keydown',e=>{const d={ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,7],ArrowDown:[0,-7]};if(d[e.key]&&vrHeadset){e.preventDefault();vrRotate(...d[e.key]);}else if((e.key==='Enter'||e.key===' ')&&e.target===stage&&vrHeadset){e.preventDefault();vrSelect();}});
+      new ResizeObserver(vrApply).observe(stage);
     })();
 
     /* ---------------- Realistic 3D dinosaur (three.js, pre-rendered turntable) ---------------- */
@@ -1352,30 +1335,80 @@
     };
     const FALLBACK_PRED = ["technology", "virtual", "future"];
 
-    function aiScanFace() {
-      if (aiFaceDone) return;
-      $("aiScanline").classList.add("on");
-      $("aiFaceBtn").disabled = true;
-      $("aiFaceStatus").textContent = "بيحلل ملامح الوجه… / analyzing…";
-      setTimeout(() => {
-        $("aiScanline").classList.remove("on");
-        $("aiFaceIcon").innerHTML = '<svg viewBox="0 0 64 64" fill="none" stroke="#34d399" stroke-width="3"><circle cx="32" cy="32" r="18"/><path d="M22 28c1.5-2 4-2 5.5 0M36.5 28c1.5-2 4-2 5.5 0"/><path d="M22 38c3 5 7 7 10 7s7-2 10-7"/></svg>';
-        $("aiFace").style.borderColor = "#34d399";
-        $("aiFaceStatus").textContent = "✓ تم التعرف على وجهك — أحمد، ثقة ٩٤٪";
-        $("aiFaceBtn").textContent = "الهاتف مفتوح / Phone unlocked";
-        $("aiFaceDecide").classList.remove("hidden");
-        note("aiPredStatus", "الهاتف فتح من غير كلمة سر. اختار فوق إيه اللي عمل كده.");
-      }, 1300);
+    const faceSaved = { skin:'#e3a575', hair:'#302924', face:30, eyes:33, mouth:65, nose:55, hairline:25 };
+    const faceProfiles = [
+      { skin:'#bd805e', hair:'#35252a', face:26, eyes:45, mouth:69, nose:61, hairline:20 },
+      { ...faceSaved, face:31, eyes:34, mouth:66 }
+    ];
+    const faceMeasures = [['eyes','Eye spacing','المسافة بين العينين'],['nose','Nose position','موضع الأنف'],['mouth','Mouth position','موضع الفم']];
+    let faceRound=0, faceDecision=null, faceBusy=false;
+    function facePortrait(f){
+      const left=50-f.eyes/2, right=50+f.eyes/2;
+      return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs></defs><rect width="100" height="100" rx="10" fill="#173b56"/><path d="M15 100Q20 80 50 81T85 100" fill="#26768a"/><rect x="42" y="71" width="16" height="17" rx="5" fill="${f.skin}"/><ellipse cx="50" cy="47" rx="${f.face}" ry="35" fill="${f.skin}"/><path d="M${50-f.face} 43Q14 3 50 8T${50+f.face} 43Q68 ${f.hairline} 62 ${f.hairline}Q39 39 ${50-f.face} 43" fill="${f.hair}"/><path d="M${left-5} 41h10m${right-left-10} 0h10" stroke="${f.hair}" stroke-width="2.4" stroke-linecap="round"/><circle cx="${left}" cy="46" r="3" fill="#232224"/><circle cx="${right}" cy="46" r="3" fill="#232224"/><path d="M50 48l-3 ${f.nose-48}h6" fill="none" stroke="#a86553" stroke-width="1.8"/><path d="M42 ${f.mouth}q8 5 16 0" stroke="#713943" fill="none" stroke-width="2" stroke-linecap="round"/><g fill="#81fff1" stroke="#0c5059" stroke-width=".8"><circle cx="${left}" cy="46" r="2"/><circle cx="${right}" cy="46" r="2"/><circle cx="50" cy="${f.nose}" r="2"/><circle cx="50" cy="${f.mouth+2}" r="2"/></g></svg>`;
     }
-
-    function aiFacePick(kind) {
-      if (aiFaceDone) return;
-      if (kind !== "face") return note("aiPredStatus", "مش ده. الهاتف عرف وشك، يعني عرف مين انت.");
-      aiFaceDone = true;
-      markStep("ai:face");
-      $("aiFaceDecide").classList.add("hidden");
-      note("aiPredStatus", "✓ صح — ده التعرف على الوجه، وهو من تطبيقات الذكاء الاصطناعي.", true);
+    function faceSay(id,en,ar){$(id).replaceChildren(...vrWords(en,ar));}
+    function faceReset(){
+      faceDecision=null;faceBusy=false;
+      $('faceReference').innerHTML=facePortrait(faceSaved);
+      $('faceCandidate').innerHTML=facePortrait(faceProfiles[faceRound]);
+      $('faceTrial').textContent=`Face ${faceRound+1} / 2`;
+      $('faceTrialAr').textContent=faceRound?'الوجه ٢ من ٢':'الوجه ١ من ٢';
+      $('faceComparison').hidden=true;
+      $('faceNext').classList.add('hidden');
+      $('faceControls').hidden=false;
+      $('faceFeedback').textContent='';
+      for(const id of ['faceOpen','faceClosed']){$(id).disabled=false;$(id).setAttribute('aria-pressed','false');}
+      $('faceScan').disabled=true;
+      $('aiFaceStatus').dataset.state='locked';
+      $('faceShackle').setAttribute('d','M8 11V7a4 4 0 1 1 8 0v4');
+      faceSay('aiFaceStatus','Phone locked','الهاتف مقفول');
     }
+    function faceChoose(v){
+      if(faceBusy)return;
+      faceDecision=v;
+      $('faceOpen').setAttribute('aria-pressed',String(v));
+      $('faceClosed').setAttribute('aria-pressed',String(!v));
+      $('faceScan').disabled=false;
+    }
+    function aiScanFace(){
+      if(faceBusy||faceDecision===null||aiFaceDone)return;
+      faceBusy=true;
+      for(const id of ['faceScan','faceOpen','faceClosed'])$(id).disabled=true;
+      $('faceCandidate').classList.add('face-scanning');
+      faceSay('aiFaceStatus','Comparing face landmarks…','جاري مقارنة ملامح الوجه…');
+      setTimeout(()=>{
+        $('faceCandidate').classList.remove('face-scanning');
+        const matches=faceMeasures.map(([k])=>Math.abs(faceSaved[k]-faceProfiles[faceRound][k])<=3);
+        const match=matches.every(Boolean);
+        $('faceComparison').replaceChildren(...faceMeasures.map(([,en,ar],i)=>{
+          const row=document.createElement('div');row.dataset.match=String(matches[i]);
+          row.append(...vrWords(`${en}: ${matches[i]?'match':'different'}`,`${ar}: ${matches[i]?'متطابق':'مختلف'}`));return row;
+        }));
+        $('faceComparison').hidden=false;
+        $('aiFaceStatus').dataset.state=match?'open':'rejected';
+        $('faceShackle').setAttribute('d',match?'M8 11V7a4 4 0 1 1 8 0':'M8 11V7a4 4 0 1 1 8 0v4');
+        faceSay('aiFaceStatus',match?'Match · phone unlocked':'No match · phone still locked',match?'الوجه مطابق · الهاتف اتفتح':'الوجه مختلف · الهاتف لسه مقفول');
+        if(faceDecision!==match){
+          faceSay('faceFeedback','Compare the landmarks and revise your prediction.','قارن الملامح وعدّل توقّعك.');
+          faceBusy=false;faceDecision=null;
+          for(const id of ['faceOpen','faceClosed']){$(id).disabled=false;$(id).setAttribute('aria-pressed','false');}
+        }else{
+          $('faceControls').hidden=true;
+          if(!faceRound){
+            faceSay('faceFeedback','Correct. A different face keeps the phone locked.','صح. الوجه المختلف ما يفتحش الهاتف.');
+            $('faceNext').classList.remove('hidden');
+          }else{
+            aiFaceDone=true;markStep('ai:face');
+            faceSay('faceFeedback','Both predictions correct. The matching face unlocked the phone.','التوقّعان صح. الوجه المطابق هو اللي فتح الهاتف.');
+          }
+        }
+      },650);
+    }
+    $('faceOpen').addEventListener('click',()=>faceChoose(true));
+    $('faceClosed').addEventListener('click',()=>faceChoose(false));
+    $('faceScan').addEventListener('click',aiScanFace);
+    $('faceNext').addEventListener('click',()=>{faceRound=1;faceReset();$('faceOpen').focus();});
+    faceReset();
 
     function aiPredict() {
       const val = $("aiInput").value;
@@ -1437,8 +1470,8 @@
     $("step2Exam").addEventListener("submit", function (e) {
       e.preventDefault();
       try {
-        const name = studentName();
-        const num = studentNumber();
+        if (!acceptedStudent) return;
+        const { name, number: num } = acceptedStudent;
 
         const mcqKey = { q1: "b", q2: "a", q3: "a", q4: "a", q5: "b" };
         const tfKey = { q6: "T", q7: "F", q8: "T", q9: "F", q10: "T" };
@@ -1498,9 +1531,19 @@
       }
     });
 
+    $("studentName").addEventListener("input", () => {
+      gateRevision++;
+      const number = studentNumber();
+      nameForNumber = studentName() && /^\d{3,6}$/.test(number) ? number : null;
+    });
     $("studentNumber").addEventListener("input", function () {
+      gateRevision++;
+      if (nameForNumber !== null && nameForNumber !== studentNumber()) {
+        nameForNumber = null;
+        $("studentName").value = "";
+        gateMsg('الرقم اتغيّر. اكتب اسم الطالب من جديد.<span class="en block mt-1">The number changed. Enter the student name again.</span>', "warn");
+      }
       this.value = arDigitsToLatin(this.value).replace(/[^\d]/g, "").slice(0, 6);
-      unlockName();
     });
 
     updateProgress();

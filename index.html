@@ -2620,7 +2620,8 @@ function viewBackup(){
      + '<button class="btn sm primary" data-act="drive-now"'+(driveBusy?' disabled':'')+'>'+ico("up",16)+' نسخ احتياطي الآن</button>'
      + '<button class="btn sm" data-act="drive-list">استرجاع من Drive</button></div>'
      + (driveOn()&&driveState.needsAuth?'<button class="btn block" style="margin-top:9px" data-act="drive-signin">تسجيل دخول جوجل تاني</button>':'')
-     + '<p class="hint" style="margin-top:10px">النسخ بتروح على حسابك انت في Google Drive، في فولدر «'+esc(DRIVE_FOLDER)+'»، وبنسيب أحدث '+ar(DRIVE_KEEP)+' نسخة بس والباقي بيتشال. الصلاحية اللي بنطلبها بتخلي المنصة تشوف الملفات اللي عملتها هي بس — مش باقي درايفك، ومفيش أي حاجة بتتشارك مع حد.</p>'
+     + '<p class="hint" style="margin-top:10px">النسخة اللي على Drive فيها بياناتك كلها ما عدا مفتاح النشر بتاع صفحة ولي الأمر — المفتاح بيفضل على الجهاز بس. لو رجعت نسخة على جهاز جديد، اكتب المفتاح تاني من الإعدادات.</p>'
+     + '<p class="hint" style="margin-top:8px">النسخ بتروح على حسابك انت في Google Drive، في فولدر «'+esc(DRIVE_FOLDER)+'»، وبنسيب أحدث '+ar(DRIVE_KEEP)+' نسخة بس والباقي بيتشال. الصلاحية اللي بنطلبها بتخلي المنصة تشوف الملفات اللي عملتها هي بس — مش باقي درايفك، ومفيش أي حاجة بتتشارك مع حد.</p>'
      + '</div>';
   h += '<div class="sec"><h2>تصدير</h2></div>';
   h += '<div style="display:flex;flex-direction:column;gap:9px">'
@@ -3073,6 +3074,35 @@ async function driveListFiles(fields){
   var j = await res.json();
   return {folderId:folderId, files:(j && Array.isArray(j.files)) ? j.files : []};
 }
+/* ---------- أسرار مش بتطلع للسحابة ----------
+   مفتاح النشر بتاع صفحة ولي الأمر (settings.parentToken) قاعد جوه S، فكان هيطلع
+   مع كل نسخة تلقائية على Drive. النسخة التلقائية بتتشال منها الأسرار: المفتاح
+   بيفضل على الجهاز بس، وأول استرجاع على جهاز جديد بيطلب كتابته تاني.
+   مفتاح قراءة الاختبارات (mt_gate_read_key) مش جوه S أصلًا، فمش بيدخل أي نسخة. */
+var BACKUP_SECRET_RE = /token|secret|passw|pin|api[-_]?key/i;
+function isBackupSecret(k){ return BACKUP_SECRET_RE.test(String(k||"")); }
+function stripBackupSecrets(data){
+  var out = Object.assign({}, data);
+  if(out.settings && typeof out.settings === "object"){
+    var clean = {};
+    Object.keys(out.settings).forEach(function(k){ if(!isBackupSecret(k)) clean[k] = out.settings[k]; });
+    out.settings = clean;
+  }
+  return out;
+}
+/* الاسترجاع ما يمسحش المفتاح اللي على الجهاز: لو النسخة مفيهاش مفتاح، بيفضل اللي هنا */
+function keepLocalSecrets(ready){
+  try{
+    var cur = (S && S.settings) || {};
+    if(!ready.settings) ready.settings = {};
+    Object.keys(cur).forEach(function(k){
+      if(!isBackupSecret(k)) return;
+      if(String(ready.settings[k]||"").trim()==="") ready.settings[k] = cur[k];
+    });
+  }catch(e){}
+  return ready;
+}
+
 /* بصمة على المحتوى بس (من غير وقت التصدير) عشان ما نرفعش نفس البيانات تاني */
 function drivePayloadHash(data){
   var stable = JSON.stringify(Object.assign({}, data, {exportedAt:""}));
@@ -3080,7 +3110,7 @@ function drivePayloadHash(data){
 }
 function driveCheck(){
   if(!driveOn() || !backupHasData()) return;
-  if(drivePayloadHash(backupPayload(new Date()).data) !== driveState.hash){
+  if(drivePayloadHash(stripBackupSecrets(backupPayload(new Date()).data)) !== driveState.hash){
     driveDirtyAt = driveDirtyAt || Date.now();
     driveMaybeSchedule();
   }
@@ -3144,14 +3174,15 @@ async function driveBackupNow(kind){
   driveBusy = true; drivePaint();
   try{
     var payload = backupPayload(new Date());
-    var text = JSON.stringify(payload.data);
-    var hash = drivePayloadHash(payload.data);
+    var safe = stripBackupSecrets(payload.data);
+    var text = JSON.stringify(safe);
+    var hash = drivePayloadHash(safe);
     if(kind==='auto' && driveState.hash === hash){ driveClearPending(); return true; }
     var token;
     if(driveOnline()) token = driveAuth.token;
     else if(kind==='manual') token = await driveToken(true);
     else { driveWrite({needsAuth:true}); driveDirtyAt = driveDirtyAt || Date.now(); drivePaint(); return false; }
-    var up = await driveUpload(text, payload.data, driveFileName());
+    var up = await driveUpload(text, safe, driveFileName());
     if(epoch!==driveEpoch) return false;
     driveWrite({lastAt:Date.now(), ok:true, error:"", fileId:up.id, size:up.size, hash:hash, needsAuth:false});
     driveMarkBackupDay(isoOf(new Date()));
@@ -3299,6 +3330,7 @@ function driveApplyRestore(d){
   try{ ready = normalizePlatformData(d); }
   catch(e){ toast("النسخة دي مش صالحة — البيانات الحالية زي ما هي"); return false; }
   ready.idSeq = Math.max(Number(S.idSeq)||1000, Number(ready.idSeq)||1000);
+  keepLocalSecrets(ready);
   var old = null;
   try{
     old = localStorage.getItem(KEY+"_prev");
