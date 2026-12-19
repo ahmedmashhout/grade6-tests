@@ -92,6 +92,16 @@
     .face-comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:7px}.face-comparison>div{background:#423046;color:#fecaca;border-radius:7px;padding:5px 2px;font-size:9px;line-height:1.3}.face-comparison>div[data-match=true]{background:#16433b;color:#bbf7d0}
     .face-controls{display:grid;grid-template-columns:1fr 1fr;gap:6px}.face-controls button[aria-pressed=true]{background:#075985;box-shadow:inset 0 0 0 2px #7dd3fc}.face-controls #faceScan{grid-column:1/-1;background:#075985}.face-next{width:100%}
     @media(prefers-reduced-motion:reduce){.face-scanning::after{animation:none;top:48%}}
+    .optLetter{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9999px;background:#e2e8f0;color:#334155;font:800 12px Inter,sans-serif;flex-shrink:0;transition:.15s}
+    input:checked+.optLetter{background:#059669;color:#fff}
+    .face-phone{position:relative}.face-clock{display:flex;flex-direction:column;align-items:center;margin-bottom:4px}.face-clock b{font-size:30px;font-weight:900;line-height:1}.face-clock span{font-size:10px;color:#9fb8cc;font-weight:700}
+    #faceCandidate::before,#faceReference::before{content:"";position:absolute;inset:6% 18%;border:2px dashed #ffffffaa;border-radius:50%;pointer-events:none;z-index:2}
+    #faceCandidate.face-meshing::before{border:2px solid #81fff1;box-shadow:0 0 10px #81fff1}
+    .face-mesh{position:absolute;inset:0;width:100%;height:100%}.face-mesh line{stroke:#81fff1;stroke-width:.5;stroke-opacity:.8;opacity:0;animation:faceIn .25s forwards}.face-mesh circle{fill:#81fff1;opacity:0;animation:faceIn .25s forwards}@keyframes faceIn{to{opacity:1}}
+    .face-meter{margin-top:8px;font-size:10px;font-weight:800;text-align:left}.face-meter[hidden]{display:none}.face-meter-top{display:flex;justify-content:space-between}.face-meter-track{position:relative;height:8px;border-radius:6px;background:#0a1221;margin:4px 0;overflow:hidden}.face-meter-track i{display:block;height:100%;width:0;background:#f87171}.face-meter-track i[data-ok=true]{background:#34d399}.face-meter-track u{position:absolute;left:80%;top:0;bottom:0;width:2px;background:#fff}.face-meter small{display:block;color:#9fb8cc;font-size:9px;margin:0}
+    .face-home{position:absolute;inset:0;z-index:5;background:linear-gradient(160deg,#0ea5e9,#6366f1);display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:56px;font-weight:800}.face-home[hidden]{display:none}
+    .face-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.face-apps span{width:44px;height:44px;border-radius:12px;background:#ffffff30;display:flex;align-items:center;justify-content:center;font-size:22px}
+    .face-shake{animation:faceShake .45s}@keyframes faceShake{20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
   </style>
 </head>
 <body class="bg-[#0b1320] text-slate-900 min-h-screen antialiased selection:bg-emerald-500 selection:text-white">
@@ -242,15 +252,15 @@
             </div>
             <div class="space-y-2">
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q1" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="q1" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">A</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">Virtual reality<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">الواقع الافتراضي</span></span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q1" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="q1" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">B</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">Augmented reality<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">الواقع المعزز</span></span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q1" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="q1" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">C</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">Headset<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">سماعة الرأس</span></span>
               </label>
             </div>
@@ -263,15 +273,15 @@
             </div>
             <div class="space-y-2">
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q2" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="q2" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">A</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">A virtual 3D environment that lets the user explore and interact with the surroundings as if they were in reality<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">بيئة ثلاثية الأبعاد افتراضية تسمح للمستخدم باستكشاف ما حوله والتفاعل معه كأنه في الواقع</span></span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q2" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="q2" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">B</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">Adding new digital things into our real world<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">إضافة أشياء رقمية جديدة إلى عالمنا الحقيقي</span></span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q2" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="q2" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">C</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">The ability of a machine to think and learn<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">قدرة الآلة على التفكير والتعلم</span></span>
               </label>
             </div>
@@ -284,15 +294,15 @@
             </div>
             <div class="space-y-2">
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q3" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="q3" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">A</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">A VR headset<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">سماعة الرأس</span></span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q3" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="q3" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">B</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">A web camera<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">كاميرا الويب</span></span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q3" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="q3" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">C</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">A scanner<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">الماسح الضوئي</span></span>
               </label>
             </div>
@@ -305,15 +315,15 @@
             </div>
             <div class="space-y-2">
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q4" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="q4" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">A</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">Visiting museums virtually<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">زيارة المتاحف افتراضيًا</span></span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q4" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="q4" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">B</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">Unlocking your phone with facial recognition<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">فتح الهاتف بالتعرف على الوجه</span></span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q4" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="q4" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">C</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">Predicting the word you will write<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">توقع الكلمة التي ستكتبها</span></span>
               </label>
             </div>
@@ -326,15 +336,15 @@
             </div>
             <div class="space-y-2">
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q5" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="q5" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">A</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">Playing a video game that makes you feel like flying a plane<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">لعب لعبة فيديو تجعلك تشعر أنك تطير بطائرة</span></span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q5" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="q5" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">B</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">Unlocking your phone with facial recognition<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">فتح الهاتف بالتعرف على الوجه</span></span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q5" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="q5" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">C</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">Seeing a dinosaur standing next to your seat through your phone screen<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">رؤية ديناصور يقف بجوار مقعدك عبر شاشة الهاتف</span></span>
               </label>
             </div>
@@ -544,15 +554,15 @@
             </div>
             <div class="space-y-2">
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="ar1" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="ar1" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">A</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">Augmented reality<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">الواقع المعزز</span></span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="ar1" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="ar1" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">B</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">Virtual reality<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">الواقع الافتراضي</span></span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="ar1" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="ar1" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">C</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">Facial recognition<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">التعرف على الوجه</span></span>
               </label>
             </div>
@@ -565,15 +575,15 @@
             </div>
             <div class="space-y-2">
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="ar2" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="ar2" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">A</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">It combines the real world with the virtual world by displaying 3D models that look like the real world<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">تجمع بين العالم الحقيقي والعالم الافتراضي بعرض نماذج ثلاثية الأبعاد تشبه العالم الحقيقي</span></span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="ar2" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="ar2" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">B</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">It replaces the real world completely with an imaginary world<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">بتستبدل العالم الحقيقي بالكامل بعالم افتراضي</span></span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="ar2" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="ar2" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">C</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">It makes the computer learn from the information<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">بتخلي الكمبيوتر يتعلم من المعلومات</span></span>
               </label>
             </div>
@@ -613,12 +623,15 @@
             </div>
             <div class="face-phone" dir="ltr">
               <div class="face-notch" aria-hidden="true"></div>
+              <div class="face-clock"><b>9:41</b><span>Friday · الجمعة</span></div>
               <div class="face-lock"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path id="faceShackle" d="M8 11V7a4 4 0 1 1 8 0v4"/></svg><div id="aiFaceStatus" aria-live="polite"></div></div>
               <div class="face-profiles">
                 <div><div class="face-portrait" id="faceReference"></div><strong>Saved: Lina</strong><small dir="rtl">المحفوظ: لينا</small></div>
                 <div><div class="face-portrait" id="faceCandidate"></div><strong id="faceTrial"></strong><small id="faceTrialAr" dir="rtl"></small></div>
               </div>
+              <div class="face-meter" id="faceMeter" hidden><div class="face-meter-top"><span>Match score · نسبة التطابق</span><b id="faceMeterNum">0%</b></div><div class="face-meter-track"><i id="faceMeterBar"></i><u></u></div><small>Unlocks at 80% or more · يفتح عند ٨٠٪ أو أكتر</small></div>
               <div class="face-comparison" id="faceComparison" hidden></div>
+              <div class="face-home" id="faceHome" hidden><div style="background:#059669;border-radius:99px;padding:4px 14px;font-size:12px">🔓 Unlocked · اتفتح</div><div class="face-apps"><span>💬</span><span>📷</span><span>🖼️</span><span>🎵</span><span>🌐</span><span>🗺️</span><span>⚙️</span><span>📞</span></div></div>
             </div>
             <div id="faceControls" class="face-controls" dir="ltr">
               <button type="button" id="faceOpen" aria-pressed="false">Will unlock<small>هيفتح</small></button>
@@ -675,15 +688,15 @@
             </div>
             <div class="space-y-2">
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="ai1" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="ai1" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">A</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">Facial recognition in artificial intelligence<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">التعرف على الوجه بالذكاء الاصطناعي</span></span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="ai1" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="ai1" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">B</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">Augmented reality<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">الواقع المعزز</span></span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="ai1" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="ai1" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">C</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">Headset<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">سماعة الرأس</span></span>
               </label>
             </div>
@@ -696,15 +709,15 @@
             </div>
             <div class="space-y-2">
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="ai2" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="ai2" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">A</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">It learned by analyzing the provided information<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">اتعلم عن طريق تحليل المعلومات المتاحة له</span></span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="ai2" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="ai2" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">B</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">It guesses any word at random<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">بيخمّن أي كلمة بشكل عشوائي</span></span>
               </label>
               <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="ai2" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <input type="radio" name="ai2" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">C</span>
                 <span class="en text-sm font-semibold text-slate-900" dir="ltr">It looks at the room through the camera and finds the word<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">بيشوف الغرفة من خلال الكاميرا ويلاقي الكلمة</span></span>
               </label>
             </div>
@@ -1038,6 +1051,76 @@
     const rad = a => a * Math.PI / 180;
     const wrap = a => (a % 360 + 360) % 360;
     const deltaAngle = (a,b) => wrap(a-b+180)-180;
+    let vrEnterT=0, vrIx=0, vrRaf=0;
+    const VR_NOTE={museum:['Virtual museum: walk the hall and see paintings and statues.','متحف افتراضي: تتمشى في القاعة وتشوف اللوحات والتماثيل.'],plane:['Flight simulator: fly above fields and clouds, safely.','محاكاة الطيران: بتطير فوق الحقول والسحاب بأمان.'],space:['Space journey: travel past planets and asteroids.','رحلة للفضاء: بتعدي على كواكب وكويكبات.'],dino:['Dinosaur forest: a giant dinosaur walks past you.','غابة الديناصورات: ديناصور عملاق بيعدّي قدامك.']};
+    function vrTick(){vrRaf=0;if(vrInside)vrApply();}
+    function vrInsideFrame(g,w,h,T){
+      const b=vrInside,ix=vrIx,k=T-vrEnterT;
+      g.save();g.scale(w/360,h/240);g.textAlign='center';
+      const poly=(c,...p)=>{g.fillStyle=c;g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();};
+      const ell=(c,x,y,rx,ry)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill();};
+      if(b.key==='museum'){
+        const vx=180-ix*70,vy=112,P=(X,Y,z)=>[vx+X/z,vy+Y/z];
+        g.fillStyle='#2b1d18';g.fillRect(0,0,360,240);
+        poly('#3a2a22',P(-180,-130,1),P(180,-130,1),P(180,-130,4),P(-180,-130,4));
+        poly('#b9824a',P(-180,100,1),P(180,100,1),P(180,100,4),P(-180,100,4));
+        poly('#5a3b2f',P(-180,-130,1),P(-180,-130,4),P(-180,100,4),P(-180,100,1));
+        poly('#6a4638',P(180,-130,1),P(180,-130,4),P(180,100,4),P(180,100,1));
+        poly('#ebcda4',P(-180,-130,4),P(180,-130,4),P(180,100,4),P(-180,100,4));
+        poly('#8c2f39',P(-45,100,1),P(45,100,1),P(45,100,4),P(-45,100,4));
+        g.strokeStyle='rgba(0,0,0,.2)';g.lineWidth=1;
+        for(let i=0;i<8;i++){const z=1+((((i-T*.0005)%8)+8)%8)/8*3;g.beginPath();g.moveTo(...P(-180,100,z));g.lineTo(...P(180,100,z));g.stroke();}
+        for(let i=0;i<4;i++){const z=1+((((i*1.1-T*.0005)%4.4)+4.4)%4.4);if(z>4)continue;const [x,y]=P(0,-130,z);ell('#fff2b8',x,y,22/z,4/z);}
+        const cols=['#338a90','#b55040','#567399','#c9a13c','#6b8f4e','#8a5aa8'];
+        for(let s=-1;s<=1;s+=2)for(let i=0;i<3;i++){const z=1+((((i*1.4-T*.0005)%4.2)+4.2)%4.2);if(z>3.9)continue;const X=s*180;
+          poly('#3a2a1c',P(X,-80,z),P(X,-80,z+.55),P(X,0,z+.55),P(X,0,z));
+          poly(cols[(i*2+(s>0?1:0))%6],P(X,-72,z+.06),P(X,-72,z+.49),P(X,-8,z+.49),P(X,-8,z+.06));}
+        const [sx,sy]=P(0,100,4);poly('#cfc3ae',[sx-9,sy],[sx+9,sy],[sx+7,sy-10],[sx-7,sy-10]);ell('#e9e1d0',sx,sy-22,6,12);ell('#e9e1d0',sx,sy-38,4.5,4.5);
+      }else if(b.key==='plane'){
+        const roll=ix*.25+Math.sin(T/1500)*.04;
+        g.save();g.translate(180,120);g.rotate(roll);
+        const gr=g.createLinearGradient(0,-260,0,0);gr.addColorStop(0,'#2a6f97');gr.addColorStop(1,'#bfe3f2');g.fillStyle=gr;g.fillRect(-420,-300,840,300);
+        g.fillStyle='#4b7d4a';g.fillRect(-420,0,840,300);
+        for(let i=0;i<10;i++){const z=1+((((i-T*.0025)%10)+10)%10),y=108/z;g.fillStyle=i%2?'#5a8d55':'#3f6f40';g.fillRect(-420,y,840,y*.18+1);}
+        for(let i=0;i<7;i++){const sp=1+i%3*.5,x=((((i*150-T*.02*sp-ix*70*sp)%760)+760)%760)-380,y=-50-(i*29%90);g.fillStyle='rgba(255,255,255,.88)';[[0,0,34,10],[-20,4,22,8],[22,4,24,8]].forEach(([dx,dy,rx,ry])=>{g.beginPath();g.ellipse(x+dx,y+dy,rx*sp*.8,ry*sp*.8,0,0,7);g.fill();});}
+        g.restore();
+        poly('#142530',[0,0],[22,0],[70,168],[0,168]);poly('#142530',[360,0],[338,0],[290,168],[360,168]);poly('#1b2733',[0,168],[360,168],[360,240],[0,240]);poly('#27394a',[0,168],[360,168],[360,172],[0,172]);
+        g.save();g.beginPath();g.arc(180,208,24,0,7);g.clip();g.translate(180,208);g.rotate(-roll);g.fillStyle='#3b8fbf';g.fillRect(-30,-30,60,30);g.fillStyle='#7a5a37';g.fillRect(-30,0,60,30);g.restore();
+        g.strokeStyle='#e6f6ff';g.lineWidth=1.5;g.beginPath();g.arc(180,208,24,0,7);g.stroke();g.beginPath();g.moveTo(166,208);g.lineTo(194,208);g.stroke();
+        g.fillStyle='#72e1d4';g.font='bold 9px monospace';g.textAlign='left';g.fillText('ALT '+(3000+Math.floor(T/30)%6000)+' m',20,190);g.fillText('SPD 420 km/h',20,204);g.textAlign='right';g.fillText('HDG '+String(Math.round(wrap(ix*30+90))).padStart(3,'0')+'°',340,190);g.fillText('FLAPS 0',340,204);g.textAlign='center';
+      }else if(b.key==='space'){
+        g.fillStyle='#050b1f';g.fillRect(0,0,360,240);
+        for(let i=0;i<110;i++){const a=i*2.399,p=((T*.00025*(.6+(i%5)*.25)+i*.37)%1),r=p*p*260,s=.4+p*1.8;g.fillStyle='rgba(255,255,255,'+p+')';g.fillRect(180-ix*40+Math.cos(a)*r,118+Math.sin(a)*r*.75,s,s);}
+        const px=235-ix*55,py=100;g.save();g.beginPath();g.arc(px,py,52,0,7);g.clip();g.fillStyle='#338acc';g.fillRect(px-52,py-52,104,104);g.fillStyle='#8fbc87';
+        for(let q=0;q<3;q++){const x=px-70+((T*.02+q*58)%190);g.beginPath();g.ellipse(x,py+(q-1)*20,24,13,0,0,7);g.fill();}
+        const sh=g.createRadialGradient(px-18,py-18,10,px,py,56);sh.addColorStop(0,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(0,0,20,.75)');g.fillStyle=sh;g.fillRect(px-52,py-52,104,104);g.restore();
+        ell('#c6a9ff',60-ix*30,58,15,15);g.strokeStyle='#d8c08a';g.lineWidth=2;g.beginPath();g.ellipse(60-ix*30,58,26,6,-.3,0,7);g.stroke();
+        g.save();g.translate(((T*.03)%460)-50,175+Math.sin(T/700)*10);g.rotate(T/600);poly('#8d99a6',[-12,-4],[-3,-11],[10,-6],[12,5],[2,11],[-9,8]);g.restore();
+        poly('#0d1424',[0,0],[24,0],[70,240],[0,240]);poly('#0d1424',[360,0],[336,0],[290,240],[360,240]);poly('#0d1424',[0,200],[360,200],[360,240],[0,240]);
+        g.fillStyle='#a5f3fc';g.font='bold 9px monospace';g.textAlign='left';g.fillText('SPEED 28,000 km/h',20,216);g.textAlign='right';g.fillText('MARS '+(54000000-Math.floor(T*900)%54000000).toLocaleString('en')+' km',340,216);g.textAlign='center';
+      }else{
+        const gr=g.createLinearGradient(0,0,0,170);gr.addColorStop(0,'#387477');gr.addColorStop(1,'#d8eaa6');g.fillStyle=gr;g.fillRect(0,0,360,240);
+        ell('#fff6c4',290-ix*10,40,26,26);
+        poly('#4a4036',[20-ix*15,170],[75-ix*15,80],[100-ix*15,80],[160-ix*15,170]);
+        for(let i=0;i<4;i++)ell('rgba(90,90,90,'+(.5-i*.1)+')',88-ix*15+Math.sin(T/700+i)*6,70-i*16-((T/40)%10),10+i*5,7+i*3);
+        for(let i=0;i<16;i++){const x=((i*26-ix*30)%420+420)%420-30;poly('#2b5e4a',[x,170],[x+14,95+i%3*8],[x+28,170]);}
+        g.fillStyle='#4f7d3e';g.fillRect(0,168,360,72);
+        const dx=((T*.012)%560)-110-ix*45,dy=172;ell('rgba(0,0,0,.25)',dx,dy+30,62,8);
+        g.strokeStyle='#6f8f3e';g.lineCap='round';g.lineWidth=11;
+        for(let i=0;i<4;i++){const hx=dx+(i<2?-28:26)+(i%2)*8,sw=Math.sin(T/260+i*1.6)*9;g.beginPath();g.moveTo(hx,dy+8);g.lineTo(hx+sw,dy+30);g.stroke();}
+        ell('#6f8f3e',dx,dy-4,58,28);
+        g.lineWidth=15;g.beginPath();g.moveTo(dx+38,dy-14);g.quadraticCurveTo(dx+78,dy-30,dx+86,dy-92);g.stroke();
+        g.lineWidth=9;g.beginPath();g.moveTo(dx-50,dy-6);g.quadraticCurveTo(dx-90,dy+4,dx-112,dy+22+Math.sin(T/400)*5);g.stroke();
+        ell('#7fa04a',dx+94,dy-96,13,7);ell('#111',dx+98,dy-98,2,2);
+        for(let i=0;i<3;i++){const x=((T*.05+i*150)%420)-30-ix*50,y=34+i*16+Math.sin(T/260+i)*4,f=Math.sin(T/90+i)*7;g.strokeStyle='#1f2d2a';g.lineWidth=1.6;g.beginPath();g.moveTo(x-12,y-f);g.lineTo(x,y);g.lineTo(x+12,y-f);g.stroke();}
+        for(let i=0;i<10;i++){const x=i*40-ix*90,sw=Math.sin(T/600+i)*5;poly('#2f5a2c',[x,240],[x-14+sw,196],[x+3,240]);poly('#3d7436',[x+8,240],[x+10+sw,190],[x+26,240]);}
+      }
+      const v=g.createRadialGradient(180,120,80,180,120,240);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.55)');g.fillStyle=v;g.fillRect(0,0,360,240);
+      const n=VR_NOTE[b.key];g.fillStyle='rgba(8,16,28,.78)';g.fillRect(0,0,360,30);g.fillStyle='#fff';g.font='bold 10px system-ui';g.textAlign='center';g.fillText(n[0],180,12,340);g.fillText(n[1],180,25,340);
+      if(k<4500){g.fillStyle='rgba(255,255,255,.9)';g.font='bold 9px system-ui';g.fillText('Drag to look around · اسحب عشان تبص حواليك',180,230);}
+      const e=1-k/1000;if(e>0){g.fillStyle='rgba(255,255,255,'+Math.min(1,e*1.2)+')';g.fillRect(0,0,360,240);g.fillStyle='rgba(8,16,28,'+Math.min(1,e*1.5)+')';g.font='bold 14px system-ui';g.fillText('Entering '+b.en+'…',180,114);g.fillText('دخول '+b.ar+'…',180,136);}
+      g.restore();
+    }
     function vrScene(g,b,w,h) {
       g.save(); g.scale(w/360,h/240);
       const grad=g.createLinearGradient(0,0,0,240); grad.addColorStop(0,b.sky);grad.addColorStop(1,b.floor);
@@ -1075,7 +1158,7 @@
       const d=Math.min(devicePixelRatio||1,2);
       if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);}
       const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);
-      if(vrInside){vrScene(g,vrInside,w,h);vrHot=null;}
+      if(vrInside){vrInsideFrame(g,w,h,performance.now());vrHot=null;if(!vrRaf)vrRaf=requestAnimationFrame(vrTick);}
       else {
         const f=Math.min(w,h)*.89, a=rad(vrYaw), p=rad(vrPitch);
         const project=([x,y,z])=>{const X=x*Math.cos(a)-z*Math.sin(a), Z=x*Math.sin(a)+z*Math.cos(a), Y=y*Math.cos(p)-Z*Math.sin(p);return [X,Y,y*Math.sin(p)+Z*Math.cos(p)];};
@@ -1109,18 +1192,18 @@
       }
       $('vrHud').textContent=vrInside?vrInside.en:`${Math.round(wrap(vrYaw))%360}° · ${vrFound.size}/4`;
       $('vrStage').classList.toggle('visiting',!!vrInside);
-      $('vrStage').parentElement.querySelectorAll('.vr-controls button[aria-label]').forEach(btn=>{btn.disabled=!vrHeadset||!!vrInside;});
+      $('vrStage').parentElement.querySelectorAll('.vr-controls button[aria-label]').forEach(btn=>{btn.disabled=!vrHeadset;});
       $('vrStage').querySelector('.vrReticle').classList.toggle('hot',!!vrHot);
       $('vrSelectBtn').disabled=!vrHot&&!vrInside;
-      $('vrSelectBtn').innerHTML=vrInside?'Back to gallery<small>العودة للمعرض</small>':'Enter exhibit<small>ادخل المعرض</small>';
+      if($('vrSelectBtn').dataset.in!==String(!!vrInside)){$('vrSelectBtn').dataset.in=String(!!vrInside);$('vrSelectBtn').innerHTML=vrInside?'Back to gallery<small>العودة للمعرض</small>':'Enter exhibit<small>ادخل المعرض</small>';}
     }
     function vrWearHeadset(){vrHeadset=true;$('vrCover').hidden=true;$('vrStatus').replaceChildren(...vrWords('Turn until the centre dot lines up with an exhibit.','لف لحد ما النقطة اللي في النص تبقى على المعرض.'));vrApply();updateProgress();}
-    function vrRotate(y,p){if(!vrHeadset||vrInside)return;vrYaw=wrap(vrYaw+y);vrPitch=Math.max(-36,Math.min(36,vrPitch+p));if(Math.abs(deltaAngle(vrYaw,0))>=30)markStep('vr:turn');vrApply();}
+    function vrRotate(y,p){if(!vrHeadset)return;if(vrInside){vrIx=Math.max(-1,Math.min(1,vrIx+y*.012));vrApply();return;}vrYaw=wrap(vrYaw+y);vrPitch=Math.max(-36,Math.min(36,vrPitch+p));if(Math.abs(deltaAngle(vrYaw,0))>=30)markStep('vr:turn');vrApply();}
     function vrLook(dir){vrRotate(dir*15,0);}
     function vrSelect(){
       if(vrInside){vrInside=null;vrApply();return;}
       if(!vrHot)return;
-      vrInside=vrHot;vrFound.add(vrInside.key);markStep('vr:'+vrInside.key);
+      vrInside=vrHot;vrEnterT=performance.now();vrIx=0;vrFound.add(vrInside.key);markStep('vr:'+vrInside.key);
       $('vrCount').textContent=vrFound.size+' / 4';
       $('vrStatus').replaceChildren(...vrWords(`${vrInside.en} visited · ${vrFound.size} of 4`, `تمت زيارة ${vrInside.ar} · ${vrFound.size} من ٤`));
       vrApply();
@@ -1128,7 +1211,7 @@
     function vrWords(en,ar){return [en,ar].map((text,i)=>{const el=document.createElement('span');el.textContent=text;el.lang=i?'ar':'en';el.dir=i?'rtl':'ltr';el.style.display='block';return el;});}
     (()=>{
       const stage=$('vrStage');let last=null;
-      stage.addEventListener('pointerdown',e=>{if(!vrHeadset||vrInside||e.button!==0)return;last=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId);});
+      stage.addEventListener('pointerdown',e=>{if(!vrHeadset||e.button!==0)return;last=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId);});
       stage.addEventListener('pointermove',e=>{if(!last)return;vrRotate((last[0]-e.clientX)*.5,(e.clientY-last[1])*.42);last=[e.clientX,e.clientY];});
       for(const evt of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(evt,()=>{last=null;});
       stage.addEventListener('keydown',e=>{const d={ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,7],ArrowDown:[0,-7]};if(d[e.key]&&vrHeadset){e.preventDefault();vrRotate(...d[e.key]);}else if((e.key==='Enter'||e.key===' ')&&e.target===stage&&vrHeadset){e.preventDefault();vrSelect();}});
@@ -1353,7 +1436,7 @@
       $('faceCandidate').innerHTML=facePortrait(faceProfiles[faceRound]);
       $('faceTrial').textContent=`Face ${faceRound+1} / 2`;
       $('faceTrialAr').textContent=faceRound?'الوجه ٢ من ٢':'الوجه ١ من ٢';
-      $('faceComparison').hidden=true;
+      $('faceComparison').hidden=true;$('faceMeter').hidden=true;$('faceCandidate').classList.remove('face-meshing');
       $('faceNext').classList.add('hidden');
       $('faceControls').hidden=false;
       $('faceFeedback').textContent='';
@@ -1370,16 +1453,30 @@
       $('faceClosed').setAttribute('aria-pressed',String(!v));
       $('faceScan').disabled=false;
     }
+    function faceScore(){const f=faceProfiles[faceRound];return Math.max(0,100-faceMeasures.reduce((s,[k])=>s+Math.abs(faceSaved[k]-f[k]),0)*3);}
+    function faceMeshSvg(f){const l=50-f.eyes/2,r=50+f.eyes/2,P=[[l,46],[r,46],[50,f.nose],[50,f.mouth+2],[42,f.mouth],[58,f.mouth],[50-f.face,47],[50+f.face,47],[50,82],[50,12],[l-6,41],[r+6,41],[50,56]],E=[[0,1],[0,2],[1,2],[2,3],[4,5],[4,3],[5,3],[6,0],[7,1],[6,8],[7,8],[9,10],[9,11],[10,0],[11,1],[2,12]];
+      return '<svg class="face-mesh" viewBox="0 0 100 100" aria-hidden="true">'+E.map(([a,b],i)=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" style="animation-delay:${i*90}ms"/>`).join('')+P.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.3" style="animation-delay:${i*100}ms"/>`).join('')+'</svg>';}
+    function faceMeshRun(){
+      const c=$('faceCandidate');c.insertAdjacentHTML('beforeend',faceMeshSvg(faceProfiles[faceRound]));c.classList.add('face-meshing');
+      $('faceMeter').hidden=false;const target=faceScore(),t0=performance.now(),b=$('faceMeterBar'),n=$('faceMeterNum');
+      (function tick(t){const k=Math.min(1,(t-t0)/1900),p=Math.round(target*k);b.style.width=p+'%';n.textContent=p+'%';b.dataset.ok=String(p>=80);if(k<1)requestAnimationFrame(tick);})(t0);
+    }
+    function faceAfter(match){
+      try{navigator.vibrate&&navigator.vibrate(match?[70]:[110,60,110]);}catch(e){}
+      if(match){const hm=$('faceHome');hm.hidden=false;setTimeout(()=>{hm.hidden=true;},1500);}
+      else{const ph=document.querySelector('.face-phone');ph.classList.remove('face-shake');void ph.offsetWidth;ph.classList.add('face-shake');}
+    }
     function aiScanFace(){
       if(faceBusy||faceDecision===null||aiFaceDone)return;
       faceBusy=true;
       for(const id of ['faceScan','faceOpen','faceClosed'])$(id).disabled=true;
       $('faceCandidate').classList.add('face-scanning');
-      faceSay('aiFaceStatus','Comparing face landmarks…','جاري مقارنة ملامح الوجه…');
+      faceSay('aiFaceStatus','Mapping face points…','بيرسم نقاط الوجه ويقارنها…');
+      faceMeshRun();
       setTimeout(()=>{
         $('faceCandidate').classList.remove('face-scanning');
         const matches=faceMeasures.map(([k])=>Math.abs(faceSaved[k]-faceProfiles[faceRound][k])<=3);
-        const match=matches.every(Boolean);
+        const match=matches.every(Boolean);faceAfter(match);
         $('faceComparison').replaceChildren(...faceMeasures.map(([,en,ar],i)=>{
           const row=document.createElement('div');row.dataset.match=String(matches[i]);
           row.append(...vrWords(`${en}: ${matches[i]?'match':'different'}`,`${ar}: ${matches[i]?'متطابق':'مختلف'}`));return row;
@@ -1402,7 +1499,7 @@
             faceSay('faceFeedback','Both predictions correct. The matching face unlocked the phone.','التوقّعان صح. الوجه المطابق هو اللي فتح الهاتف.');
           }
         }
-      },650);
+      },2300);
     }
     $('faceOpen').addEventListener('click',()=>faceChoose(true));
     $('faceClosed').addEventListener('click',()=>faceChoose(false));
