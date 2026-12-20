@@ -787,8 +787,8 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>
           </div>
           <div class="text-xs sm:text-sm font-extrabold text-right">
-            <div>تم تسجيل الدرجة بنجاح في الشيت</div>
-            <div class="en text-left">Score recorded successfully in the Google Form sheet</div>
+            <div id="sheetStatusAr">هيتبعت للشيت بعد التسليم</div>
+            <div id="sheetStatusEn" class="en text-left">Your score is sent to the sheet when you submit</div>
           </div>
         </div>
       </div>
@@ -814,6 +814,50 @@
         score: "entry.467006984"
       }
     };
+
+    /* الإرسال عن طريق iframe مخفي: بنعرف إنه وصل لما الـiframe يحمّل صفحة جوجل. */
+    function postToForm(params, timeoutMs) {
+      return new Promise(function (resolve) {
+        var name = "gform_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
+        var iframe = document.createElement("iframe");
+        iframe.name = name;
+        iframe.setAttribute("aria-hidden", "true");
+        iframe.style.cssText = "position:absolute;width:0;height:0;border:0;visibility:hidden";
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = GOOGLE_FORM_CONFIG.actionUrl;
+        form.target = name;
+        form.style.display = "none";
+        params.forEach(function (v, k) {
+          var i = document.createElement("input");
+          i.type = "hidden"; i.name = k; i.value = v;
+          form.appendChild(i);
+        });
+        var done = false;
+        function finish(ok) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          try { form.remove(); } catch (e) {}
+          setTimeout(function () { try { iframe.remove(); } catch (e) {} }, 2000);
+          resolve(ok);
+        }
+        var timer = setTimeout(function () { finish(false); }, timeoutMs || 15000);
+        var blankReady = false;
+        function start() {
+          if (done) return;
+          document.body.appendChild(form);
+          try { form.submit(); } catch (e) { finish(false); }
+        }
+        iframe.addEventListener("load", function () {
+          if (!blankReady) { blankReady = true; start(); return; }
+          finish(true);
+        });
+        iframe.src = "about:blank";
+        document.body.appendChild(iframe);
+        setTimeout(function () { if (!blankReady) { blankReady = true; start(); } }, 150);
+      });
+    }
 
     const TOTAL_STEPS = 25;
     const MAX_SCORE = 25;
@@ -1673,13 +1717,22 @@
             GOOGLE_FORM_CONFIG.entries.score,
             totalScore + " / " + MAX_SCORE + " (" + percentage + "%) - Theory: " + theoryScore + "/10 | VR: " + vr + "/5 | AR: " + ar + "/5 | AI: " + ai + "/5"
           );
-
-          fetch(GOOGLE_FORM_CONFIG.actionUrl, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            body: payload.toString()
-          }).catch((err) => console.error("Google Form sync error:", err));
+          const sendScore = function () {
+            $("sheetStatusAr").textContent = "بيتم إرسال النتيجة للشيت…";
+            $("sheetStatusEn").textContent = "Sending your score…";
+            postToForm(payload).then(function (ok) {
+              if (ok) {
+                $("sheetStatusAr").textContent = "تم التسجيل ✓";
+                $("sheetStatusEn").textContent = "Recorded in the sheet ✓";
+              } else {
+                $("sheetStatusAr").innerHTML = 'الإرسال ما وصلش — <button type="button" id="resendScoreBtn" style="text-decoration:underline;font-weight:800">إعادة الإرسال</button>';
+                $("sheetStatusEn").textContent = "Submission did not reach the sheet — tap resend";
+                const rb = document.getElementById("resendScoreBtn");
+                if (rb) rb.addEventListener("click", sendScore);
+              }
+            });
+          };
+          sendScore();
         }
 
         $("step2Exam").classList.add("hidden");
