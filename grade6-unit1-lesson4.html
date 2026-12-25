@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primary 6 • First Term • Lesson 4 | Digital Search Tools Interactive Exam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    html{-webkit-text-size-adjust:100%}
+    body { font-family: "Cairo", "Inter", system-ui, -apple-system, sans-serif; background-color: #0b1320; }
+    .font-ar { font-family: "Cairo", "Inter", sans-serif; }
+    .en { font-family: "Inter", "Cairo", sans-serif; direction: ltr; text-align: left; unicode-bidi: isolate; }
+    label:has(input[type=radio]:checked){border-color:#059669;background:#ecfdf5;box-shadow:0 0 0 2px #05966933}
+    button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #34d399;outline-offset:2px}
+    .optLetter{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9999px;background:#e2e8f0;color:#334155;border:2px solid #cbd5e1;font:800 13px Inter,sans-serif;flex-shrink:0;transition:.15s}
+    input:checked+.optLetter{background:#059669;color:#fff}
+    @keyframes popBounce { 0% { transform: scale(0.92) translateY(6px); opacity: 0.4; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+    .popup-animate { animation: popBounce 0.25s ease-out; }
+    .pulse{animation:pulse2 1.2s infinite}
+    @keyframes pulse2{50%{box-shadow:0 0 0 6px #fbbf2466}}
+
+    /* ---- Word bank (complete the blank) ---- */
+    .word{min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid #a7f3d0;background:#fff;color:#065f46;font:800 13px Inter,Cairo;transition:.15s}
+    .word.picked{background:#065f46;color:#fff;border-color:#065f46;box-shadow:0 0 0 3px #34d39966;transform:translateY(-1px)}
+    .word.used{opacity:.35;border-style:dashed;pointer-events:none}
+    .blank{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:118px;padding:2px 10px;border-radius:10px;border:2px dashed #94a3b8;background:#fff;color:#0f172a;font:800 13px Inter;vertical-align:middle;margin:0 3px;transition:.15s}
+    .blank.ok{border:2px solid #059669;background:#ecfdf5;color:#065f46;border-style:solid}
+    .blank.bad{border:2px solid #f59e0b;background:#fffbeb;color:#92400e;border-style:solid}
+    .blank.pick{border-color:#059669;box-shadow:0 0 0 3px #34d39944}
+    .blank:empty::after{content:"………………";color:#94a3b8;letter-spacing:1px;font-weight:800}
+
+    /* ---- Word / Excel simulator ---- */
+    .win{background:#e2e8f0;border:1px solid #cbd5e1;border-radius:14px;overflow:hidden;box-shadow:0 10px 22px #0f172a26}
+    .winBar{display:flex;align-items:center;gap:7px;padding:7px 10px;background:linear-gradient(#1e293b,#0f172a);color:#e2e8f0;direction:ltr}
+    .winDots{display:flex;gap:4px}.winDots i{width:8px;height:8px;border-radius:50%;display:block}
+    .winTitle{font:800 10px Inter;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ribbon{display:flex;gap:6px;padding:6px;background:#f8fafc;border-bottom:1px solid #cbd5e1}
+    .rb{min-height:46px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font-weight:800;font-size:11px;color:#0f172a}
+    .rb small{font:800 9px Inter;color:#64748b}
+    .rb:active{transform:translateY(1px)}
+    .doc{background:#fff;padding:9px 10px;min-height:132px;direction:ltr;text-align:left;font:600 13px/2 Inter,"Cairo";color:#0f172a}
+    .ln{display:flex;gap:6px;align-items:flex-start;border-radius:6px}
+    .lnNo{width:16px;flex-shrink:0;color:#94a3b8;font:800 10px Inter;padding-top:5px;text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none}
+    .lnNo.on{color:#065f46}
+    .wd{cursor:pointer;border-radius:4px;padding:1px 2px;-webkit-user-select:none;user-select:none}
+    .wd.sel{background:#bfdbfe;box-shadow:0 0 0 1px #3b82f6 inset}
+    .ln.allsel .wd{background:#bfdbfe;box-shadow:0 0 0 1px #3b82f6 inset}
+    .ghost{color:#94a3b8;font-size:11px}
+    .clip{display:flex;align-items:center;gap:7px;padding:6px 10px;background:#0f172a;color:#a7f3d0;font:800 10px Inter;direction:ltr;min-height:34px}
+    .clip b{color:#fff;background:#065f46;border-radius:5px;padding:1px 6px;font-weight:800;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .kb{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;background:#1e293b;border-radius:12px}
+    .key{min-height:46px;border-radius:10px;background:#334155;color:#f1f5f9;font:800 13px Inter;border:1px solid #475569;box-shadow:0 3px 0 #0b1220}
+    .key.armed{background:#059669;color:#fff;box-shadow:0 3px 0 #022c22}
+    .key:active{transform:translateY(2px);box-shadow:none}
+    .xlw{border-collapse:collapse;width:100%;font:700 12px Inter;direction:ltr;background:#fff}
+    .xlw th{background:#f1f5f9;color:#475569;font-size:10px;padding:3px;border:1px solid #cbd5e1}
+    .xlw td{border:1px solid #cbd5e1;height:32px;padding:2px 6px;cursor:pointer;color:#0f172a;text-align:left}
+    .xlw td.sel{outline:2px solid #059669;outline-offset:-2px;background:#ecfdf5}
+    .labField{font-size:16px !important}
+    .shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+    @media (prefers-reduced-motion:reduce){.pulse,.popup-animate,.shake{animation:none}}
+  </style>
+</head>
+<body class="bg-[#0b1320] text-slate-900 min-h-screen antialiased selection:bg-emerald-500 selection:text-white">
+
+  <div class="sticky top-0 z-50 shadow-xl">
+    <header class="bg-[#0f172a] border-b border-slate-800 px-4 py-3.5 sm:px-6">
+      <div class="max-w-3xl mx-auto flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shrink-0 shadow-lg shadow-emerald-950/50">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="inline-flex items-center px-3 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-500/40 text-emerald-400 text-xs font-bold mb-1">
+                Primary 6 • Lesson 4
+              </div>
+              <h1 class="text-white font-extrabold text-base sm:text-xl leading-snug">
+                Digital Search Tools
+              </h1>
+              <div class="font-ar text-emerald-300 font-bold text-xs sm:text-sm mt-0.5">أدوات البحث الرقمي</div>
+            </div>
+          </div>
+          <span class="font-ar text-slate-300 font-bold text-xs sm:text-sm text-left shrink-0">
+            الصف السادس<br class="sm:hidden" /> الابتدائي
+          </span>
+        </div>
+        <div class="flex justify-start">
+          <div class="bg-[#162236] border border-slate-700/80 rounded-xl px-3.5 py-1.5 text-left">
+            <div class="text-[10px] tracking-wider uppercase font-bold text-slate-400">PREPARED BY</div>
+            <div class="text-emerald-400 font-extrabold text-xs sm:text-sm flex items-center justify-start gap-1.5">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle>
+              </svg>
+              <span>Mr Ahmed Mashhout</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="bg-[#131e32] border-b border-slate-800 px-4 py-2.5 sm:px-6">
+      <div class="max-w-3xl mx-auto flex items-center gap-3" dir="ltr">
+        <div class="flex items-center gap-1.5 text-slate-300 text-xs sm:text-sm font-bold shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Progress:</span>
+        </div>
+        <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700/60">
+          <div id="progressBarFill" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div id="progressCounter" class="text-emerald-400 font-extrabold text-xs sm:text-sm shrink-0">0 / 25</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-3xl mx-auto px-3 sm:px-6 py-6 pb-14">
+
+    <section id="step1Card" class="bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-gradient-to-br from-[#0f292e] via-[#0d3b36] to-[#065f46] px-6 py-7 text-white">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">بيانات الطالب <span class="en text-emerald-200 text-lg sm:text-xl font-bold">Student Information</span></h2>
+        <p class="font-ar text-emerald-300 font-semibold text-sm sm:text-base mt-1">مطلوبة لتسجيل الدرجة في الشيت</p>
+        <div class="mt-4 inline-flex items-center px-4 py-1.5 rounded-full bg-emerald-950/70 border border-emerald-400/40 text-emerald-300 font-extrabold text-xs sm:text-sm">
+          Total: 25 Marks
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-6">
+        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-center">
+            <div class="text-xs sm:text-sm font-semibold text-slate-500">اختيار من متعدد<br /><span class="en text-[11px] text-slate-400">Multiple Choice</span></div>
+            <div dir="ltr" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">5 Marks</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-center">
+            <div class="text-xs sm:text-sm font-semibold text-slate-500">صح وخطأ<br /><span class="en text-[11px] text-slate-400">True or False</span></div>
+            <div dir="ltr" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">5 Marks</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-center">
+            <div class="text-xs sm:text-sm font-semibold text-slate-500">أكمل من الكلمات<br /><span class="en text-[11px] text-slate-400">Complete the Blank</span></div>
+            <div dir="ltr" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">5 Marks</div>
+          </div>
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 text-center">
+            <div class="text-xs sm:text-sm font-bold text-emerald-800">مهمة النسخ والقص واللصق<br /><span class="en text-[11px] text-emerald-600">Copy · Cut · Paste Lab</span></div>
+            <div dir="ltr" class="text-base sm:text-lg font-extrabold text-emerald-700 mt-1">10 Marks</div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="studentName" class="block text-sm font-extrabold text-slate-800 mb-2">
+              اسم الطالب <span class="en font-semibold text-slate-500">(Student Name)</span> <span class="text-rose-600">*</span>
+            </label>
+            <input type="text" id="studentName" placeholder="اكتب اسمك بالكامل" autocomplete="name"
+              class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition text-sm sm:text-base font-medium" />
+          </div>
+          <div>
+            <label for="studentNumber" class="block text-sm font-extrabold text-slate-800 mb-2">
+              رقم الطالب <span class="en font-semibold text-slate-500">(Student Number)</span> <span class="text-rose-600">*</span>
+            </label>
+            <input type="text" id="studentNumber" inputmode="numeric" autocomplete="off"
+              class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition text-sm sm:text-base font-medium tracking-widest" />
+            <p class="text-[11px] sm:text-xs text-slate-500 font-semibold mt-1.5">اكتب اسمك ورقمك في المنصة. الامتحان بيتحقق من الرقم بس، والمدرس بيراجع الاسم مع النتيجة.</p>
+          </div>
+        </div>
+
+        <div id="step1Error" class="hidden p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-bold">
+          اكتب اسمك ورقم الطالب الأول للدخول للامتحان.<br /><span class="en font-semibold">Please enter your name and student number before starting the exam.</span>
+        </div>
+
+        <button type="button" id="startBtn" onclick="startExam()"
+          class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-emerald-900/20 flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-70 disabled:cursor-wait">
+          <span>ابدأ الامتحان</span>
+          <span class="en font-bold text-emerald-100">Start Exam</span>
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5m7 7-7-7 7-7"></path></svg>
+        </button>
+      </div>
+    </section>
+
+    <form id="step2Exam" class="hidden space-y-6">
+
+      <div class="bg-[#131e32] border border-slate-700/80 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="text-slate-300 font-semibold">الطالب: <span id="activeStudentName" class="text-white font-extrabold"></span></div>
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 font-bold">رقم الطالب: <span id="activeStudentNumber"></span></span>
+          <button type="button" onclick="backToStep1()" class="text-slate-400 hover:text-white underline font-semibold cursor-pointer">تعديل البيانات</button>
+        </div>
+      </div>
+
+      <section class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+        <div class="bg-[#0f172a] px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="en text-white font-extrabold text-base sm:text-lg" dir="ltr">Part 1: Choose the Correct Answer</h2>
+            <p class="font-ar text-emerald-400 text-[11px] sm:text-xs font-bold text-right" dir="rtl">الجزء الأول: اختر الإجابة الصحيحة</p>
+          </div>
+          <span dir="ltr" class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 text-xs font-extrabold shrink-0 whitespace-nowrap">5 Marks</span>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5">
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="en font-bold text-slate-800 text-sm sm:text-base" dir="ltr"><span class="text-emerald-700 font-extrabold">1.</span> When you want to search for information, what should you choose first?</p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">لما تحب تدور على معلومة، تختار إيه الأول؟</p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q1" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">a</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">The most expensive tool<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">أغلى أداة</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q1" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">b</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">The appropriate tool for the information you need<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">الأداة المناسبة للمعلومة اللي محتاجها</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q1" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">c</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Any tool you find, without thinking<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">أي أداة تلاقيها من غير تفكير</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="en font-bold text-slate-800 text-sm sm:text-base" dir="ltr"><span class="text-emerald-700 font-extrabold">2.</span> What is the Egyptian Knowledge Bank (EKB)?</p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">إيه هو بنك المعرفة المصري؟</p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q2" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">a</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">A small private website for one school<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">موقع صغير خاص بمدرسة واحدة</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q2" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">b</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">A very large public database with all kinds of useful information<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">قاعدة بيانات عامة كبيرة جدًا فيها كل أنواع المعلومات المفيدة</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q2" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">c</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">An office program like Word or Excel<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">برنامج مكتبي زي Word أو Excel</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="en font-bold text-slate-800 text-sm sm:text-base" dir="ltr"><span class="text-emerald-700 font-extrabold">3.</span> Which shortcut makes a copy of the selected item?</p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">أنهي اختصار بيعمل نسخة من العنصر المحدد؟</p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q3" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">a</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Ctrl + X<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">قص</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q3" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">b</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Ctrl + C<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">نسخ</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q3" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">c</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Ctrl + V<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">لصق</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="en font-bold text-slate-800 text-sm sm:text-base" dir="ltr"><span class="text-emerald-700 font-extrabold">4.</span> What is a library catalog?</p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">إيه هو فهرس المكتبة؟</p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q4" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">a</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">A database that includes all the items owned by a library<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">قاعدة بيانات بتضم كل العناصر اللي بتملكها المكتبة</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q4" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">b</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">A search engine for the whole internet<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">محرك بحث للإنترنت كله</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q4" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">c</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">A keyboard shortcut for printing<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">اختصار كيبورد للطباعة</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="en font-bold text-slate-800 text-sm sm:text-base" dir="ltr"><span class="text-emerald-700 font-extrabold">5.</span> Why must you be careful when you use an internet search engine?</p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">ليه لازم تكون حريص وانت بتستخدم محرك بحث على الإنترنت؟</p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q5" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">a</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Because it cannot find any information<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">لأنه مش بيلاقي أي معلومة</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q5" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">b</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Because it may give you unreliable information<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">لأنه ممكن يديك معلومات غير موثوقة</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="q5" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">c</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Because it only works inside the library<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">لأنه بيشتغل جوه المكتبة بس</span></span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+        <div class="bg-[#0f172a] px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="en text-white font-extrabold text-base sm:text-lg" dir="ltr">Part 2: Put (✓) True or (✗) False</h2>
+            <p class="font-ar text-emerald-400 text-[11px] sm:text-xs font-bold text-right" dir="rtl">الجزء الثاني: ضع (✓) صح أو (✗) خطأ</p>
+          </div>
+          <span dir="ltr" class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 text-xs font-extrabold shrink-0 whitespace-nowrap">5 Marks</span>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5">
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="en font-bold text-slate-800 text-sm sm:text-base" dir="ltr"><span class="text-emerald-700 font-extrabold">1.</span> Digital apps can help you manage your time outside school.</p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">التطبيقات الرقمية بتساعدك تدير وقتك خارج المدرسة.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q6" value="T" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="en" dir="ltr">✓ True<span class="font-ar block text-[10px] font-bold text-slate-500 text-right" dir="rtl">صح</span></span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q6" value="F" onchange="onPick(this)" class="w-4 h-4 accent-rose-600 shrink-0" />
+                <span class="en" dir="ltr">✗ False<span class="font-ar block text-[10px] font-bold text-slate-500 text-right" dir="rtl">خطأ</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="en font-bold text-slate-800 text-sm sm:text-base" dir="ltr"><span class="text-emerald-700 font-extrabold">2.</span> An internet search is like searching the whole world at once, and all its results are reliable.</p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">البحث على الإنترنت زي إنك تدور في العالم كله مرة واحدة، وكل نتايجه موثوقة.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q7" value="T" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="en" dir="ltr">✓ True<span class="font-ar block text-[10px] font-bold text-slate-500 text-right" dir="rtl">صح</span></span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q7" value="F" onchange="onPick(this)" class="w-4 h-4 accent-rose-600 shrink-0" />
+                <span class="en" dir="ltr">✗ False<span class="font-ar block text-[10px] font-bold text-slate-500 text-right" dir="rtl">خطأ</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="en font-bold text-slate-800 text-sm sm:text-base" dir="ltr"><span class="text-emerald-700 font-extrabold">3.</span> In a database, every piece of information has a specific place that makes it easy to access.</p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">في قاعدة البيانات، كل معلومة ليها مكان محدد يخلي الوصول ليها سهل.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q8" value="T" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="en" dir="ltr">✓ True<span class="font-ar block text-[10px] font-bold text-slate-500 text-right" dir="rtl">صح</span></span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q8" value="F" onchange="onPick(this)" class="w-4 h-4 accent-rose-600 shrink-0" />
+                <span class="en" dir="ltr">✗ False<span class="font-ar block text-[10px] font-bold text-slate-500 text-right" dir="rtl">خطأ</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="en font-bold text-slate-800 text-sm sm:text-base" dir="ltr"><span class="text-emerald-700 font-extrabold">4.</span> The Alexandria Library Catalog helps you find the books available in the Library of Alexandria.</p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">فهرس مكتبة الإسكندرية بيساعدك تلاقي الكتب المتاحة في مكتبة الإسكندرية.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q9" value="T" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="en" dir="ltr">✓ True<span class="font-ar block text-[10px] font-bold text-slate-500 text-right" dir="rtl">صح</span></span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q9" value="F" onchange="onPick(this)" class="w-4 h-4 accent-rose-600 shrink-0" />
+                <span class="en" dir="ltr">✗ False<span class="font-ar block text-[10px] font-bold text-slate-500 text-right" dir="rtl">خطأ</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="en font-bold text-slate-800 text-sm sm:text-base" dir="ltr"><span class="text-emerald-700 font-extrabold">5.</span> Ctrl + V is used to cut the selected item from its original place.</p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">Ctrl + V بيستخدم لقص العنصر المحدد من مكانه الأصلي.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q10" value="T" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" />
+                <span class="en" dir="ltr">✓ True<span class="font-ar block text-[10px] font-bold text-slate-500 text-right" dir="rtl">صح</span></span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q10" value="F" onchange="onPick(this)" class="w-4 h-4 accent-rose-600 shrink-0" />
+                <span class="en" dir="ltr">✗ False<span class="font-ar block text-[10px] font-bold text-slate-500 text-right" dir="rtl">خطأ</span></span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+        <div class="bg-[#0f172a] px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="en text-white font-extrabold text-base sm:text-lg" dir="ltr">Part 3: Complete the Sentences Using the Words in the Bank</h2>
+            <p class="font-ar text-emerald-400 text-[11px] sm:text-xs font-bold text-right" dir="rtl">الجزء الثالث: أكمل الجمل بالكلمات اللي بين القوسين</p>
+          </div>
+          <span dir="ltr" class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 text-xs font-extrabold shrink-0 whitespace-nowrap">5 Marks</span>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5">
+          <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-extrabold text-emerald-900">بنك الكلمات <span class="en text-emerald-700">Word bank</span></div>
+              <span id="bankCount" class="text-[11px] font-extrabold text-emerald-700">5 / 5</span>
+            </div>
+            <div id="bank" class="flex flex-wrap gap-2" dir="ltr">
+              <button type="button" class="word" data-w="library catalog">library catalog</button>
+              <button type="button" class="word" data-w="search engine">search engine</button>
+              <button type="button" class="word" data-w="keywords">keywords</button>
+              <button type="button" class="word" data-w="Databases">Databases</button>
+              <button type="button" class="word" data-w="EKB">EKB</button>
+            </div>
+            <p class="font-ar text-[11px] sm:text-xs text-emerald-800 font-semibold">دوس على الكلمة الأول، وبعدها دوس على الفراغ اللي عايز تحطها فيه. عشان تشيل كلمة من فراغ، دوس عليها تاني.</p>
+          </div>
+
+          <div class="grid grid-cols-5 gap-1.5 text-center">
+            <div id="clStep1" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">1<br /><span class="en text-[9px]" dir="ltr">engine</span><br /><span class="font-ar text-[9px]" dir="rtl">محرك</span></div>
+            <div id="clStep2" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">2<br /><span class="en text-[9px]" dir="ltr">EKB</span><br /><span class="font-ar text-[9px]" dir="rtl">المعرفة</span></div>
+            <div id="clStep3" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">3<br /><span class="en text-[9px]" dir="ltr">keywords</span><br /><span class="font-ar text-[9px]" dir="rtl">مفتاحية</span></div>
+            <div id="clStep4" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">4<br /><span class="en text-[9px]" dir="ltr">Databases</span><br /><span class="font-ar text-[9px]" dir="rtl">قواعد</span></div>
+            <div id="clStep5" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">5<br /><span class="en text-[9px]" dir="ltr">catalog</span><br /><span class="font-ar text-[9px]" dir="rtl">فهرس</span></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <p class="en font-bold text-slate-800 text-sm sm:text-base leading-8" dir="ltr"><span class="text-emerald-700 font-extrabold">1.</span> A <button type="button" class="blank" data-q="cl1" data-a="search engine"></button>, such as Google search, searches the whole world at once but may give unreliable results.</p>
+            <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold text-right" dir="rtl">١. ______ زي بحث جوجل بيدور في العالم كله مرة واحدة لكن ممكن يديك نتايج غير موثوقة.</p>
+            <div class="fb-box hidden" id="fb-cl1"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <p class="en font-bold text-slate-800 text-sm sm:text-base leading-8" dir="ltr"><span class="text-emerald-700 font-extrabold">2.</span> The <button type="button" class="blank" data-q="cl2" data-a="EKB"></button> is a very large public database that contains all kinds of useful information.</p>
+            <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold text-right" dir="rtl">٢. ______ قاعدة بيانات عامة كبيرة جدًا فيها كل أنواع المعلومات المفيدة.</p>
+            <div class="fb-box hidden" id="fb-cl2"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <p class="en font-bold text-slate-800 text-sm sm:text-base leading-8" dir="ltr"><span class="text-emerald-700 font-extrabold">3.</span> It is better to use <button type="button" class="blank" data-q="cl3" data-a="keywords"></button> to search for information inside a database.</p>
+            <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold text-right" dir="rtl">٣. الأفضل تستخدم ______ عشان تدور على معلومة جوه قاعدة البيانات.</p>
+            <div class="fb-box hidden" id="fb-cl3"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <p class="en font-bold text-slate-800 text-sm sm:text-base leading-8" dir="ltr"><span class="text-emerald-700 font-extrabold">4.</span> <button type="button" class="blank" data-q="cl4" data-a="Databases"></button> are collections of information, like a very large, organized library.</p>
+            <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold text-right" dir="rtl">٤. ______ مجموعات من المعلومات، زي مكتبة كبيرة جدًا ومنظمة.</p>
+            <div class="fb-box hidden" id="fb-cl4"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <p class="en font-bold text-slate-800 text-sm sm:text-base leading-8" dir="ltr"><span class="text-emerald-700 font-extrabold">5.</span> A <button type="button" class="blank" data-q="cl5" data-a="library catalog"></button> is a database that includes all the items owned by a library.</p>
+            <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold text-right" dir="rtl">٥. ______ قاعدة بيانات بتضم كل العناصر اللي بتملكها المكتبة.</p>
+            <div class="fb-box hidden" id="fb-cl5"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+        <div class="bg-gradient-to-r from-[#0f292e] to-[#065f46] px-5 py-4 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="en text-white font-extrabold text-base sm:text-lg" dir="ltr">Part 4: Copy, Cut &amp; Paste Lab: a real Word and Excel window</h2>
+            <p class="font-ar text-emerald-300 text-[11px] sm:text-xs font-bold text-right" dir="rtl">الجزء الرابع: مهمة عملية، النسخ والقص واللصق على Word و Excel</p>
+          </div>
+          <span dir="ltr" class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold shrink-0 whitespace-nowrap">10 Marks</span>
+        </div>
+
+        <div class="p-3 sm:p-6 space-y-4">
+          <p class="en font-bold text-slate-900 text-sm sm:text-base" dir="ltr">This is a real Word window. Select the word <b>keywords</b> in line 3, press <b>Ctrl + C</b>, then press <b>Ctrl + V</b> inside the Keywords box. Then select line 4, press <b>Ctrl + X</b> to cut it, and paste it twice in the Notes box. Last, copy the cell <b>EKB</b> in the small Excel sheet and paste it in <b>B2</b> and <b>C3</b>.</p>
+          <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold text-right" dir="rtl">دي نافذة Word حقيقية. حدد كلمة <b>keywords</b> في السطر 3، اضغط <b>Ctrl + C</b>، وبعدها اضغط <b>Ctrl + V</b> جوه صندوق الكلمات المفتاحية. بعد كده حدد السطر 4 واضغط <b>Ctrl + X</b> عشان تقصه، والصقه مرتين في صندوق الملاحظات. وأخيرًا انسخ خلية <b>EKB</b> في شيت الإكسل والصقها في <b>B2</b> و <b>C3</b>.</p>
+
+          <div class="grid grid-cols-5 gap-1.5 text-center">
+            <div id="labStep1" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">1<br /><span class="en text-[9px]" dir="ltr">Select</span><br /><span class="font-ar text-[9px]" dir="rtl">حدد</span></div>
+            <div id="labStep2" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">2<br /><span class="en text-[9px]" dir="ltr">Copy</span><br /><span class="font-ar text-[9px]" dir="rtl">انسخ</span></div>
+            <div id="labStep3" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">3<br /><span class="en text-[9px]" dir="ltr">Paste</span><br /><span class="font-ar text-[9px]" dir="rtl">الصق</span></div>
+            <div id="labStep4" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">4<br /><span class="en text-[9px]" dir="ltr">Select line</span><br /><span class="font-ar text-[9px]" dir="rtl">حدد سطر</span></div>
+            <div id="labStep5" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">5<br /><span class="en text-[9px]" dir="ltr">Cut</span><br /><span class="font-ar text-[9px]" dir="rtl">اقصص</span></div>
+            <div id="labStep6" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">6<br /><span class="en text-[9px]" dir="ltr">Paste</span><br /><span class="font-ar text-[9px]" dir="rtl">الصق</span></div>
+            <div id="labStep7" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">7<br /><span class="en text-[9px]" dir="ltr">Paste again</span><br /><span class="font-ar text-[9px]" dir="rtl">الصق تاني</span></div>
+            <div id="labStep8" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">8<br /><span class="en text-[9px]" dir="ltr">Excel</span><br /><span class="font-ar text-[9px]" dir="rtl">إكسل</span></div>
+            <div id="labStep9" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">9<br /><span class="en text-[9px]" dir="ltr">Answer 1</span><br /><span class="font-ar text-[9px]" dir="rtl">أجب ١</span></div>
+            <div id="labStep10" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">10<br /><span class="en text-[9px]" dir="ltr">Answer 2</span><br /><span class="font-ar text-[9px]" dir="rtl">أجب ٢</span></div>
+          </div>
+
+          <div class="win">
+            <div class="winBar">
+              <div class="winDots"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i></div>
+              <div class="winTitle">Word, my-research.docx</div>
+            </div>
+            <div class="ribbon" dir="ltr">
+              <button type="button" class="rb" onclick="labCopy()">Copy<small>Ctrl + C</small></button>
+              <button type="button" class="rb" onclick="labCut()">Cut<small>Ctrl + X</small></button>
+              <button type="button" class="rb" onclick="labPaste()">Paste<small>Ctrl + V</small></button>
+            </div>
+            <div class="doc" id="docBody"></div>
+            <div class="clip"><span style="display:flex;align-items:center;gap:4px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/></svg>Clipboard</span><b id="clipText">empty</b><span id="clipCount" style="margin-left:auto;color:#6ee7b7">0 item</span></div>
+          </div>
+          <p class="font-ar text-[11px] text-slate-500 font-semibold text-right" dir="rtl">دوس على أي كلمة عشان تحددها، أو دوس على رقم السطر عشان تحدد السطر كله.</p>
+
+          <div class="kb" dir="ltr">
+            <button type="button" class="key" id="keyCtrl">Ctrl</button>
+            <button type="button" class="key" data-k="c">C</button>
+            <button type="button" class="key" data-k="x">X</button>
+            <button type="button" class="key" data-k="v">V</button>
+          </div>
+          <p id="kbHint" class="font-ar text-[11px] sm:text-xs text-slate-600 font-semibold text-right" dir="rtl">دوس <b>Ctrl</b> الأول (هيفضل منوّر)، وبعدها دوس <b>C</b> للنسخ أو <b>X</b> للقص أو <b>V</b> للصق. على اللاب توب استخدم كيبوردك عادي.</p>
+
+          <div class="space-y-3">
+            <div>
+              <label for="labKeywords" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">الكلمات المفتاحية <span class="en font-semibold text-slate-500">(Keywords box)</span></label>
+              <input type="text" id="labKeywords" dir="ltr" autocomplete="off" spellcheck="false" placeholder="الصق هنا…"
+                class="labField w-full px-3 py-3 rounded-xl border-2 border-slate-300 font-semibold text-slate-900 focus:outline-none focus:border-emerald-600 transition" />
+            </div>
+            <div>
+              <label for="labNotes" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">الملاحظات <span class="en font-semibold text-slate-500">(Notes box)</span></label>
+              <textarea id="labNotes" dir="ltr" rows="3" autocomplete="off" spellcheck="false" placeholder="الصق هنا…"
+                class="labField w-full px-3 py-3 rounded-xl border-2 border-slate-300 font-semibold text-slate-900 focus:outline-none focus:border-emerald-600 transition"></textarea>
+            </div>
+          </div>
+
+          <div class="win">
+            <div class="winBar">
+              <div class="winDots"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i></div>
+              <div class="winTitle">Excel, keywords.xlsx</div>
+            </div>
+            <div style="padding:8px;background:#fff">
+              <table class="xlw"><tbody id="xlBody"></tbody></table>
+            </div>
+          </div>
+          <p class="font-ar text-[11px] text-slate-500 font-semibold text-right" dir="rtl">دوس على الخلية <b>A1</b> عشان تحددها، انسخها بـ Ctrl + C، وبعدها دوس على <b>B2</b> و <b>C3</b> والصق فيهم بـ Ctrl + V.</p>
+
+          <div id="labStatus" aria-live="polite" class="p-3 rounded-xl bg-slate-200/70 text-slate-700 text-xs sm:text-sm font-semibold">
+            <span class="en block">Start: select a word or a line in the Word document.</span>
+            <span class="font-ar block">ابدأ: حدد كلمة أو سطر في مستند الوورد.</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="en font-bold text-slate-800 text-sm sm:text-base" dir="ltr"><span class="text-emerald-700 font-extrabold">Q1.</span> Why can you paste the same copied item more than once?</p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">ليه تقدر تلصق نفس العنصر المنسوخ أكتر من مرة؟</p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="lab1" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">a</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Because Copy keeps the item in its place and in the clipboard<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">لأن النسخ بيسيب العنصر في مكانه وفي الحافظة</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="lab1" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">b</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Because the clipboard is cleared after the first paste<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">لأن الحافظة بتتمسح بعد أول لصق</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="lab1" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">c</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Because Cut saves the item twice<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">لأن القص بيحفظ العنصر مرتين</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="en font-bold text-slate-800 text-sm sm:text-base" dir="ltr"><span class="text-emerald-700 font-extrabold">Q2.</span> What is the difference between Copy and Cut?</p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">إيه الفرق بين النسخ والقص؟</p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="lab2" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">a</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Copy keeps the item in its place, Cut moves it away<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">النسخ بيسيب العنصر في مكانه، والقص بينقله</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="lab2" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">b</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Copy moves the item away, Cut keeps it<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">النسخ بينقل العنصر، والقص بيسيبه</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
+                <input type="radio" name="lab2" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">c</span>
+                <span class="en text-sm font-semibold text-slate-900" dir="ltr">There is no difference between them<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">مفيش فرق بينهم</span></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <button type="submit"
+        class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-base sm:text-lg shadow-xl shadow-emerald-950/40 transition cursor-pointer">
+        سلّم الاختبار وشوف درجتك / Submit Exam &amp; View Score
+      </button>
+    </form>
+
+    <section id="step3Result" class="hidden bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-gradient-to-br from-[#0f292e] via-[#0d3b36] to-[#065f46] px-6 py-8 text-center text-white">
+        <div class="w-16 h-16 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mx-auto mb-4 shadow-lg">
+          <svg class="w-9 h-9 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="6"></circle>
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+          </svg>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">تم تسليم الاختبار<br />بنجاح!</h2>
+        <p class="en text-emerald-300 font-bold text-sm sm:text-base mt-2">Exam Submitted Successfully!</p>
+      </div>
+
+      <div class="p-6 sm:p-8 text-center space-y-6">
+        <div>
+          <h3 id="resStudentName" class="text-2xl sm:text-3xl font-extrabold text-slate-900"></h3>
+        </div>
+
+        <div id="praiseBox" class="rounded-3xl border-2 border-amber-200 bg-gradient-to-br from-amber-50 to-emerald-50 p-4 sm:p-5 popup-animate">
+          <div id="praiseEmoji" class="text-3xl leading-none mb-1.5">🌟</div>
+          <div class="mb-1">
+            <div id="praiseHeadAr" class="font-ar text-lg sm:text-xl font-extrabold text-emerald-800"></div>
+            <div id="praiseHeadEn" class="en text-sm sm:text-base font-extrabold text-emerald-700"></div>
+          </div>
+          <div id="praiseEn" class="en font-bold text-slate-800 text-sm sm:text-base"></div>
+          <div id="praiseAr" class="font-ar font-extrabold text-emerald-900 text-sm sm:text-base mt-1"></div>
+        </div>
+
+        <div class="rounded-3xl border-2 border-emerald-200 bg-emerald-50/30 p-5 sm:p-6 space-y-4">
+          <div class="text-xs tracking-widest uppercase font-extrabold text-slate-500">الدرجة النهائية / TOTAL SCORE</div>
+          <div dir="ltr" class="text-4xl sm:text-5xl font-black text-emerald-600">
+            <span id="resScoreValue">0</span>
+            <span class="text-2xl sm:text-3xl text-slate-400 font-extrabold">/ 25</span>
+          </div>
+          <div class="text-sm sm:text-base font-extrabold text-slate-800">النسبة / Percentage: <span id="resPercentage">0%</span></div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+            <div class="bg-white rounded-2xl border border-slate-200 p-3">
+              <div class="text-[11px] font-bold text-slate-500">اختياري<br /><span class="en text-[10px]">Multiple Choice</span></div>
+              <div id="resMcq" dir="ltr" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 5</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-3">
+              <div class="text-[11px] font-bold text-slate-500">صح وخطأ<br /><span class="en text-[10px]">True / False</span></div>
+              <div id="resTf" dir="ltr" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 5</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-3">
+              <div class="text-[11px] font-bold text-slate-500">أكمل<br /><span class="en text-[10px]">Complete</span></div>
+              <div id="resCl" dir="ltr" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 5</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-3">
+              <div class="text-[11px] font-bold text-slate-500">مهمة النسخ<br /><span class="en text-[10px]">Copy Lab</span></div>
+              <div id="resLab" dir="ltr" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 10</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="googleFormBanner" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3.5 flex items-center justify-center gap-3 text-emerald-800">
+          <div class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>
+          </div>
+          <div class="text-xs sm:text-sm font-extrabold text-right">
+            <div id="sheetStatusAr">هيتبعت للشيت بعد التسليم</div>
+            <div id="sheetStatusEn" class="en text-left">Your score is sent to the sheet when you submit</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ============================================================
+       Grade 6, Unit 1 Lesson 4 «Digital Search Tools»
+       Results form: «Ict6 Tests - Lesson 4 (Digital Search Tools)»
+       https://docs.google.com/forms/d/1o8hyFn41rYd1O7iCd1riCmZIH7p43E94vYZxucmnBHQ/edit
+       Three short-answer fields: Student Name, Student Number, Score.
+       ============================================================ */
+    const GOOGLE_FORM_CONFIG = {
+      enabled: true,
+      actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeXicLRoXzQuw3OAlXvECSHQRdQ7_0ofTr88jPmHwAmUMOhwg/formResponse",
+      entries: {
+        studentName: "entry.136790349",
+        studentNumber: "entry.1705489370",
+        score: "entry.1968921725"
+      }
+    };
+
+    const TOTAL_STEPS = 25;
+    const MAX_SCORE = 25;
+    const $ = (id) => document.getElementById(id);
+
+    function postToForm(params, timeoutMs) {
+      return new Promise(function (resolve) {
+        var name = "gform_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
+        var iframe = document.createElement("iframe");
+        iframe.name = name;
+        iframe.setAttribute("aria-hidden", "true");
+        iframe.style.cssText = "position:absolute;width:0;height:0;border:0;visibility:hidden";
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = GOOGLE_FORM_CONFIG.actionUrl;
+        form.target = name;
+        form.style.display = "none";
+        params.forEach(function (v, k) {
+          var i = document.createElement("input");
+          i.type = "hidden"; i.name = k; i.value = v;
+          form.appendChild(i);
+        });
+        var done = false;
+        function finish(ok) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          try { form.remove(); } catch (e) {}
+          setTimeout(function () { try { iframe.remove(); } catch (e) {} }, 2000);
+          resolve(ok);
+        }
+        var timer = setTimeout(function () { finish(false); }, timeoutMs || 15000);
+        var blankReady = false;
+        function start() {
+          if (done) return;
+          document.body.appendChild(form);
+          try { form.submit(); } catch (e) { finish(false); }
+        }
+        iframe.addEventListener("load", function () {
+          if (!blankReady) { blankReady = true; start(); return; }
+          finish(true);
+        });
+        iframe.src = "about:blank";
+        document.body.appendChild(iframe);
+        setTimeout(function () { if (!blankReady) { blankReady = true; start(); } }, 150);
+      });
+    }
+
+    function arDigitsToLatin(s) {
+      return String(s || "")
+        .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+        .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
+        .replace(/\s+/g, "");
+    }
+
+    /* ---------------- Gate: name + student number ---------------- */
+
+    const CHECKNUM_URL = "https://script.google.com/macros/s/AKfycbwdXZMzi5pAfxbH0uSDeOEho9fcmfru8nUW-KiOkhKH24bvqlQl4VcBGFTKwWONNIHg/exec";
+    let gateBusy = false, acceptedStudent = null, gateRevision = 0, nameForNumber = null;
+
+    async function checkNumber(num) {
+      try {
+        const res = await fetch(CHECKNUM_URL + "?action=checknum&num=" + encodeURIComponent(num), { cache: "no-store" });
+        const data = await res.json();
+        if (res.ok && data && data.ok === true && typeof data.found === "boolean") return { ok: true, found: data.found };
+        if (data && data.ok === false && data.error === "rate_limited") return { ok: false, rate: true };
+        return { ok: false };
+      } catch (e) {
+        return { ok: false };
+      }
+    }
+
+    function gateMsg(html, tone) {
+      const box = $("step1Error");
+      box.className = "p-3.5 rounded-2xl border text-xs sm:text-sm font-bold " +
+        (tone === "bad" ? "bg-rose-50 border-rose-200 text-rose-700" : "bg-amber-50 border-amber-300 text-amber-900");
+      box.innerHTML = html;
+      box.classList.remove("hidden");
+    }
+
+    const MSG_NOT_FOUND = "الرقم ده مش موجود في قايمة الأستاذ. راجع الرقم أو اسأل أ. أحمد.<span class=\"en block mt-1\">This number is not on the teacher's list. Check it, or ask Mr Ahmed.</span>";
+    const MSG_TRY_AGAIN = "مش عارفين نتأكد من رقمك دلوقتي. اضغط «ابدأ الامتحان» تاني بعد لحظة.<span class=\"en block mt-1\">We could not confirm your number just now. Please try again in a moment.</span>";
+    const MSG_RATE = "حاولت كتير في وقت قصير. استنى دقيقتين وجرّب تاني.<span class=\"en block mt-1\">Too many tries in a short time. Please wait a couple of minutes and try again.</span>";
+
+    function studentName() { return $("studentName").value.trim().replace(/\s+/g, " "); }
+    function studentNumber() { return arDigitsToLatin($("studentNumber").value); }
+
+    async function startExam() {
+      if (gateBusy) return;
+      acceptedStudent = null;
+      const numVal = studentNumber();
+      const nameVal = studentName();
+
+      if (!nameVal || !/^\d{3,6}$/.test(numVal)) {
+        gateMsg("اكتب اسمك ورقم الطالب الأول للدخول للامتحان.<span class=\"en block mt-1\">Please enter your name and student number before starting the exam.</span>", "bad");
+        return;
+      }
+
+      nameForNumber = numVal;
+      const revision = gateRevision;
+      $("step1Error").classList.add("hidden");
+      const btn = $("startBtn");
+      gateBusy = true;
+      btn.disabled = true;
+      const btnHTML = btn.innerHTML;
+      btn.innerHTML = '<span>بيتحقق من رقمك…</span><span class="en font-bold text-emerald-100">Checking your number…</span>';
+
+      let res = await checkNumber(numVal);
+      if (!res.ok && revision === gateRevision) res = await checkNumber(numVal);
+
+      gateBusy = false;
+      btn.disabled = false;
+      btn.innerHTML = btnHTML;
+      if (revision !== gateRevision || studentNumber() !== numVal || studentName() !== nameVal) {
+        gateMsg(MSG_TRY_AGAIN, "warn");
+        return;
+      }
+      if (!res.ok) { gateMsg(res.rate ? MSG_RATE : MSG_TRY_AGAIN, "warn"); return; }
+      if (!res.found) { gateMsg(MSG_NOT_FOUND, "bad"); $("studentNumber").focus(); return; }
+
+      acceptedStudent = { name: nameVal, number: numVal };
+      $("activeStudentName").textContent = nameVal;
+      $("activeStudentNumber").textContent = numVal;
+      $("step1Card").classList.add("hidden");
+      $("step2Exam").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backToStep1() {
+      acceptedStudent = null;
+      $("step2Exam").classList.add("hidden");
+      $("step1Card").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ---------------- Steps and progress ---------------- */
+
+    const STEP_IDS = [];
+    ["q1","q2","q3","q4","q5","q6","q7","q8","q9","q10"].forEach((n) => STEP_IDS.push("q:" + n));
+    ["cl1","cl2","cl3","cl4","cl5"].forEach((n) => STEP_IDS.push("cl:" + n));
+    ["lab:select","lab:copy","lab:paste1","lab:cutsel","lab:cut","lab:paste2","lab:paste3","lab:excel","lab:q1","lab:q2"].forEach((s) => STEP_IDS.push(s));
+
+    const doneSteps = new Set();
+
+    function markStep(id) {
+      if (STEP_IDS.indexOf(id) === -1 || doneSteps.has(id)) return;
+      doneSteps.add(id);
+      updateProgress();
+    }
+
+    const CHIPS = [
+      ["clStep1", () => doneSteps.has("cl:cl1")],
+      ["clStep2", () => doneSteps.has("cl:cl2")],
+      ["clStep3", () => doneSteps.has("cl:cl3")],
+      ["clStep4", () => doneSteps.has("cl:cl4")],
+      ["clStep5", () => doneSteps.has("cl:cl5")],
+      ["labStep1", () => doneSteps.has("lab:select")],
+      ["labStep2", () => doneSteps.has("lab:copy")],
+      ["labStep3", () => doneSteps.has("lab:paste1")],
+      ["labStep4", () => doneSteps.has("lab:cutsel")],
+      ["labStep5", () => doneSteps.has("lab:cut")],
+      ["labStep6", () => doneSteps.has("lab:paste2")],
+      ["labStep7", () => doneSteps.has("lab:paste3")],
+      ["labStep8", () => doneSteps.has("lab:excel")],
+      ["labStep9", () => doneSteps.has("lab:q1")],
+      ["labStep10", () => doneSteps.has("lab:q2")]
+    ];
+    const CHIP_HTML = {};
+
+    function syncChips() {
+      CHIPS.forEach(([id, test]) => {
+        const el = $(id);
+        if (!el) return;
+        if (!CHIP_HTML[id]) CHIP_HTML[id] = el.innerHTML;
+        const ok = !!test();
+        el.className = "rounded-xl border px-1 py-2 text-[10px] font-extrabold leading-tight " +
+          (ok ? "border-emerald-400 bg-emerald-100 text-emerald-900" : "border-slate-200 bg-slate-100 text-slate-500");
+        el.innerHTML = (ok ? "✓<br />" : "") + CHIP_HTML[id];
+      });
+    }
+
+    function updateProgress() {
+      try {
+        const total = STEP_IDS.length;
+        const done = STEP_IDS.filter((s) => doneSteps.has(s)).length;
+        const pct = Math.round((done / total) * 100);
+        const fill = $("progressBarFill");
+        if (fill) fill.style.width = pct + "%";
+        const counter = $("progressCounter");
+        if (counter) counter.textContent = done + " / " + total;
+        syncChips();
+      } catch (err) {
+        console.error("Error in updateProgress:", err);
+      }
+    }
+
+    const ANSWER_KEYS = { q1:"b", q2:"b", q3:"b", q4:"a", q5:"b", q6:"T", q7:"F", q8:"T", q9:"T", q10:"F", lab1:"a", lab2:"a" };
+
+    const FB = {
+      q1: { ok:"صح: لازم تختار الأداة المناسبة للمعلومة اللي بتدور عليها، زي ما بتروح للمكتبة عشان تجيب كتاب مش محل ألعاب.", okEn:"Right: choose the appropriate tool for the information, like going to the library for a book, not a toy store.", hint:"افتكر مثال الدرس: المكتبة ولا محل الألعاب؟", hintEn:"Remember the lesson example: the library or the toy store?" },
+      q2: { ok:"صح: بنك المعرفة المصري قاعدة بيانات عامة كبيرة جدًا فيها كل أنواع المعلومات المفيدة.", okEn:"Right: the EKB is a very large public database with all kinds of useful information.", hint:"مكتوب في الدرس: public database كبيرة جدًا.", hintEn:"The lesson says a very large public database." },
+      q3: { ok:"صح: Ctrl + C هو اختصار النسخ.", okEn:"Right: Ctrl + C is the copy shortcut.", hint:"C جاية من Copy.", hintEn:"C comes from Copy." },
+      q4: { ok:"صح: فهرس المكتبة قاعدة بيانات بتضم كل العناصر اللي بتملكها المكتبة.", okEn:"Right: a library catalog is a database that includes all the items a library owns.", hint:"راجع تعريف Library catalog في الدرس.", hintEn:"Check the library catalog definition in the lesson." },
+      q5: { ok:"صح: محرك البحث ممكن يديك معلومات غير موثوقة، فلازم تكون حريص.", okEn:"Right: a search engine may give unreliable information, so be careful.", hint:"الدرس بيحذّر من إيه في البحث على الإنترنت؟", hintEn:"What does the lesson warn you about on the internet?" },
+      q6: { ok:"صح: من فوائد التطبيقات الرقمية خارج المدرسة إدارة الوقت.", okEn:"Right: time management is one of the ways digital apps help outside school.", hint:"شوف قايمة «Outside of school».", hintEn:"Look at the «Outside of school» list." },
+      q7: { ok:"صح: الجملة غلط، البحث على الإنترنت زي البحث في العالم كله، لكن مش كل نتايجه موثوقة.", okEn:"Correct: the statement is false, an internet search covers the whole world, but not all its results are reliable.", hint:"الدرس بيقول «Be careful» ليه؟", hintEn:"Why does the lesson say «Be careful»?" },
+      q8: { ok:"صح: في قاعدة البيانات كل معلومة ليها مكان محدد بيخلي الوصول ليها سهل.", okEn:"Right: in a database each piece of information has a specific place that makes it easy to access.", hint:"تعريف Database في الدرس.", hintEn:"The database definition in the lesson." },
+      q9: { ok:"صح: فهرس مكتبة الإسكندرية بيساعدك تلاقي الكتب والموارد المتاحة في المكتبة.", okEn:"Right: the Alexandria Library Catalog helps you find books and resources available in the Library of Alexandria.", hint:"الدرس ذكر مكتبة الإسكندرية تحت أي أداة؟", hintEn:"Which tool does the lesson list the Library of Alexandria under?" },
+      q10: { ok:"صح: الجملة غلط، Ctrl + V للصق، والقص هو Ctrl + X.", okEn:"Correct: the statement is false, Ctrl + V pastes, and Cut is Ctrl + X.", hint:"V جاية من إيه؟", hintEn:"What does the V stand for?" },
+      lab1: { ok:"صح: النسخ بيسيب العنصر في مكانه وفي الحافظة، فتقدر تلصقه كام مرة.", okEn:"Right: Copy keeps the item in its place and in the clipboard, so you can paste it many times.", hint:"جرّبت تلصق مرتين في الملاحظات؟ العنصر فضل موجود.", hintEn:"You pasted twice in Notes, the item stayed." },
+      lab2: { ok:"صح: النسخ بيسيب العنصر في مكانه، والقص بينقله من مكانه الأصلي.", okEn:"Right: Copy keeps the item in its place, while Cut moves it from its original place.", hint:"في المهمة، السطر الرابع فضل موجود ولا اختفى؟", hintEn:"In the task, did line 4 stay or disappear?" }
+    };
+
+    function onPick(el) {
+      const name = el.name;
+      let stepId = null;
+      if (["q1","q2","q3","q4","q5","q6","q7","q8","q9","q10"].indexOf(name) !== -1) stepId = "q:" + name;
+      else if (name === "lab1") stepId = "lab:q1";
+      else if (name === "lab2") stepId = "lab:q2";
+      if (stepId) markStep(stepId);
+      updateProgress();
+      showFb(name, el);
+    }
+
+    function showFb(name, el) {
+      const info = FB[name];
+      if (!info) return;
+      const card = el.closest("div.rounded-2xl");
+      if (!card) return;
+      let box = card.querySelector(".fb-box");
+      if (!box) {
+        box = document.createElement("div");
+        box.className = "fb-box p-3 rounded-xl text-xs sm:text-sm font-bold border mt-1";
+        card.appendChild(box);
+      }
+      const ok = el.value === ANSWER_KEYS[name];
+      box.className = "fb-box p-3 rounded-xl text-xs sm:text-sm font-bold border mt-1 " +
+        (ok ? "bg-emerald-50 border-emerald-300 text-emerald-900" : "bg-amber-50 border-amber-300 text-amber-900");
+      box.innerHTML = ok
+        ? "<div class=\"en\">✓ " + info.okEn + "</div><div class=\"font-ar text-[11px] mt-0.5 text-right\" dir=\"rtl\">" + info.ok + "</div>"
+        : "<div class=\"en\">! " + info.hintEn + "</div><div class=\"font-ar text-[11px] mt-0.5 text-right\" dir=\"rtl\">" + info.hint + "</div>";
+    }
+
+    /* ---------------- Part 3: word bank ---------------- */
+
+    const BLANK_FB = {
+      cl1: { ok:"صح: search engine زي بحث جوجل بيدور في العالم كله، وممكن يديك نتايج غير موثوقة.", okEn:"Right: a search engine such as Google searches the whole world and may give unreliable results.", hint:"اللي بيدور في العالم كله ونتايجه مش دايمًا موثوقة هو محرك البحث.", hintEn:"The one that searches the whole world, with results that are not always reliable, is the search engine." },
+      cl2: { ok:"صح: EKB = بنك المعرفة المصري، قاعدة بيانات عامة كبيرة جدًا.", okEn:"Right: EKB is the Egyptian Knowledge Bank, a very large public database.", hint:"المقصود بنك المعرفة المصري.", hintEn:"It means the Egyptian Knowledge Bank." },
+      cl3: { ok:"صح: keywords هي الكلمات المفتاحية اللي بتدور بيها جوه قاعدة البيانات.", okEn:"Right: keywords are the words you use to search inside a database.", hint:"إيه اللي بتكتبه في خانة البحث؟", hintEn:"What do you type in the search box?" },
+      cl4: { ok:"صح: Databases مجموعات كبيرة ومنظمة من المعلومات.", okEn:"Right: Databases are collections of information, like a very large organized library.", hint:"الجملة بتتكلم عن أكتر من واحدة (are).", hintEn:"The sentence talks about more than one (are)." },
+      cl5: { ok:"صح: library catalog هو فهرس المكتبة.", okEn:"Right: a library catalog is the catalog of a library.", hint:"فهرس المكتبة = ...", hintEn:"The catalog of a library is the library catalog." }
+    };
+
+    let pickedWord = null;
+
+    function norm(s) { return String(s || "").replace(/\s+/g, " ").trim().toLowerCase(); }
+
+    function refreshBankCount() {
+      const total = document.querySelectorAll("#bank .word").length;
+      const used = document.querySelectorAll("#bank .word.used").length;
+      $("bankCount").textContent = (total - used) + " / " + total;
+    }
+
+    function pickWord(btn) {
+      if (btn.classList.contains("used")) return;
+      if (pickedWord === btn) {
+        btn.classList.remove("picked");
+        pickedWord = null;
+      } else {
+        document.querySelectorAll("#bank .word.picked").forEach((b) => b.classList.remove("picked"));
+        btn.classList.add("picked");
+        pickedWord = btn;
+      }
+      document.querySelectorAll(".blank").forEach((b) => b.classList.toggle("pick", !!pickedWord && !b.dataset.word));
+    }
+
+    function placeInBlank(blank) {
+      if (blank.dataset.word) {
+        const back = Array.from(document.querySelectorAll("#bank .word")).find((w) => w.dataset.w === blank.dataset.word);
+        if (back) { back.classList.remove("used"); }
+        delete blank.dataset.word;
+        blank.textContent = "";
+        blank.className = "blank";
+        const fb = $("fb-" + blank.dataset.q);
+        if (fb) fb.className = "fb-box hidden";
+        refreshBankCount();
+        return;
+      }
+      if (!pickedWord) {
+        blank.classList.add("shake");
+        setTimeout(() => blank.classList.remove("shake"), 450);
+        labNote("اختار كلمة من بنك الكلمات الأول.", "Pick a word from the word bank first.", "warn");
+        return;
+      }
+      const w = pickedWord.dataset.w;
+      blank.dataset.word = w;
+      blank.textContent = w;
+      pickedWord.classList.add("used");
+      pickedWord.classList.remove("picked");
+      pickedWord = null;
+      document.querySelectorAll(".blank").forEach((b) => b.classList.remove("pick"));
+      refreshBankCount();
+      checkBlank(blank);
+    }
+
+    function checkBlank(blank) {
+      const q = blank.dataset.q;
+      const info = BLANK_FB[q];
+      const ok = norm(blank.dataset.word) === norm(blank.dataset.a);
+      blank.className = "blank " + (ok ? "ok" : "bad");
+      const fb = $("fb-" + q);
+      if (fb) {
+        fb.className = "fb-box p-3 rounded-xl text-xs sm:text-sm font-bold border mt-1 " +
+          (ok ? "bg-emerald-50 border-emerald-300 text-emerald-900" : "bg-amber-50 border-amber-300 text-amber-900");
+        fb.innerHTML = ok
+          ? "<div class=\"en\">✓ " + info.okEn + "</div><div class=\"font-ar text-[11px] mt-0.5 text-right\" dir=\"rtl\">" + info.ok + "</div>"
+          : "<div class=\"en\">! " + info.hintEn + "</div><div class=\"font-ar text-[11px] mt-0.5 text-right\" dir=\"rtl\">" + info.hint + "</div>";
+      }
+      markStep("cl:" + q);
+    }
+
+    function clScore() {
+      let n = 0;
+      ["cl1","cl2","cl3","cl4","cl5"].forEach((q) => {
+        const b = document.querySelector('.blank[data-q="' + q + '"]');
+        if (b && b.dataset.word && norm(b.dataset.word) === norm(b.dataset.answer || b.dataset.a)) n++;
+      });
+      return n;
+    }
+
+    /* ---------------- Part 4: Word + Excel simulator ---------------- */
+
+    const DOC_LINES = [
+      "My research about Digital Search Tools",
+      "The EKB is a very large public database.",
+      "Use keywords to search inside a database.",
+      "Search engines may give unreliable information."
+    ];
+    const CUT_LINE = 3;
+    const CUT_TEXT = DOC_LINES[3];
+    const TARGET_WORD = "keywords";
+
+    let docSel = null;
+    let clipboard = "", clipItems = 0, cutDone = false;
+    let activeTarget = null;
+
+    function labNote(ar, en, tone) {
+      const box = $("labStatus");
+      box.className = "p-3 rounded-xl text-xs sm:text-sm font-semibold border " +
+        (tone === "ok" ? "bg-emerald-50 border-emerald-300 text-emerald-900"
+         : tone === "warn" ? "bg-amber-50 border-amber-300 text-amber-900"
+         : "bg-slate-200/70 border-slate-300 text-slate-700");
+      box.innerHTML = (en ? "<span class=\"en block\">" + en + "</span>" : "") +
+                      (ar ? "<span class=\"font-ar block\" dir=\"rtl\">" + ar + "</span>" : "");
+    }
+
+    function renderDoc() {
+      const body = $("docBody");
+      body.innerHTML = "";
+      DOC_LINES.forEach((line, i) => {
+        const ln = document.createElement("div");
+        ln.className = "ln";
+        ln.dataset.line = String(i);
+        const no = document.createElement("span");
+        no.className = "lnNo";
+        no.textContent = String(i + 1);
+        no.setAttribute("role", "button");
+        no.setAttribute("aria-label", "Select line " + (i + 1));
+        no.addEventListener("click", () => selectLine(i));
+        ln.appendChild(no);
+        const words = document.createElement("span");
+        words.className = "lnWords";
+        line.split(" ").forEach((w) => {
+          const sp = document.createElement("span");
+          sp.className = "wd";
+          sp.textContent = w;
+          sp.dataset.w = w;
+          sp.dataset.line = String(i);
+          sp.addEventListener("click", () => selectWord(sp, i));
+          words.appendChild(sp);
+          words.appendChild(document.createTextNode(" "));
+        });
+        ln.appendChild(words);
+        body.appendChild(ln);
+      });
+    }
+
+    function clearDocSel() {
+      document.querySelectorAll(".wd.sel").forEach((w) => w.classList.remove("sel"));
+      document.querySelectorAll(".ln.allsel").forEach((l) => l.classList.remove("allsel"));
+      document.querySelectorAll(".lnNo.on").forEach((n) => n.classList.remove("on"));
+    }
+
+    function selectWord(sp, i) {
+      if (i === CUT_LINE && cutDone) return;
+      clearDocSel();
+      sp.classList.add("sel");
+      docSel = { kind: "word", text: sp.dataset.w, line: i };
+      if (sp.dataset.w === TARGET_WORD && i === 2) markStep("lab:select");
+      labNote("اتحددت الكلمة: " + sp.dataset.w + ", دلوقتي اضغط Ctrl + C عشان تنسخها.", "Selected the word «" + sp.dataset.w + "», now press Ctrl + C to copy it.", "info");
+    }
+
+    function selectLine(i) {
+      if (i === CUT_LINE && cutDone) return;
+      clearDocSel();
+      const ln = document.querySelector('.ln[data-line="' + i + '"]');
+      if (!ln) return;
+      ln.classList.add("allsel");
+      ln.querySelector(".lnNo").classList.add("on");
+      docSel = { kind: "line", text: DOC_LINES[i], line: i };
+      if (i === CUT_LINE) markStep("lab:cutsel");
+      labNote("اتحدد السطر " + (i + 1) + " كله، دلوقتي اضغط Ctrl + C للنسخ أو Ctrl + X للقص.", "The whole line " + (i + 1) + " is selected, press Ctrl + C to copy or Ctrl + X to cut.", "info");
+    }
+
+    function updateClip(text, count) {
+      clipboard = text;
+      clipItems = count;
+      $("clipText").textContent = text ? text : "empty";
+      $("clipCount").textContent = count + " item" + (count === 1 ? "" : "s");
+    }
+
+    function labCopy() {
+      if (!docSel) {
+        if (activeTarget && activeTarget.kind === "cell") {
+          const v = activeTarget.cell.dataset.v || "";
+          if (!v) { labNote("الخلية فاضية، مفيش حاجة تتنسخ.", "That cell is empty, nothing to copy.", "warn"); return; }
+          updateClip(v, 1);
+          labNote("اتنسخت الخلية " + activeTarget.cell.dataset.ref + ", اضغط على B2 أو C3 والصق بـ Ctrl + V.", "Copied cell " + activeTarget.cell.dataset.ref + ", tap B2 or C3 and paste with Ctrl + V.", "ok");
+          return;
+        }
+        labNote("مفيش حاجة متحددة. حدد كلمة أو سطر الأول.", "Nothing is selected. Select a word or a line first.", "warn");
+        return;
+      }
+      updateClip(docSel.text, clipItems + 1);
+      if (norm(docSel.text) === norm(TARGET_WORD)) markStep("lab:copy");
+      labNote("اتنسخ: «" + docSel.text + "», العنصر فضل في مكانه، ودلوقتي الصقه بـ Ctrl + V.", "Copied: «" + docSel.text + "», it stayed in place, now paste it with Ctrl + V.", "ok");
+    }
+
+    function labCut() {
+      if (!docSel) { labNote("مفيش حاجة متحددة. حدد السطر الرابع الأول.", "Nothing is selected. Select line 4 first.", "warn"); return; }
+      if (docSel.kind !== "line" || docSel.line !== CUT_LINE) {
+        labNote("القص هنا للسطر الرابع كله. دوس على رقم السطر 4 الأول.", "Cut here is for the whole line 4. Tap the line number 4 first.", "warn");
+        return;
+      }
+      const ln = document.querySelector('.ln[data-line="' + CUT_LINE + '"]');
+      const words = ln.querySelector(".lnWords");
+      words.innerHTML = "<span class=\"ghost\">(cut)</span>";
+      ln.classList.remove("allsel");
+      cutDone = true;
+      updateClip(CUT_TEXT, clipItems + 1);
+      docSel = null;
+      markStep("lab:cut");
+      labNote("اتقص السطر الرابع واختفى من المستند، ودلوقتي الصقه في الملاحظات بـ Ctrl + V.", "Line 4 was cut and disappeared from the document, now paste it in Notes with Ctrl + V.", "ok");
+    }
+
+    function insertAtCaret(f, text) {
+      let pos = f.dataset.caret != null ? parseInt(f.dataset.caret, 10) : f.value.length;
+      if (isNaN(pos)) pos = f.value.length;
+      pos = Math.max(0, Math.min(pos, f.value.length));
+      f.value = f.value.slice(0, pos) + text + f.value.slice(pos);
+      const np = pos + text.length;
+      f.dataset.caret = String(np);
+      try { f.focus({ preventScroll: true }); f.setSelectionRange(np, np); } catch (e) {}
+    }
+
+    function countOccurrences(hay, needle) {
+      const h = norm(hay), n = norm(needle);
+      if (!n) return 0;
+      let c = 0, i = 0;
+      while ((i = h.indexOf(n, i)) !== -1) { c++; i += n.length; }
+      return c;
+    }
+
+    function labPaste() {
+      if (!clipboard) {
+        labNote("الحافظة فاضية. انسخ حاجة الأول بـ Ctrl + C.", "The clipboard is empty. Copy something first with Ctrl + C.", "warn");
+        return;
+      }
+      if (activeTarget && activeTarget.kind === "cell") {
+        const cell = activeTarget.cell;
+        cell.dataset.v = clipboard;
+        cell.textContent = clipboard;
+        labNote("اتلصق في الخلية " + cell.dataset.ref + ".", "Pasted into cell " + cell.dataset.ref + ".", "ok");
+        checkLab();
+        return;
+      }
+      const f = activeTarget && activeTarget.kind === "field" ? activeTarget.el : null;
+      if (!f) {
+        labNote("دوس جوه الصندوق اللي عايز تلصق فيه الأول، وبعدها Ctrl + V.", "Tap inside the box you want to paste into first, then press Ctrl + V.", "warn");
+        return;
+      }
+      insertAtCaret(f, clipboard);
+      labNote("اتلصق في " + (f.id === "labKeywords" ? "صندوق الكلمات المفتاحية" : "صندوق الملاحظات") + ".", "Pasted into the " + (f.id === "labKeywords" ? "Keywords box" : "Notes box") + ".", "ok");
+      checkLab();
+    }
+
+    function checkLab() {
+      if (norm($("labKeywords").value) === norm("keywords")) markStep("lab:paste1");
+      const n = countOccurrences($("labNotes").value, CUT_TEXT);
+      if (n >= 1) markStep("lab:paste2");
+      if (n >= 2) markStep("lab:paste3");
+      const b2 = document.querySelector('td[data-ref="B2"]');
+      const c3 = document.querySelector('td[data-ref="C3"]');
+      if (b2 && c3 && norm(b2.dataset.v) === "ekb" && norm(c3.dataset.v) === "ekb") {
+        if (!doneSteps.has("lab:excel")) {
+          markStep("lab:excel");
+          labNote("تمام! نسخت EKB ولصقتها في B2 و C3.", "Done! You copied EKB and pasted it in B2 and C3.", "ok");
+        }
+      }
+    }
+
+    /* on-screen Ctrl + C / X / V */
+    let ctrlArmed = false, ctrlTimer = null;
+
+    function armCtrl() {
+      ctrlArmed = true;
+      $("keyCtrl").classList.add("armed");
+      clearTimeout(ctrlTimer);
+      ctrlTimer = setTimeout(disarmCtrl, 6000);
+    }
+    function disarmCtrl() {
+      ctrlArmed = false;
+      $("keyCtrl").classList.remove("armed");
+    }
+    function chord(k) {
+      if (!ctrlArmed) {
+        $("keyCtrl").classList.add("shake");
+        setTimeout(() => $("keyCtrl").classList.remove("shake"), 450);
+        labNote("اضغط Ctrl الأول (هينوّر)، وبعدها " + k.toUpperCase() + ".", "Press Ctrl first (it lights up), then press " + k.toUpperCase() + ".", "warn");
+        return;
+      }
+      disarmCtrl();
+      if (k === "c") labCopy();
+      else if (k === "x") labCut();
+      else labPaste();
+    }
+
+    function renderExcel() {
+      const body = $("xlBody");
+      const rows = [["EKB", "", ""], ["", "", ""], ["", "", ""]];
+      const cols = ["A", "B", "C"];
+      let html = "<tr><th></th>" + cols.map((c) => "<th>" + c + "</th>").join("") + "</tr>";
+      rows.forEach((r, ri) => {
+        html += "<tr><th>" + (ri + 1) + "</th>";
+        r.forEach((v, ci) => {
+          const ref = cols[ci] + (ri + 1);
+          html += '<td data-ref="' + ref + '" data-v="' + v + '">' + v + "</td>";
+        });
+        html += "</tr>";
+      });
+      body.innerHTML = html;
+      body.querySelectorAll("td").forEach((cell) => {
+        cell.addEventListener("click", () => {
+          body.querySelectorAll("td.sel").forEach((c) => c.classList.remove("sel"));
+          cell.classList.add("sel");
+          activeTarget = { kind: "cell", cell: cell };
+          labNote("اتحددت الخلية " + cell.dataset.ref + ".", "Cell " + cell.dataset.ref + " is selected.", "info");
+        });
+      });
+    }
+
+    /* ---------------- Encouraging words by score ---------------- */
+
+    const PRAISE = {
+      top: {
+        key: "top",
+        emoji: "🏆",
+        headAr: "نتيجة ممتازة!",
+        headEn: "Excellent result!",
+        list: [
+          ["Outstanding! You are a real digital researcher.", "ممتاز جدًا! إنت باحث رقمي حقيقي."],
+          ["Brilliant work, you mastered every shortcut.", "شغل عبقري، سيطرت على كل الاختصارات."],
+          ["Perfect search skills. Keep this level up!", "مهارات بحث مثالية. حافظ على المستوى ده!"],
+          ["You searched, you found, you scored. Champion!", "بحثت ولقيت وجبت الدرجة. بطل!"],
+          ["This is how top students work. Well done!", "كده بيشتغل الطلبة المتفوقين. برافو عليك!"],
+          ["You made it look easy. Fantastic!", "خليتها تبان سهلة. رائع!"],
+          ["A full-mark attitude. I am proud of you.", "روح الطالب الأول. أنا فخور بيك."],
+          ["Sharp mind, fast fingers. Excellent!", "عقل حاد وصوابع سريعة. ممتاز!"]
+        ]
+      },
+      high: {
+        key: "high",
+        emoji: "🌟",
+        headAr: "شغل حلو جدًا!",
+        headEn: "Great job!",
+        list: [
+          ["Great job! You are very close to the top.", "شغل حلو! إنت قريب جدًا من القمة."],
+          ["Strong result, one more review and you are perfect.", "نتيجة قوية، مراجعة صغيرة وتكون كامل."],
+          ["Well done! Your search skills are growing fast.", "برافو! مهارات البحث بتاعتك بتكبر بسرعة."],
+          ["Nice work. Fix the few you missed and shine.", "شغل جميل. صلّح اللي فاتك وهتلمع."],
+          ["You are on the right track. Keep going!", "إنت على الطريق الصح. كمّل!"],
+          ["Very good! The shortcuts are becoming yours.", "جيد جدًا! الاختصارات بقت في إيدك."],
+          ["Smart answers. A little more focus next time.", "إجابات ذكية. تركيز أكتر المرة الجاية."],
+          ["Almost champion level. Great effort!", "قريب من مستوى الأبطال. مجهود رائع!"]
+        ]
+      },
+      mid: {
+        key: "mid",
+        emoji: "💪",
+        headAr: "خطوة كويسة!",
+        headEn: "Good step forward!",
+        list: [
+          ["Good start! Review the lesson and try again.", "بداية كويسة! راجع الدرس وجرب تاني."],
+          ["You got half of it, the other half is close.", "جبت نص الدرس، والنص التاني قريب."],
+          ["Keep practising the shortcuts; they get easier.", "كمّل تدريب على الاختصارات، هتبقى أسهل."],
+          ["Every mistake is a step forward. Well done for trying.", "كل غلطة خطوة لقدام. برافو إنك حاولت."],
+          ["You are learning. One more round and you will fly.", "إنت بتتعلم. جولة كمان وهتطير."],
+          ["Not bad! Focus on keywords and the clipboard.", "مش وحش! ركّز على الكلمات المفتاحية والحافظة."],
+          ["Halfway there, I know you can do better.", "في النص، وأنا متأكد إنك تقدر أحسن."],
+          ["Good effort. Read the lesson again slowly.", "مجهود كويس. اقرأ الدرس تاني بهدوء."]
+        ]
+      },
+      low: {
+        key: "low",
+        emoji: "🤍",
+        headAr: "شاطر يا بطل!",
+        headEn: "You can do it!",
+        list: [
+          ["Well done for trying, come back and improve your score.", "شاطر يا بطل، ممكن تدخل تاني وتحسن درجتك."],
+          ["Don't worry, every expert started here. Try again!", "متقلقش، كل خبير بدأ من هنا. جرّب تاني!"],
+          ["You are doing well, review the lesson and try again.", "شاطر يا بطل، راجع الدرس وجرّب تاني، هتقدر."],
+          ["Mistakes teach us. Open the lesson and come back.", "الغلط بيعلمنا. افتح الدرس وارجع تاني."],
+          ["You've got this, start with the three shortcuts and they will feel easy.", "شاطر يا بطل، ابدأ بالاختصارات التلاتة وهتلاقيها سهلة."],
+          ["You showed up, that is the first win. Try once more.", "إنت حاولت، ودي أول مكسب. جرّب مرة كمان."],
+          ["Take your time to review, and your score will go up for sure.", "شاطر يا بطل، خد وقتك في المراجعة وأكيد درجتك هتعلى."],
+          ["Every try makes you stronger. Don't stop.", "كل محاولة بتخليك أقوى. متوقفش."]
+        ]
+      }
+    };
+
+    function praiseFor(percentage) {
+      if (percentage >= 90) return PRAISE.top;
+      if (percentage >= 70) return PRAISE.high;
+      if (percentage >= 50) return PRAISE.mid;
+      return PRAISE.low;
+    }
+
+    function showPraise(percentage) {
+      const band = praiseFor(percentage);
+      const key = "g6l4-praise-" + band.head;
+      let last = -1;
+      try { last = parseInt(localStorage.getItem(key), 10); } catch (e) {}
+      let idx = Math.floor(Math.random() * band.list.length);
+      if (band.list.length > 1 && idx === last) idx = (idx + 1) % band.list.length;
+      try { localStorage.setItem(key, String(idx)); } catch (e) {}
+      const item = band.list[idx];
+      const colors = { top: "#f59e0b", high: "#10b981", mid: "#0ea5e9", low: "#38bdf8" };
+      const c = colors[band.key] || "#f59e0b";
+      $("praiseEmoji").innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="' + c + '" aria-hidden="true" style="display:inline-block"><path d="M12 2.2l2.9 6.2 6.8.9-5 4.6 1.3 6.7L12 17.4 6 20.6l1.3-6.7-5-4.6 6.8-.9z"/></svg>';
+      $("praiseHeadAr").textContent = band.headAr;
+      $("praiseHeadEn").textContent = band.headEn;
+      $("praiseAr").textContent = item[1];
+      $("praiseEn").textContent = item[0];
+      $("praiseBox").classList.remove("popup-animate");
+      void $("praiseBox").offsetWidth;
+      $("praiseBox").classList.add("popup-animate");
+    }
+
+    /* ---------------- Grading and submit ---------------- */
+
+    $("step2Exam").addEventListener("submit", function (e) {
+      e.preventDefault();
+      try {
+        if (!acceptedStudent) return;
+        const { name, number: num } = acceptedStudent;
+
+        const mcqKey = { q1: "b", q2: "b", q3: "b", q4: "a", q5: "b" };
+        const tfKey = { q6: "T", q7: "F", q8: "T", q9: "T", q10: "F" };
+
+        let mcqScore = 0;
+        Object.keys(mcqKey).forEach((q) => {
+          const checked = document.querySelector('input[name="' + q + '"]:checked');
+          if (checked && checked.value === mcqKey[q]) mcqScore += 1;
+        });
+
+        let tfScore = 0;
+        Object.keys(tfKey).forEach((q) => {
+          const checked = document.querySelector('input[name="' + q + '"]:checked');
+          if (checked && checked.value === tfKey[q]) tfScore += 1;
+        });
+
+        const cl = clScore();
+        const lab = ["lab:select","lab:copy","lab:paste1","lab:cutsel","lab:cut","lab:paste2","lab:paste3","lab:excel","lab:q1","lab:q2"]
+          .filter((s) => doneSteps.has(s)).length;
+        const totalScore = mcqScore + tfScore + cl + lab;
+        const percentage = Math.round((totalScore / MAX_SCORE) * 100);
+
+        $("progressBarFill").style.width = "100%";
+        $("progressCounter").textContent = STEP_IDS.length + " / " + STEP_IDS.length;
+
+        $("resStudentName").textContent = name;
+        $("resScoreValue").textContent = totalScore;
+        $("resPercentage").textContent = percentage + "%";
+        $("resMcq").textContent = mcqScore + " / 5";
+        $("resTf").textContent = tfScore + " / 5";
+        $("resCl").textContent = cl + " / 5";
+        $("resLab").textContent = lab + " / 10";
+        showPraise(percentage);
+
+        if (GOOGLE_FORM_CONFIG.enabled && GOOGLE_FORM_CONFIG.actionUrl) {
+          $("googleFormBanner").classList.remove("hidden");
+          const payload = new URLSearchParams();
+          payload.append(GOOGLE_FORM_CONFIG.entries.studentName, name);
+          payload.append(GOOGLE_FORM_CONFIG.entries.studentNumber, num);
+          payload.append(
+            GOOGLE_FORM_CONFIG.entries.score,
+            "Lesson 4 - " + totalScore + " / " + MAX_SCORE + " (" + percentage + "%) - MCQ: " + mcqScore + "/5 | T/F: " + tfScore + "/5 | Complete: " + cl + "/5 | Copy Lab: " + lab + "/10"
+          );
+          const sendScore = function () {
+            $("sheetStatusAr").textContent = "بيتم إرسال النتيجة للشيت…";
+            $("sheetStatusEn").textContent = "Sending your score…";
+            postToForm(payload).then(function (ok) {
+              if (ok) {
+                $("sheetStatusAr").textContent = "تم التسجيل ✓";
+                $("sheetStatusEn").textContent = "Recorded in the sheet ✓";
+              } else {
+                $("sheetStatusAr").innerHTML = 'الإرسال ما وصلش، <button type="button" id="resendScoreBtn" style="text-decoration:underline;font-weight:800">إعادة الإرسال</button>';
+                $("sheetStatusEn").textContent = "Submission did not reach the sheet, tap resend";
+                const rb = document.getElementById("resendScoreBtn");
+                if (rb) rb.addEventListener("click", sendScore);
+              }
+            });
+          };
+          sendScore();
+        }
+
+        $("step2Exam").classList.add("hidden");
+        $("step3Result").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        console.error("Error submitting exam:", err);
+      }
+    });
+
+    /* ---------------- Wiring ---------------- */
+
+    $("studentName").addEventListener("input", () => {
+      gateRevision++;
+      const number = studentNumber();
+      nameForNumber = studentName() && /^\d{3,6}$/.test(number) ? number : null;
+    });
+    $("studentNumber").addEventListener("input", function () {
+      gateRevision++;
+      if (nameForNumber !== null && nameForNumber !== studentNumber()) {
+        nameForNumber = null;
+        $("studentName").value = "";
+        gateMsg('الرقم اتغيّر. اكتب اسم الطالب من جديد.<span class="en block mt-1">The number changed. Enter the student name again.</span>', "warn");
+      }
+      this.value = arDigitsToLatin(this.value).replace(/[^\d]/g, "").slice(0, 6);
+    });
+
+    document.querySelectorAll("#bank .word").forEach((w) => {
+      w.addEventListener("click", () => pickWord(w));
+    });
+
+    document.querySelectorAll(".blank").forEach((b) => {
+      b.addEventListener("click", () => placeInBlank(b));
+    });
+
+    $("keyCtrl").addEventListener("click", () => {
+      if (ctrlArmed) { disarmCtrl(); labNote("Ctrl اتقفل.", "Ctrl is off.", "info"); return; }
+      armCtrl();
+      labNote("Ctrl شغال، دوس C للنسخ، أو X للقص، أو V للصق.", "Ctrl is on, press C to copy, X to cut, or V to paste.", "info");
+    });
+
+    document.querySelectorAll(".kb .key[data-k]").forEach((k) => {
+      k.addEventListener("click", () => chord(k.dataset.k));
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const k = (e.key || "").toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && (k === "c" || k === "x" || k === "v")) {
+        e.preventDefault();
+        if (k === "c") labCopy();
+        else if (k === "x") labCut();
+        else labPaste();
+      }
+    });
+
+    ["labKeywords", "labNotes"].forEach((id) => {
+      const f = $(id);
+      const save = () => {
+        const pos = f.selectionStart == null ? f.value.length : f.selectionStart;
+        f.dataset.caret = String(pos);
+        activeTarget = { kind: "field", el: f };
+      };
+      f.addEventListener("focus", save);
+      f.addEventListener("click", save);
+      f.addEventListener("keyup", save);
+      f.addEventListener("blur", save);
+      f.addEventListener("paste", () => setTimeout(checkLab, 60));
+      f.addEventListener("input", () => { save(); checkLab(); });
+      f.addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
+    });
+
+    renderDoc();
+    renderExcel();
+    updateProgress();
+  </script>
+</body>
+</html>
