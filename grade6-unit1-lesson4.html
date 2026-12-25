@@ -13,10 +13,20 @@
     body { font-family: "Cairo", "Inter", system-ui, -apple-system, sans-serif; background-color: #0b1320; }
     .font-ar { font-family: "Cairo", "Inter", sans-serif; }
     .en { font-family: "Inter", "Cairo", sans-serif; direction: ltr; text-align: left; unicode-bidi: isolate; }
-    label:has(input[type=radio]:checked){border-color:#059669;background:#ecfdf5;box-shadow:0 0 0 2px #05966933}
+    label:has(input[type=radio]:checked):not(.opt){border-color:#059669;background:#ecfdf5;box-shadow:0 0 0 2px #05966933}
+    /* ---- MCQ option cards: radio on the left, English then Arabic ---- */
+    .opt{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;border-radius:14px;background:#fff;border:1.5px solid #e2e8f0;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;direction:ltr;text-align:left}
+    .opt{box-shadow:0 1px 2px #0f172a08}
+    .opt:hover{border-color:#6ee7b7;background:#f7fdfa;box-shadow:0 2px 6px #0596691a}
+    .opt input[type=radio]{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:18px;height:18px;margin:2px 0 0;border-radius:50%;border:2px solid #cbd5e1;background:#fff;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+    .opt input[type=radio]:checked{border-color:#059669;background:#059669;box-shadow:inset 0 0 0 3px #fff}
+    .opt input[type=radio]:focus-visible{outline:3px solid #34d399;outline-offset:2px}
+    .opt:has(input[type=radio]:checked){border-color:#059669;background:#ecfdf5;box-shadow:0 0 0 3px #05966922}
+    .optText{flex:1;min-width:0;display:block;text-align:left}
+    .optEn{display:block;font-family:"Inter","Cairo",sans-serif;font-weight:600;font-size:14px;line-height:1.35;color:#0f172a;text-align:left}
+    .optAr{display:block;font-size:11px;line-height:1.5;color:#64748b;font-weight:600;margin-top:2px;text-align:left}
+    .fb-box{border-radius:12px;line-height:1.55}
     button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #34d399;outline-offset:2px}
-    .optLetter{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9999px;background:#e2e8f0;color:#334155;border:2px solid #cbd5e1;font:800 13px Inter,sans-serif;flex-shrink:0;transition:.15s}
-    input:checked+.optLetter{background:#059669;color:#fff}
     @keyframes popBounce { 0% { transform: scale(0.92) translateY(6px); opacity: 0.4; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
     .popup-animate { animation: popBounce 0.25s ease-out; }
     .pulse{animation:pulse2 1.2s infinite}
@@ -207,17 +217,17 @@
               <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">لما تحب تدور على معلومة، تختار إيه الأول؟</p>
             </div>
             <div class="space-y-2">
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q1" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">a</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">The most expensive tool<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">أغلى أداة</span></span>
+              <label class="opt">
+                <input type="radio" name="q1" value="a" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">The most expensive tool</span><span class="optAr font-ar" dir="rtl">أغلى أداة</span></span>
               </label>
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q1" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">b</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">The appropriate tool for the information you need<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">الأداة المناسبة للمعلومة اللي محتاجها</span></span>
+              <label class="opt">
+                <input type="radio" name="q1" value="b" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">The appropriate tool for the information you need</span><span class="optAr font-ar" dir="rtl">الأداة المناسبة للمعلومة اللي محتاجها</span></span>
               </label>
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q1" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">c</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Any tool you find, without thinking<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">أي أداة تلاقيها من غير تفكير</span></span>
+              <label class="opt">
+                <input type="radio" name="q1" value="c" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">Any tool you find, without thinking</span><span class="optAr font-ar" dir="rtl">أي أداة تلاقيها من غير تفكير</span></span>
               </label>
             </div>
           </div>
@@ -228,17 +238,17 @@
               <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">إيه هو بنك المعرفة المصري؟</p>
             </div>
             <div class="space-y-2">
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q2" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">a</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">A small private website for one school<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">موقع صغير خاص بمدرسة واحدة</span></span>
+              <label class="opt">
+                <input type="radio" name="q2" value="a" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">A small private website for one school</span><span class="optAr font-ar" dir="rtl">موقع صغير خاص بمدرسة واحدة</span></span>
               </label>
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q2" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">b</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">A very large public database with all kinds of useful information<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">قاعدة بيانات عامة كبيرة جدًا فيها كل أنواع المعلومات المفيدة</span></span>
+              <label class="opt">
+                <input type="radio" name="q2" value="b" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">A very large public database with all kinds of useful information</span><span class="optAr font-ar" dir="rtl">قاعدة بيانات عامة كبيرة جدًا فيها كل أنواع المعلومات المفيدة</span></span>
               </label>
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q2" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">c</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">An office program like Word or Excel<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">برنامج مكتبي زي Word أو Excel</span></span>
+              <label class="opt">
+                <input type="radio" name="q2" value="c" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">An office program like Word or Excel</span><span class="optAr font-ar" dir="rtl">برنامج مكتبي زي Word أو Excel</span></span>
               </label>
             </div>
           </div>
@@ -249,17 +259,17 @@
               <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">أنهي اختصار بيعمل نسخة من العنصر المحدد؟</p>
             </div>
             <div class="space-y-2">
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q3" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">a</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Ctrl + X<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">قص</span></span>
+              <label class="opt">
+                <input type="radio" name="q3" value="a" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">Ctrl + X</span><span class="optAr font-ar" dir="rtl">قص</span></span>
               </label>
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q3" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">b</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Ctrl + C<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">نسخ</span></span>
+              <label class="opt">
+                <input type="radio" name="q3" value="b" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">Ctrl + C</span><span class="optAr font-ar" dir="rtl">نسخ</span></span>
               </label>
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q3" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">c</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Ctrl + V<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">لصق</span></span>
+              <label class="opt">
+                <input type="radio" name="q3" value="c" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">Ctrl + V</span><span class="optAr font-ar" dir="rtl">لصق</span></span>
               </label>
             </div>
           </div>
@@ -270,17 +280,17 @@
               <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">إيه هو فهرس المكتبة؟</p>
             </div>
             <div class="space-y-2">
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q4" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">a</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">A database that includes all the items owned by a library<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">قاعدة بيانات بتضم كل العناصر اللي بتملكها المكتبة</span></span>
+              <label class="opt">
+                <input type="radio" name="q4" value="a" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">A database that includes all the items owned by a library</span><span class="optAr font-ar" dir="rtl">قاعدة بيانات بتضم كل العناصر اللي بتملكها المكتبة</span></span>
               </label>
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q4" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">b</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">A search engine for the whole internet<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">محرك بحث للإنترنت كله</span></span>
+              <label class="opt">
+                <input type="radio" name="q4" value="b" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">A search engine for the whole internet</span><span class="optAr font-ar" dir="rtl">محرك بحث للإنترنت كله</span></span>
               </label>
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q4" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">c</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">A keyboard shortcut for printing<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">اختصار كيبورد للطباعة</span></span>
+              <label class="opt">
+                <input type="radio" name="q4" value="c" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">A keyboard shortcut for printing</span><span class="optAr font-ar" dir="rtl">اختصار كيبورد للطباعة</span></span>
               </label>
             </div>
           </div>
@@ -291,17 +301,17 @@
               <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">ليه لازم تكون حريص وانت بتستخدم محرك بحث على الإنترنت؟</p>
             </div>
             <div class="space-y-2">
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q5" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">a</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Because it cannot find any information<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">لأنه مش بيلاقي أي معلومة</span></span>
+              <label class="opt">
+                <input type="radio" name="q5" value="a" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">Because it cannot find any information</span><span class="optAr font-ar" dir="rtl">لأنه مش بيلاقي أي معلومة</span></span>
               </label>
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q5" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">b</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Because it may give you unreliable information<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">لأنه ممكن يديك معلومات غير موثوقة</span></span>
+              <label class="opt">
+                <input type="radio" name="q5" value="b" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">Because it may give you unreliable information</span><span class="optAr font-ar" dir="rtl">لأنه ممكن يديك معلومات غير موثوقة</span></span>
               </label>
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="q5" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">c</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Because it only works inside the library<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">لأنه بيشتغل جوه المكتبة بس</span></span>
+              <label class="opt">
+                <input type="radio" name="q5" value="c" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">Because it only works inside the library</span><span class="optAr font-ar" dir="rtl">لأنه بيشتغل جوه المكتبة بس</span></span>
               </label>
             </div>
           </div>
@@ -558,17 +568,17 @@
               <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">ليه تقدر تلصق نفس العنصر المنسوخ أكتر من مرة؟</p>
             </div>
             <div class="space-y-2">
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="lab1" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">a</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Because Copy keeps the item in its place and in the clipboard<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">لأن النسخ بيسيب العنصر في مكانه وفي الحافظة</span></span>
+              <label class="opt">
+                <input type="radio" name="lab1" value="a" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">Because Copy keeps the item in its place and in the clipboard</span><span class="optAr font-ar" dir="rtl">لأن النسخ بيسيب العنصر في مكانه وفي الحافظة</span></span>
               </label>
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="lab1" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">b</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Because the clipboard is cleared after the first paste<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">لأن الحافظة بتتمسح بعد أول لصق</span></span>
+              <label class="opt">
+                <input type="radio" name="lab1" value="b" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">Because the clipboard is cleared after the first paste</span><span class="optAr font-ar" dir="rtl">لأن الحافظة بتتمسح بعد أول لصق</span></span>
               </label>
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="lab1" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">c</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Because Cut saves the item twice<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">لأن القص بيحفظ العنصر مرتين</span></span>
+              <label class="opt">
+                <input type="radio" name="lab1" value="c" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">Because Cut saves the item twice</span><span class="optAr font-ar" dir="rtl">لأن القص بيحفظ العنصر مرتين</span></span>
               </label>
             </div>
           </div>
@@ -579,17 +589,17 @@
               <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1 text-right" dir="rtl">إيه الفرق بين النسخ والقص؟</p>
             </div>
             <div class="space-y-2">
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="lab2" value="a" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">a</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Copy keeps the item in its place, Cut moves it away<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">النسخ بيسيب العنصر في مكانه، والقص بينقله</span></span>
+              <label class="opt">
+                <input type="radio" name="lab2" value="a" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">Copy keeps the item in its place, Cut moves it away</span><span class="optAr font-ar" dir="rtl">النسخ بيسيب العنصر في مكانه، والقص بينقله</span></span>
               </label>
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="lab2" value="b" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">b</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">Copy moves the item away, Cut keeps it<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">النسخ بينقل العنصر، والقص بيسيبه</span></span>
+              <label class="opt">
+                <input type="radio" name="lab2" value="b" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">Copy moves the item away, Cut keeps it</span><span class="optAr font-ar" dir="rtl">النسخ بينقل العنصر، والقص بيسيبه</span></span>
               </label>
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer transition">
-                <input type="radio" name="lab2" value="c" onchange="onPick(this)" class="w-4 h-4 accent-emerald-600 shrink-0" /><span class="optLetter" aria-hidden="true">c</span>
-                <span class="en text-sm font-semibold text-slate-900" dir="ltr">There is no difference between them<span class="font-ar block text-[11px] text-slate-500 font-semibold text-right" dir="rtl">مفيش فرق بينهم</span></span>
+              <label class="opt">
+                <input type="radio" name="lab2" value="c" onchange="onPick(this)" />
+                <span class="optText"><span class="optEn">There is no difference between them</span><span class="optAr font-ar" dir="rtl">مفيش فرق بينهم</span></span>
               </label>
             </div>
           </div>
@@ -919,11 +929,11 @@
       let box = card.querySelector(".fb-box");
       if (!box) {
         box = document.createElement("div");
-        box.className = "fb-box p-3 rounded-xl text-xs sm:text-sm font-bold border mt-1";
+        box.className = "fb-box p-3 rounded-xl text-xs sm:text-sm font-bold border mt-2.5";
         card.appendChild(box);
       }
       const ok = el.value === ANSWER_KEYS[name];
-      box.className = "fb-box p-3 rounded-xl text-xs sm:text-sm font-bold border mt-1 " +
+      box.className = "fb-box p-3 rounded-xl text-xs sm:text-sm font-bold border mt-2.5 " +
         (ok ? "bg-emerald-50 border-emerald-300 text-emerald-900" : "bg-amber-50 border-amber-300 text-amber-900");
       box.innerHTML = ok
         ? "<div class=\"en\">✓ " + info.okEn + "</div><div class=\"font-ar text-[11px] mt-0.5 text-right\" dir=\"rtl\">" + info.ok + "</div>"
@@ -999,7 +1009,7 @@
       blank.className = "blank " + (ok ? "ok" : "bad");
       const fb = $("fb-" + q);
       if (fb) {
-        fb.className = "fb-box p-3 rounded-xl text-xs sm:text-sm font-bold border mt-1 " +
+        fb.className = "fb-box p-3 rounded-xl text-xs sm:text-sm font-bold border mt-2.5 " +
           (ok ? "bg-emerald-50 border-emerald-300 text-emerald-900" : "bg-amber-50 border-amber-300 text-amber-900");
         fb.innerHTML = ok
           ? "<div class=\"en\">✓ " + info.okEn + "</div><div class=\"font-ar text-[11px] mt-0.5 text-right\" dir=\"rtl\">" + info.ok + "</div>"
