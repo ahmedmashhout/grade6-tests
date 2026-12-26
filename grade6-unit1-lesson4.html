@@ -71,6 +71,31 @@
     .xlw td.sel{outline:2px solid #059669;outline-offset:-2px;background:#ecfdf5}
     .labField{font-size:16px !important}
     .shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+
+    /* ---- Guided Copy/Cut/Paste lab ---- */
+    .rb{min-height:60px;font-size:15px;border-width:2px}
+    .rb small{font-size:11px}
+    .doc{font-size:15px;line-height:2.15}
+    .ln{padding:5px 4px;border:2px solid transparent;cursor:pointer;position:relative}
+    .lnNo{width:28px;min-height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#f1f5f9;font-size:12px}
+    .wd{padding:5px 4px;position:relative}
+    .xlw td{height:52px;font-size:16px;position:relative}
+    .xlw th{font-size:13px;padding:6px}
+    .guide-card{position:sticky;top:190px;z-index:20;border:3px solid #059669;background:linear-gradient(135deg,#ecfdf5,#fff);border-radius:20px;padding:16px;box-shadow:0 12px 28px #065f4633}
+    @media(max-width:640px){.guide-card{top:208px;padding:13px}}
+    .guide-target{outline:4px solid #f59e0b !important;outline-offset:2px;box-shadow:0 0 0 7px #fbbf2455 !important;animation:guidePulse 1s infinite;position:relative;z-index:5}
+    @keyframes guidePulse{50%{box-shadow:0 0 0 12px #fbbf2422 !important}}
+    .guide-badge{position:absolute;top:-30px;right:0;z-index:30;background:#f59e0b;color:#111827;border:2px solid #fff;border-radius:999px;padding:2px 9px;font:800 12px Cairo,Inter;white-space:nowrap;box-shadow:0 4px 12px #0003;pointer-events:none}
+    .guide-badge.below{top:auto;bottom:-30px}
+    .guide-dim{opacity:.38 !important;filter:grayscale(.35)}
+    .paste-here{width:100%;min-height:54px;margin-top:8px;border-radius:14px;border:2px dashed #94a3b8;background:#f8fafc;color:#334155;font-weight:800;font-size:16px;position:relative}
+    .paste-here.ready{border:3px solid #f59e0b;background:#fffbeb;color:#92400e}
+    .help-card{border-radius:16px;padding:12px;border:2px solid}
+    .lab-chip{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .lab-chip.current{border-color:#f59e0b !important;background:#fffbeb !important;color:#92400e !important;box-shadow:0 0 0 3px #fbbf2444}
+    .clip{flex-wrap:wrap;font-size:12px;padding:9px 10px}
+    .clip b{max-width:100%;white-space:normal;word-break:break-word}
+    #clipExplain{flex-basis:100%;color:#d1fae5;font-family:Cairo,Inter;font-size:12px}
     @media (prefers-reduced-motion:reduce){.pulse,.popup-animate,.shake{animation:none}}
   </style>
 </head>
@@ -107,7 +132,7 @@
               <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle>
               </svg>
-              <span>Mr Ahmed Mashhout</span>
+              <span>Mr Ahmed Mashhout Ict &amp; programming</span>
             </div>
           </div>
         </div>
@@ -494,20 +519,45 @@
         </div>
 
         <div class="p-3 sm:p-6 space-y-4">
-          <p class="en font-bold text-slate-900 text-sm sm:text-base" dir="ltr">This is a real Word window. Select the word <b>keywords</b> in line 3, press <b>Ctrl + C</b>, then press <b>Ctrl + V</b> inside the Keywords box. Then select line 4, press <b>Ctrl + X</b> to cut it, and paste it twice in the Notes box. Last, copy the cell <b>EKB</b> in the small Excel sheet and paste it in <b>B2</b> and <b>C3</b>.</p>
-          <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold text-right" dir="rtl">دي نافذة Word حقيقية. حدد كلمة <b>keywords</b> في السطر 3، اضغط <b>Ctrl + C</b>، وبعدها اضغط <b>Ctrl + V</b> جوه صندوق الكلمات المفتاحية. بعد كده حدد السطر 4 واضغط <b>Ctrl + X</b> عشان تقصه، والصقه مرتين في صندوق الملاحظات. وأخيرًا انسخ خلية <b>EKB</b> في شيت الإكسل والصقها في <b>B2</b> و <b>C3</b>.</p>
+          <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-3 sm:p-4">
+            <h3 class="font-ar text-lg sm:text-xl font-extrabold text-emerald-900" dir="rtl">إزاي تحل؟ متقلقش، هنمشي خطوة خطوة 👇</h3>
+            <p class="font-ar text-sm sm:text-base font-semibold text-slate-700 mt-1" dir="rtl">اعمل الخطوة اللي في الكارت الأصفر بس. المكان الصح هينوّر، وكل ما تخلص خطوة هتظهر علامة ✓.</p>
+            <div class="grid sm:grid-cols-3 gap-2 mt-3 text-center">
+              <div class="help-card bg-white border-emerald-300"><div class="text-2xl" aria-hidden="true">📄📄</div><b class="en block" dir="ltr">Copy · Ctrl + C</b><span class="font-ar font-bold text-sm" dir="rtl">اعمل نسخة، والأصل يفضل مكانه</span></div>
+              <div class="help-card bg-white border-rose-300"><div class="text-2xl" aria-hidden="true">✂️</div><b class="en block" dir="ltr">Cut · Ctrl + X</b><span class="font-ar font-bold text-sm" dir="rtl">انقل الحاجة، والأصل يختفي</span></div>
+              <div class="help-card bg-white border-amber-300"><div class="text-2xl" aria-hidden="true">📌</div><b class="en block" dir="ltr">Paste · Ctrl + V</b><span class="font-ar font-bold text-sm" dir="rtl">الصق اللي في الحافظة Clipboard</span></div>
+            </div>
+            <details class="mt-3 bg-white/70 rounded-xl border border-emerald-200 p-3">
+              <summary class="font-ar font-extrabold cursor-pointer" dir="rtl">شوف المهمة كلها بسرعة (اختياري)</summary>
+              <p class="font-ar text-sm font-semibold text-slate-700 mt-2" dir="rtl">هننسخ كلمة <b dir="ltr">keywords</b> ونلصقها في صندوق الكلمات، وبعدين نقص السطر الرابع ونلصقه مرتين في الملاحظات، وفي الآخر ننسخ خلية <b dir="ltr">EKB</b> في الإكسل ونلصقها في <b dir="ltr">B2</b> و<b dir="ltr">C3</b>.</p>
+            </details>
+          </div>
 
-          <div class="grid grid-cols-5 gap-1.5 text-center">
-            <div id="labStep1" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">1<br /><span class="en text-[9px]" dir="ltr">Select</span><br /><span class="font-ar text-[9px]" dir="rtl">حدد</span></div>
-            <div id="labStep2" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">2<br /><span class="en text-[9px]" dir="ltr">Copy</span><br /><span class="font-ar text-[9px]" dir="rtl">انسخ</span></div>
-            <div id="labStep3" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">3<br /><span class="en text-[9px]" dir="ltr">Paste</span><br /><span class="font-ar text-[9px]" dir="rtl">الصق</span></div>
-            <div id="labStep4" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">4<br /><span class="en text-[9px]" dir="ltr">Select line</span><br /><span class="font-ar text-[9px]" dir="rtl">حدد سطر</span></div>
-            <div id="labStep5" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">5<br /><span class="en text-[9px]" dir="ltr">Cut</span><br /><span class="font-ar text-[9px]" dir="rtl">اقصص</span></div>
-            <div id="labStep6" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">6<br /><span class="en text-[9px]" dir="ltr">Paste</span><br /><span class="font-ar text-[9px]" dir="rtl">الصق</span></div>
-            <div id="labStep7" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">7<br /><span class="en text-[9px]" dir="ltr">Paste again</span><br /><span class="font-ar text-[9px]" dir="rtl">الصق تاني</span></div>
-            <div id="labStep8" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">8<br /><span class="en text-[9px]" dir="ltr">Excel</span><br /><span class="font-ar text-[9px]" dir="rtl">إكسل</span></div>
-            <div id="labStep9" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">9<br /><span class="en text-[9px]" dir="ltr">Answer 1</span><br /><span class="font-ar text-[9px]" dir="rtl">أجب ١</span></div>
-            <div id="labStep10" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">10<br /><span class="en text-[9px]" dir="ltr">Answer 2</span><br /><span class="font-ar text-[9px]" dir="rtl">أجب ٢</span></div>
+          <div id="guideCard" class="guide-card" aria-live="polite">
+            <div class="flex items-center justify-between gap-3">
+              <span id="guideStepLabel" class="font-ar font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-300 rounded-full px-3 py-1" dir="rtl">الخطوة 1 من 10</span>
+              <span class="text-2xl" aria-hidden="true">👆</span>
+            </div>
+            <p id="guideAr" class="font-ar text-xl sm:text-2xl font-extrabold text-slate-900 leading-relaxed mt-2" dir="rtl">دوس على كلمة keywords المنوّرة في السطر 3.</p>
+            <p id="guideEn" class="en text-sm sm:text-base font-bold text-slate-600 mt-1" dir="ltr">Tap the highlighted word “keywords” in line 3.</p>
+            <div class="h-3 bg-slate-200 rounded-full overflow-hidden mt-3" dir="ltr"><div id="guideProgress" class="h-full bg-gradient-to-r from-amber-400 to-emerald-500 transition-all duration-300" style="width:0%"></div></div>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <button type="button" onclick="labHint()" class="flex-1 min-w-[130px] min-h-[48px] rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold border-2 border-amber-500">💡 محتاج تلميح؟</button>
+              <button type="button" onclick="resetLab()" class="flex-1 min-w-[130px] min-h-[48px] rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-extrabold border-2 border-slate-300">↺ ابدأ المعمل من الأول</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-5 gap-1.5 text-center" aria-label="Lab progress checklist">
+            <div id="labStep1" class="lab-chip rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">1<br /><span class="font-ar text-[10px]" dir="rtl">دوس keywords</span></div>
+            <div id="labStep2" class="lab-chip rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">2<br /><span class="font-ar text-[10px]" dir="rtl">انسخ Copy</span></div>
+            <div id="labStep3" class="lab-chip rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">3<br /><span class="font-ar text-[10px]" dir="rtl">الصق في Keywords</span></div>
+            <div id="labStep4" class="lab-chip rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">4<br /><span class="font-ar text-[10px]" dir="rtl">دوس السطر 4</span></div>
+            <div id="labStep5" class="lab-chip rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">5<br /><span class="font-ar text-[10px]" dir="rtl">اقصص Cut</span></div>
+            <div id="labStep6" class="lab-chip rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">6<br /><span class="font-ar text-[10px]" dir="rtl">الصق في Notes</span></div>
+            <div id="labStep7" class="lab-chip rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">7<br /><span class="font-ar text-[10px]" dir="rtl">الصق مرة كمان</span></div>
+            <div id="labStep8" class="lab-chip rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">8<br /><span class="font-ar text-[10px]" dir="rtl">انسخ EKB</span></div>
+            <div id="labStep9" class="lab-chip rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">9<br /><span class="font-ar text-[10px]" dir="rtl">الصق في B2</span></div>
+            <div id="labStep10" class="lab-chip rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">10<br /><span class="font-ar text-[10px]" dir="rtl">الصق في C3</span></div>
           </div>
 
           <div class="win">
@@ -516,33 +566,38 @@
               <div class="winTitle">Word, my-research.docx</div>
             </div>
             <div class="ribbon" dir="ltr">
-              <button type="button" class="rb" onclick="labCopy()">Copy<small>Ctrl + C</small></button>
-              <button type="button" class="rb" onclick="labCut()">Cut<small>Ctrl + X</small></button>
-              <button type="button" class="rb" onclick="labPaste()">Paste<small>Ctrl + V</small></button>
+              <button type="button" id="btnCopy" class="rb" onclick="labCopy()">📄 Copy · انسخ<small>Ctrl + C</small></button>
+              <button type="button" id="btnCut" class="rb" onclick="labCut()">✂️ Cut · اقصص<small>Ctrl + X</small></button>
+              <button type="button" id="btnPaste" class="rb" onclick="labPaste()">📌 Paste · الصق<small>Ctrl + V</small></button>
             </div>
             <div class="doc" id="docBody"></div>
-            <div class="clip"><span style="display:flex;align-items:center;gap:4px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/></svg>Clipboard</span><b id="clipText">empty</b><span id="clipCount" style="margin-left:auto;color:#6ee7b7">0 item</span></div>
+            <div class="clip"><span style="display:flex;align-items:center;gap:4px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/></svg>Clipboard</span><b id="clipText">empty</b><span id="clipCount" style="margin-left:auto;color:#6ee7b7">0 item</span><span id="clipExplain" dir="rtl">الحافظة فاضية دلوقتي. لما تنسخ أو تقص، الحاجة هتظهر هنا.</span></div>
           </div>
-          <p class="font-ar text-[11px] text-slate-500 font-semibold text-right" dir="rtl">دوس على أي كلمة عشان تحددها، أو دوس على رقم السطر عشان تحدد السطر كله.</p>
+          <p class="font-ar text-[11px] text-slate-500 font-semibold text-right" dir="rtl">الكلمة أو السطر المنوّر هو اللي تدوس عليه في الخطوة الحالية. السطر كله قابل للدوس، مش الرقم الصغير بس.</p>
 
-          <div class="kb" dir="ltr">
-            <button type="button" class="key" id="keyCtrl">Ctrl</button>
-            <button type="button" class="key" data-k="c">C</button>
-            <button type="button" class="key" data-k="x">X</button>
-            <button type="button" class="key" data-k="v">V</button>
+          <div class="kb" dir="ltr" style="grid-template-columns:repeat(3,1fr)">
+            <button type="button" class="key" id="keyCopy" data-k="c">Ctrl + C<br /><small>Copy · انسخ</small></button>
+            <button type="button" class="key" id="keyCut" data-k="x">Ctrl + X<br /><small>Cut · اقصص</small></button>
+            <button type="button" class="key" id="keyPaste" data-k="v">Ctrl + V<br /><small>Paste · الصق</small></button>
           </div>
-          <p id="kbHint" class="font-ar text-[11px] sm:text-xs text-slate-600 font-semibold text-right" dir="rtl">دوس <b>Ctrl</b> الأول (هيفضل منوّر)، وبعدها دوس <b>C</b> للنسخ أو <b>X</b> للقص أو <b>V</b> للصق. على اللاب توب استخدم كيبوردك عادي.</p>
+          <p id="kbHint" class="font-ar text-xs sm:text-sm text-slate-600 font-semibold text-right" dir="rtl">على الموبايل دوس زرار الاختصار المنوّر مرة واحدة. على اللاب توب تقدر تستخدم كيبوردك الحقيقي: <b dir="ltr">Ctrl+C</b> أو <b dir="ltr">Ctrl+X</b> أو <b dir="ltr">Ctrl+V</b>.</p>
 
           <div class="space-y-3">
             <div>
               <label for="labKeywords" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">الكلمات المفتاحية <span class="en font-semibold text-slate-500">(Keywords box)</span></label>
-              <input type="text" id="labKeywords" dir="ltr" autocomplete="off" spellcheck="false" placeholder="الصق هنا…"
-                class="labField w-full px-3 py-3 rounded-xl border-2 border-slate-300 font-semibold text-slate-900 focus:outline-none focus:border-emerald-600 transition" />
+              <div id="wrapKeywords" class="relative">
+                <input type="text" id="labKeywords" dir="ltr" readonly autocomplete="off" spellcheck="false" placeholder="Keywords box — الصق هنا…"
+                  class="labField w-full px-3 py-3 rounded-xl border-2 border-slate-300 font-semibold text-slate-900 bg-slate-50 focus:outline-none focus:border-emerald-600 transition" />
+              </div>
+              <button type="button" id="btnPasteKeywords" class="paste-here" onclick="pasteAttempt('keywords')">📌 الصق هنا · Paste here</button>
             </div>
             <div>
               <label for="labNotes" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">الملاحظات <span class="en font-semibold text-slate-500">(Notes box)</span></label>
-              <textarea id="labNotes" dir="ltr" rows="3" autocomplete="off" spellcheck="false" placeholder="الصق هنا…"
-                class="labField w-full px-3 py-3 rounded-xl border-2 border-slate-300 font-semibold text-slate-900 focus:outline-none focus:border-emerald-600 transition"></textarea>
+              <div id="wrapNotes" class="relative">
+                <textarea id="labNotes" dir="ltr" rows="3" readonly autocomplete="off" spellcheck="false" placeholder="Notes box — الصق هنا…"
+                  class="labField w-full px-3 py-3 rounded-xl border-2 border-slate-300 font-semibold text-slate-900 bg-slate-50 focus:outline-none focus:border-emerald-600 transition"></textarea>
+              </div>
+              <button type="button" id="btnPasteNotes" class="paste-here" onclick="pasteAttempt('notes')">📌 الصق هنا · Paste here</button>
             </div>
           </div>
 
@@ -553,13 +608,14 @@
             </div>
             <div style="padding:8px;background:#fff">
               <table class="xlw"><tbody id="xlBody"></tbody></table>
+              <button type="button" id="btnPasteExcel" class="paste-here" onclick="pasteAttempt('excel')">📌 الصق هنا · Paste here</button>
             </div>
           </div>
-          <p class="font-ar text-[11px] text-slate-500 font-semibold text-right" dir="rtl">دوس على الخلية <b>A1</b> عشان تحددها، انسخها بـ Ctrl + C، وبعدها دوس على <b>B2</b> و <b>C3</b> والصق فيهم بـ Ctrl + V.</p>
+          <p class="font-ar text-[11px] text-slate-500 font-semibold text-right" dir="rtl">في خطوة الإكسل، الخلية المنوّرة هي اللي تدوس عليها. وبعدها دوس <b>الصق هنا</b> أو <b dir="ltr">Ctrl+V</b>.</p>
 
-          <div id="labStatus" aria-live="polite" class="p-3 rounded-xl bg-slate-200/70 text-slate-700 text-xs sm:text-sm font-semibold">
-            <span class="en block">Start: select a word or a line in the Word document.</span>
-            <span class="font-ar block">ابدأ: حدد كلمة أو سطر في مستند الوورد.</span>
+          <div id="labStatus" aria-live="polite" class="p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm sm:text-base font-bold">
+            <span class="font-ar block" dir="rtl">جاهز يا بطل؟ ابدأ بالخطوة 1: دوس على كلمة keywords المنوّرة.</span>
+            <span class="en block mt-1">Ready? Start with step 1: tap the highlighted word “keywords”.</span>
           </div>
 
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
@@ -853,16 +909,16 @@
       ["clStep3", () => doneSteps.has("cl:cl3")],
       ["clStep4", () => doneSteps.has("cl:cl4")],
       ["clStep5", () => doneSteps.has("cl:cl5")],
-      ["labStep1", () => doneSteps.has("lab:select")],
-      ["labStep2", () => doneSteps.has("lab:copy")],
-      ["labStep3", () => doneSteps.has("lab:paste1")],
-      ["labStep4", () => doneSteps.has("lab:cutsel")],
-      ["labStep5", () => doneSteps.has("lab:cut")],
-      ["labStep6", () => doneSteps.has("lab:paste2")],
-      ["labStep7", () => doneSteps.has("lab:paste3")],
-      ["labStep8", () => doneSteps.has("lab:excel")],
-      ["labStep9", () => doneSteps.has("lab:q1")],
-      ["labStep10", () => doneSteps.has("lab:q2")]
+      ["labStep1", () => guidedDone.has(1)],
+      ["labStep2", () => guidedDone.has(2)],
+      ["labStep3", () => guidedDone.has(3)],
+      ["labStep4", () => guidedDone.has(4)],
+      ["labStep5", () => guidedDone.has(5)],
+      ["labStep6", () => guidedDone.has(6)],
+      ["labStep7", () => guidedDone.has(7)],
+      ["labStep8", () => guidedDone.has(8)],
+      ["labStep9", () => guidedDone.has(9)],
+      ["labStep10", () => guidedDone.has(10)]
     ];
     const CHIP_HTML = {};
 
@@ -872,7 +928,7 @@
         if (!el) return;
         if (!CHIP_HTML[id]) CHIP_HTML[id] = el.innerHTML;
         const ok = !!test();
-        el.className = "rounded-xl border px-1 py-2 text-[10px] font-extrabold leading-tight " +
+        el.className = (id.indexOf("labStep") === 0 ? "lab-chip " : "") + "rounded-xl border px-1 py-2 text-[10px] font-extrabold leading-tight " +
           (ok ? "border-emerald-400 bg-emerald-100 text-emerald-900" : "border-slate-200 bg-slate-100 text-slate-500");
         el.innerHTML = (ok ? "✓<br />" : "") + CHIP_HTML[id];
       });
@@ -1027,7 +1083,7 @@
       return n;
     }
 
-    /* ---------------- Part 4: Word + Excel simulator ---------------- */
+    /* ---------------- Part 4: Guided Word + Excel simulator ---------------- */
 
     const DOC_LINES = [
       "My research about Digital Search Tools",
@@ -1040,17 +1096,161 @@
     const TARGET_WORD = "keywords";
 
     let docSel = null;
-    let clipboard = "", clipItems = 0, cutDone = false;
+    let clipboard = "", clipItems = 0, cutDone = false, clipMode = "";
     let activeTarget = null;
+    let guideStep = 1;
+    const guidedDone = new Set();
+    let excelA1Selected = false;
+
+    const GUIDE = [
+      { ar: "دوس على كلمة keywords المنوّرة في السطر 3.", en: "Tap the highlighted word “keywords” in line 3.", hintAr: "بص على السطر 3، الكلمة المنوّرة بالأصفر هي keywords. دوس عليها مرة واحدة.", hintEn: "Look at line 3. Tap the yellow-highlighted word “keywords”." },
+      { ar: "برافو، حددتها! دلوقتي دوس Copy أو Ctrl + C عشان تنسخها.", en: "Great, it is selected. Now press Copy or Ctrl + C.", hintAr: "دوس زرار Copy المنوّر، أو Ctrl + C. النسخ هيعمل نسخة والأصل هيفضل مكانه.", hintEn: "Press the highlighted Copy button, or Ctrl + C." },
+      { ar: "الكلمة بقت في الحافظة. دوس «الصق هنا» تحت صندوق Keywords.", en: "The word is in the Clipboard. Tap “Paste here” under the Keywords box.", hintAr: "انزل لصندوق الكلمات المفتاحية Keywords ودوس الزرار الكبير «الصق هنا»، أو اضغط Ctrl + V.", hintEn: "Tap the big “Paste here” button under Keywords, or press Ctrl + V." },
+      { ar: "تمام! دلوقتي دوس على السطر 4 كله المنوّر.", en: "Well done. Now tap anywhere on highlighted line 4.", hintAr: "دوس على أي مكان في السطر 4، مش لازم الرقم الصغير. السطر كله هيتحدد.", hintEn: "Tap anywhere on line 4, not only its small number." },
+      { ar: "السطر اتحدد. دوس Cut أو Ctrl + X عشان تقصه وتنقله.", en: "The line is selected. Press Cut or Ctrl + X to move it.", hintAr: "دوس Cut المنوّر أو Ctrl + X. بعد القص السطر هيختفي من هنا ويروح الحافظة.", hintEn: "Press the highlighted Cut button, or Ctrl + X." },
+      { ar: "السطر بقى في الحافظة. دوس «الصق هنا» تحت صندوق Notes.", en: "The line is in the Clipboard. Tap “Paste here” under the Notes box.", hintAr: "دوس الزرار الكبير «الصق هنا» تحت الملاحظات Notes، أو اضغط Ctrl + V.", hintEn: "Tap the big “Paste here” button under Notes, or press Ctrl + V." },
+      { ar: "أحسنت! الصق نفس السطر مرة كمان في Notes.", en: "Great. Paste the same line in Notes one more time.", hintAr: "دوس «الصق هنا» تحت Notes مرة تانية. الحافظة لسه فيها السطر.", hintEn: "Tap “Paste here” under Notes again. The Clipboard still has the line." },
+      { ar: "دلوقتي في Excel: دوس خلية A1 اللي فيها EKB، وبعدين دوس Copy.", en: "Now in Excel: tap cell A1 (EKB), then press Copy.", hintAr: "انزل لجدول Excel ودوس الخلية المنوّرة A1. بعدها هينوّر زرار Copy، دوسه أو اضغط Ctrl + C.", hintEn: "Tap highlighted cell A1, then press Copy or Ctrl + C." },
+      { ar: "انسخت EKB. دوس خلية B2 المنوّرة أو زرار «الصق هنا» تحت Excel.", en: "EKB is copied. Tap highlighted cell B2 or “Paste here” under Excel.", hintAr: "الخلية B2 هي العمود B والصف 2، وهي المنوّرة بالأصفر. دوسها أو دوس «الصق هنا».", hintEn: "B2 means column B, row 2. Tap the highlighted cell or “Paste here”." },
+      { ar: "آخر خطوة: دوس خلية C3 المنوّرة أو زرار «الصق هنا» تحت Excel.", en: "Last step: tap highlighted cell C3 or “Paste here” under Excel.", hintAr: "الخلية C3 هي العمود C والصف 3، وهي المنوّرة بالأصفر. دوسها أو دوس «الصق هنا».", hintEn: "C3 means column C, row 3. Tap the highlighted cell or “Paste here”." }
+    ];
 
     function labNote(ar, en, tone) {
       const box = $("labStatus");
-      box.className = "p-3 rounded-xl text-xs sm:text-sm font-semibold border " +
+      box.className = "p-4 rounded-2xl text-sm sm:text-base font-bold border " +
         (tone === "ok" ? "bg-emerald-50 border-emerald-300 text-emerald-900"
          : tone === "warn" ? "bg-amber-50 border-amber-300 text-amber-900"
-         : "bg-slate-200/70 border-slate-300 text-slate-700");
-      box.innerHTML = (en ? "<span class=\"en block\">" + en + "</span>" : "") +
-                      (ar ? "<span class=\"font-ar block\" dir=\"rtl\">" + ar + "</span>" : "");
+         : "bg-slate-100 border-slate-300 text-slate-800");
+      box.innerHTML = (ar ? "<span class=\"font-ar block\" dir=\"rtl\">" + ar + "</span>" : "") +
+                      (en ? "<span class=\"en block mt-1\">" + en + "</span>" : "");
+    }
+
+    function guideTargets() {
+      const word = document.querySelector('.wd[data-w="keywords"][data-line="2"]');
+      const line4 = document.querySelector('.ln[data-line="3"]');
+      const a1 = document.querySelector('td[data-ref="A1"]');
+      const b2 = document.querySelector('td[data-ref="B2"]');
+      const c3 = document.querySelector('td[data-ref="C3"]');
+      switch (guideStep) {
+        case 1: return [word];
+        case 2: return [$("btnCopy"), $("keyCopy")];
+        case 3: return [$("btnPasteKeywords"), $("wrapKeywords")];
+        case 4: return [line4];
+        case 5: return [$("btnCut"), $("keyCut")];
+        case 6: case 7: return [$("btnPasteNotes"), $("wrapNotes")];
+        case 8: return excelA1Selected ? [$("btnCopy"), $("keyCopy")] : [a1];
+        case 9: return [b2, $("btnPasteExcel")];
+        case 10: return [c3, $("btnPasteExcel")];
+        default: return [];
+      }
+    }
+
+    function currentAction() {
+      if (guideStep === 2 || (guideStep === 8 && excelA1Selected)) return "copy";
+      if (guideStep === 5) return "cut";
+      if ([3, 6, 7, 9, 10].indexOf(guideStep) !== -1) return "paste";
+      return "select";
+    }
+
+    function renderGuide() {
+      const done = guideStep > 10;
+      $("guideStepLabel").textContent = done ? "خلصت المعمل ✓" : "الخطوة " + guideStep + " من 10";
+      $("guideAr").textContent = done ? "برافو يا بطل! خلصت مهمة النسخ والقص واللصق كلها 🎉" : GUIDE[guideStep - 1].ar;
+      $("guideEn").textContent = done ? "Excellent! You finished the whole Copy, Cut & Paste lab." : GUIDE[guideStep - 1].en;
+      $("guideProgress").style.width = (guidedDone.size * 10) + "%";
+
+      document.querySelectorAll(".guide-target").forEach((el) => el.classList.remove("guide-target"));
+      document.querySelectorAll(".guide-badge").forEach((el) => el.remove());
+      const targets = guideTargets().filter(Boolean);
+      targets.forEach((el, idx) => {
+        el.classList.add("guide-target");
+        if (idx === 0 && !done) {
+          const badge = document.createElement("span");
+          badge.className = "guide-badge" + ((el.tagName === "TD" || el.id === "btnCopy" || el.id === "btnCut") ? " below" : "");
+          badge.textContent = "👇 دوس هنا";
+          el.appendChild(badge);
+        }
+      });
+
+      const action = currentAction();
+      [["btnCopy", "copy"], ["keyCopy", "copy"], ["btnCut", "cut"], ["keyCut", "cut"], ["btnPaste", "paste"], ["keyPaste", "paste"]]
+        .forEach(([id, kind]) => { const el = $(id); if (el) el.classList.toggle("guide-dim", kind !== action); });
+      [["btnPasteKeywords", guideStep === 3], ["btnPasteNotes", guideStep === 6 || guideStep === 7],
+       ["btnPasteExcel", guideStep === 9 || guideStep === 10]]
+        .forEach(([id, ready]) => {
+          const el = $(id);
+          if (!el) return;
+          el.classList.toggle("ready", ready);
+          el.classList.toggle("guide-dim", !ready);
+          if (id === "btnPasteExcel") el.innerHTML = guideStep === 9 ? "📌 الصق هنا في B2 · Paste in B2"
+            : guideStep === 10 ? "📌 الصق هنا في C3 · Paste in C3" : "📌 الصق هنا · Paste here";
+        });
+
+      for (let i = 1; i <= 10; i++) {
+        const chip = $("labStep" + i);
+        if (chip) chip.classList.toggle("current", i === guideStep);
+      }
+      syncChips();
+      for (let i = 1; i <= 10; i++) {
+        const chip = $("labStep" + i);
+        if (chip) chip.classList.toggle("current", i === guideStep);
+      }
+    }
+
+    function advanceGuide(ar, en) {
+      guidedDone.add(guideStep);
+      guideStep += 1;
+      labNote(ar, en, "ok");
+      updateProgress();
+      renderGuide();
+    }
+
+    function wrongGuide(ar, en) {
+      labNote(ar, en, "warn");
+      const t = guideTargets().filter(Boolean)[0];
+      if (t) {
+        t.classList.remove("shake");
+        void t.offsetWidth;
+        t.classList.add("shake");
+      }
+    }
+
+    function currentStepReminder() {
+      if (guideStep > 10) return;
+      wrongGuide("قربت! إحنا دلوقتي في الخطوة " + guideStep + ": " + GUIDE[guideStep - 1].ar,
+                 "Almost! We are on step " + guideStep + ": " + GUIDE[guideStep - 1].en);
+    }
+
+    function labHint() {
+      if (guideStep > 10) {
+        labNote("إنت خلصت المعمل كله، برافو عليك!", "You already finished the whole lab. Well done!", "ok");
+        return;
+      }
+      const g = GUIDE[guideStep - 1];
+      labNote("تلميح: " + g.hintAr, "Hint: " + g.hintEn, "info");
+      const t = guideTargets().filter(Boolean)[0];
+      if (t && t.scrollIntoView) t.scrollIntoView({ behavior: "smooth", block: "center" });
+      renderGuide();
+    }
+
+    function resetLab() {
+      guideStep = 1;
+      guidedDone.clear();
+      ["lab:select", "lab:copy", "lab:paste1", "lab:cutsel", "lab:cut", "lab:paste2", "lab:paste3", "lab:excel"]
+        .forEach((id) => doneSteps.delete(id));
+      docSel = null;
+      activeTarget = null;
+      cutDone = false;
+      excelA1Selected = false;
+      $("labKeywords").value = "";
+      $("labNotes").value = "";
+      updateClip("", 0, "");
+      renderDoc();
+      renderExcel();
+      updateProgress();
+      renderGuide();
+      labNote("بدأنا المعمل من الأول. الخطوة 1: دوس على كلمة keywords المنوّرة.",
+              "Lab restarted. Step 1: tap the highlighted word “keywords”.", "info");
     }
 
     function renderDoc() {
@@ -1060,12 +1260,11 @@
         const ln = document.createElement("div");
         ln.className = "ln";
         ln.dataset.line = String(i);
+        ln.setAttribute("role", "button");
+        ln.setAttribute("aria-label", "Line " + (i + 1) + ": " + line);
         const no = document.createElement("span");
         no.className = "lnNo";
         no.textContent = String(i + 1);
-        no.setAttribute("role", "button");
-        no.setAttribute("aria-label", "Select line " + (i + 1));
-        no.addEventListener("click", () => selectLine(i));
         ln.appendChild(no);
         const words = document.createElement("span");
         words.className = "lnWords";
@@ -1075,11 +1274,12 @@
           sp.textContent = w;
           sp.dataset.w = w;
           sp.dataset.line = String(i);
-          sp.addEventListener("click", () => selectWord(sp, i));
+          sp.addEventListener("click", (e) => { e.stopPropagation(); selectWord(sp, i); });
           words.appendChild(sp);
           words.appendChild(document.createTextNode(" "));
         });
         ln.appendChild(words);
+        ln.addEventListener("click", () => selectLine(i));
         body.appendChild(ln);
       });
     }
@@ -1091,75 +1291,99 @@
     }
 
     function selectWord(sp, i) {
-      if (i === CUT_LINE && cutDone) return;
+      if (guideStep === 4) { selectLine(i); return; }
+      if (guideStep !== 1) { currentStepReminder(); return; }
+      if (!(sp.dataset.w === TARGET_WORD && i === 2)) {
+        wrongGuide("دي كلمة «" + sp.dataset.w + "». إحنا عايزين كلمة keywords المنوّرة في السطر 3، دوس عليها هي.",
+                   "That is “" + sp.dataset.w + "”. We need the highlighted word “keywords” in line 3.");
+        return;
+      }
       clearDocSel();
       sp.classList.add("sel");
       docSel = { kind: "word", text: sp.dataset.w, line: i };
-      if (sp.dataset.w === TARGET_WORD && i === 2) markStep("lab:select");
-      labNote("اتحددت الكلمة: " + sp.dataset.w + ", دلوقتي اضغط Ctrl + C عشان تنسخها.", "Selected the word «" + sp.dataset.w + "», now press Ctrl + C to copy it.", "info");
+      markStep("lab:select");
+      advanceGuide("برافو! حددت كلمة keywords. دلوقتي انسخها بـ Copy أو Ctrl + C.",
+                   "Great! You selected “keywords”. Now copy it with Copy or Ctrl + C.");
     }
 
     function selectLine(i) {
-      if (i === CUT_LINE && cutDone) return;
+      if (guideStep === 1) {
+        wrongGuide("إحنا لسه في الخطوة 1. دوس على كلمة keywords المنوّرة بس، مش السطر كله.",
+                   "We are still on step 1. Tap only the highlighted word “keywords”.");
+        return;
+      }
+      if (guideStep !== 4) { currentStepReminder(); return; }
+      if (i !== CUT_LINE) {
+        wrongGuide("ده السطر " + (i + 1) + ". إحنا عايزين السطر 4 المنوّر، دوس عليه كله.",
+                   "That is line " + (i + 1) + ". We need highlighted line 4.");
+        return;
+      }
       clearDocSel();
       const ln = document.querySelector('.ln[data-line="' + i + '"]');
       if (!ln) return;
       ln.classList.add("allsel");
       ln.querySelector(".lnNo").classList.add("on");
       docSel = { kind: "line", text: DOC_LINES[i], line: i };
-      if (i === CUT_LINE) markStep("lab:cutsel");
-      labNote("اتحدد السطر " + (i + 1) + " كله، دلوقتي اضغط Ctrl + C للنسخ أو Ctrl + X للقص.", "The whole line " + (i + 1) + " is selected, press Ctrl + C to copy or Ctrl + X to cut.", "info");
+      markStep("lab:cutsel");
+      advanceGuide("ممتاز! حددت السطر 4 كله. دلوقتي اقصصه بـ Cut أو Ctrl + X.",
+                   "Excellent! Line 4 is selected. Now cut it with Cut or Ctrl + X.");
     }
 
-    function updateClip(text, count) {
+    function updateClip(text, count, mode) {
       clipboard = text;
       clipItems = count;
+      clipMode = mode || "";
       $("clipText").textContent = text ? text : "empty";
       $("clipCount").textContent = count + " item" + (count === 1 ? "" : "s");
+      $("clipExplain").textContent = !text
+        ? "الحافظة فاضية دلوقتي. لما تنسخ أو تقص، الحاجة هتظهر هنا."
+        : clipMode === "cut"
+          ? "دي الحافظة Clipboard: السطر اتقص واختفى من مكانه الأصلي، وهو محفوظ هنا عشان تلصقه."
+          : "دي الحافظة Clipboard: اللي نسخته محفوظ هنا، والأصل لسه موجود في مكانه.";
     }
 
     function labCopy() {
-      if (!docSel) {
-        if (activeTarget && activeTarget.kind === "cell") {
-          const v = activeTarget.cell.dataset.v || "";
-          if (!v) { labNote("الخلية فاضية، مفيش حاجة تتنسخ.", "That cell is empty, nothing to copy.", "warn"); return; }
-          updateClip(v, 1);
-          labNote("اتنسخت الخلية " + activeTarget.cell.dataset.ref + ", اضغط على B2 أو C3 والصق بـ Ctrl + V.", "Copied cell " + activeTarget.cell.dataset.ref + ", tap B2 or C3 and paste with Ctrl + V.", "ok");
+      if (guideStep === 2) {
+        if (!docSel || norm(docSel.text) !== norm(TARGET_WORD)) {
+          wrongGuide("حدد كلمة keywords الأول، وبعدين انسخ.", "Select “keywords” first, then copy.");
           return;
         }
-        labNote("مفيش حاجة متحددة. حدد كلمة أو سطر الأول.", "Nothing is selected. Select a word or a line first.", "warn");
+        updateClip(docSel.text, 1, "copy");
+        markStep("lab:copy");
+        advanceGuide("برافو! نسخت keywords، وهي لسه موجودة في السطر 3. دلوقتي الصقها في صندوق Keywords.",
+                     "Great! You copied “keywords”, and it is still in line 3. Now paste it in the Keywords box.");
         return;
       }
-      updateClip(docSel.text, clipItems + 1);
-      if (norm(docSel.text) === norm(TARGET_WORD)) markStep("lab:copy");
-      labNote("اتنسخ: «" + docSel.text + "», العنصر فضل في مكانه، ودلوقتي الصقه بـ Ctrl + V.", "Copied: «" + docSel.text + "», it stayed in place, now paste it with Ctrl + V.", "ok");
+      if (guideStep === 8) {
+        if (!excelA1Selected) {
+          wrongGuide("دوس خلية A1 اللي فيها EKB الأول، وبعدين دوس Copy.",
+                     "Tap cell A1 (EKB) first, then press Copy.");
+          return;
+        }
+        updateClip("EKB", 1, "copy");
+        advanceGuide("برافو! نسخت EKB من خلية A1. دلوقتي الصقها في B2.",
+                     "Great! You copied EKB from A1. Now paste it in B2.");
+        return;
+      }
+      currentStepReminder();
     }
 
     function labCut() {
-      if (!docSel) { labNote("مفيش حاجة متحددة. حدد السطر الرابع الأول.", "Nothing is selected. Select line 4 first.", "warn"); return; }
-      if (docSel.kind !== "line" || docSel.line !== CUT_LINE) {
-        labNote("القص هنا للسطر الرابع كله. دوس على رقم السطر 4 الأول.", "Cut here is for the whole line 4. Tap the line number 4 first.", "warn");
+      if (guideStep !== 5) { currentStepReminder(); return; }
+      if (!docSel || docSel.kind !== "line" || docSel.line !== CUT_LINE) {
+        wrongGuide("حدد السطر 4 كله الأول، وبعدين اقصص.", "Select the whole line 4 first, then cut.");
         return;
       }
       const ln = document.querySelector('.ln[data-line="' + CUT_LINE + '"]');
       const words = ln.querySelector(".lnWords");
-      words.innerHTML = "<span class=\"ghost\">(cut)</span>";
+      words.innerHTML = "<span class=\"ghost\">(cut — اتقص)</span>";
       ln.classList.remove("allsel");
       cutDone = true;
-      updateClip(CUT_TEXT, clipItems + 1);
+      updateClip(CUT_TEXT, 1, "cut");
       docSel = null;
       markStep("lab:cut");
-      labNote("اتقص السطر الرابع واختفى من المستند، ودلوقتي الصقه في الملاحظات بـ Ctrl + V.", "Line 4 was cut and disappeared from the document, now paste it in Notes with Ctrl + V.", "ok");
-    }
-
-    function insertAtCaret(f, text) {
-      let pos = f.dataset.caret != null ? parseInt(f.dataset.caret, 10) : f.value.length;
-      if (isNaN(pos)) pos = f.value.length;
-      pos = Math.max(0, Math.min(pos, f.value.length));
-      f.value = f.value.slice(0, pos) + text + f.value.slice(pos);
-      const np = pos + text.length;
-      f.dataset.caret = String(np);
-      try { f.focus({ preventScroll: true }); f.setSelectionRange(np, np); } catch (e) {}
+      advanceGuide("أحسنت! قصيت السطر 4 واختفى من المستند، وهو دلوقتي في الحافظة. الصقه في Notes.",
+                   "Well done! Line 4 disappeared from the document and is now in the Clipboard. Paste it in Notes.");
     }
 
     function countOccurrences(hay, needle) {
@@ -1170,29 +1394,6 @@
       return c;
     }
 
-    function labPaste() {
-      if (!clipboard) {
-        labNote("الحافظة فاضية. انسخ حاجة الأول بـ Ctrl + C.", "The clipboard is empty. Copy something first with Ctrl + C.", "warn");
-        return;
-      }
-      if (activeTarget && activeTarget.kind === "cell") {
-        const cell = activeTarget.cell;
-        cell.dataset.v = clipboard;
-        cell.textContent = clipboard;
-        labNote("اتلصق في الخلية " + cell.dataset.ref + ".", "Pasted into cell " + cell.dataset.ref + ".", "ok");
-        checkLab();
-        return;
-      }
-      const f = activeTarget && activeTarget.kind === "field" ? activeTarget.el : null;
-      if (!f) {
-        labNote("دوس جوه الصندوق اللي عايز تلصق فيه الأول، وبعدها Ctrl + V.", "Tap inside the box you want to paste into first, then press Ctrl + V.", "warn");
-        return;
-      }
-      insertAtCaret(f, clipboard);
-      labNote("اتلصق في " + (f.id === "labKeywords" ? "صندوق الكلمات المفتاحية" : "صندوق الملاحظات") + ".", "Pasted into the " + (f.id === "labKeywords" ? "Keywords box" : "Notes box") + ".", "ok");
-      checkLab();
-    }
-
     function checkLab() {
       if (norm($("labKeywords").value) === norm("keywords")) markStep("lab:paste1");
       const n = countOccurrences($("labNotes").value, CUT_TEXT);
@@ -1200,35 +1401,67 @@
       if (n >= 2) markStep("lab:paste3");
       const b2 = document.querySelector('td[data-ref="B2"]');
       const c3 = document.querySelector('td[data-ref="C3"]');
-      if (b2 && c3 && norm(b2.dataset.v) === "ekb" && norm(c3.dataset.v) === "ekb") {
-        if (!doneSteps.has("lab:excel")) {
-          markStep("lab:excel");
-          labNote("تمام! نسخت EKB ولصقتها في B2 و C3.", "Done! You copied EKB and pasted it in B2 and C3.", "ok");
+      if (b2 && c3 && norm(b2.dataset.v) === "ekb" && norm(c3.dataset.v) === "ekb") markStep("lab:excel");
+    }
+
+    function pasteAttempt(dest) {
+      const expected = guideStep === 3 ? "keywords"
+        : (guideStep === 6 || guideStep === 7) ? "notes"
+        : (guideStep === 9 || guideStep === 10) ? "excel" : null;
+      if (!expected) { currentStepReminder(); return; }
+      if (dest !== expected) {
+        const names = { keywords: "صندوق Keywords", notes: "صندوق Notes", excel: "جدول Excel" };
+        wrongGuide("ده " + names[dest] + "، وإحنا دلوقتي هنلصق في " + names[expected] + " المنوّر. بص على الكارت الأصفر فوق.",
+                   "That is the wrong place. Follow the yellow guide card to find where to paste now.");
+        return;
+      }
+      if (!clipboard) {
+        wrongGuide("الحافظة فاضية. انسخ أو اقصص الأول حسب الخطوة.", "The Clipboard is empty. Copy or cut first.");
+        return;
+      }
+      if (guideStep === 3) {
+        $("labKeywords").value = clipboard;
+        checkLab();
+        advanceGuide("برافو! لصقت keywords في صندوق الكلمات المفتاحية. دلوقتي دوس على السطر 4 كله.",
+                     "Great! You pasted “keywords” in the Keywords box. Now tap line 4.");
+      } else if (guideStep === 6) {
+        $("labNotes").value = clipboard;
+        checkLab();
+        advanceGuide("ممتاز! لصقت السطر في Notes أول مرة. الصقه مرة كمان بنفس الزرار.",
+                     "Excellent! You pasted the line in Notes once. Paste it one more time.");
+      } else if (guideStep === 7) {
+        $("labNotes").value = $("labNotes").value + "\n" + clipboard;
+        checkLab();
+        advanceGuide("رائع! لصقت السطر مرتين في Notes. دلوقتي نروح لجدول Excel وننسخ EKB.",
+                     "Wonderful! The line is now in Notes twice. Now go to Excel and copy EKB.");
+      } else if (guideStep === 9 || guideStep === 10) {
+        const ref = guideStep === 9 ? "B2" : "C3";
+        const cell = document.querySelector('td[data-ref="' + ref + '"]');
+        if (cell) {
+          cell.dataset.v = clipboard;
+          cell.textContent = clipboard;
+          cell.classList.add("sel");
+        }
+        checkLab();
+        if (guideStep === 9) {
+          advanceGuide("برافو! لصقت EKB في خلية B2. فاضل آخر خطوة: الصقها في C3.",
+                       "Great! You pasted EKB in B2. One last step: paste it in C3.");
+        } else {
+          advanceGuide("🎉 مبروك يا بطل! لصقت EKB في C3 وخلصت المعمل كله. كمّل السؤالين اللي تحت.",
+                       "🎉 Congratulations! You pasted EKB in C3 and finished the whole lab. Now answer the two questions below.");
         }
       }
     }
 
-    /* on-screen Ctrl + C / X / V */
-    let ctrlArmed = false, ctrlTimer = null;
+    function labPaste() {
+      const dest = guideStep === 3 ? "keywords"
+        : (guideStep === 6 || guideStep === 7) ? "notes"
+        : (guideStep === 9 || guideStep === 10) ? "excel" : null;
+      if (!dest) { currentStepReminder(); return; }
+      pasteAttempt(dest);
+    }
 
-    function armCtrl() {
-      ctrlArmed = true;
-      $("keyCtrl").classList.add("armed");
-      clearTimeout(ctrlTimer);
-      ctrlTimer = setTimeout(disarmCtrl, 6000);
-    }
-    function disarmCtrl() {
-      ctrlArmed = false;
-      $("keyCtrl").classList.remove("armed");
-    }
     function chord(k) {
-      if (!ctrlArmed) {
-        $("keyCtrl").classList.add("shake");
-        setTimeout(() => $("keyCtrl").classList.remove("shake"), 450);
-        labNote("اضغط Ctrl الأول (هينوّر)، وبعدها " + k.toUpperCase() + ".", "Press Ctrl first (it lights up), then press " + k.toUpperCase() + ".", "warn");
-        return;
-      }
-      disarmCtrl();
       if (k === "c") labCopy();
       else if (k === "x") labCut();
       else labPaste();
@@ -1243,20 +1476,44 @@
         html += "<tr><th>" + (ri + 1) + "</th>";
         r.forEach((v, ci) => {
           const ref = cols[ci] + (ri + 1);
-          html += '<td data-ref="' + ref + '" data-v="' + v + '">' + v + "</td>";
+          html += '<td data-ref="' + ref + '" data-v="' + v + '" aria-label="Cell ' + ref + '">' + v + "</td>";
         });
         html += "</tr>";
       });
       body.innerHTML = html;
       body.querySelectorAll("td").forEach((cell) => {
         cell.addEventListener("click", () => {
-          body.querySelectorAll("td.sel").forEach((c) => c.classList.remove("sel"));
-          cell.classList.add("sel");
-          activeTarget = { kind: "cell", cell: cell };
-          labNote("اتحددت الخلية " + cell.dataset.ref + ".", "Cell " + cell.dataset.ref + " is selected.", "info");
+          const ref = cell.dataset.ref;
+          if (guideStep === 8) {
+            if (ref !== "A1") {
+              wrongGuide("دي خلية " + ref + ". إحنا عايزين خلية A1 المنوّرة اللي فيها EKB.",
+                         "That is cell " + ref + ". We need highlighted cell A1, which contains EKB.");
+              return;
+            }
+            body.querySelectorAll("td.sel").forEach((c) => c.classList.remove("sel"));
+            cell.classList.add("sel");
+            activeTarget = { kind: "cell", cell: cell };
+            excelA1Selected = true;
+            labNote("برافو! حددت خلية A1 اللي فيها EKB. دلوقتي دوس Copy المنوّر أو Ctrl + C.",
+                    "Great! Cell A1 is selected. Now press the highlighted Copy button or Ctrl + C.", "ok");
+            renderGuide();
+            return;
+          }
+          if (guideStep === 9 || guideStep === 10) {
+            const wanted = guideStep === 9 ? "B2" : "C3";
+            if (ref !== wanted) {
+              wrongGuide("دي خلية " + ref + ". إحنا هنلصق دلوقتي في خلية " + wanted + " المنوّرة بالأصفر.",
+                         "That is cell " + ref + ". We paste in highlighted cell " + wanted + " now.");
+              return;
+            }
+            pasteAttempt("excel");
+            return;
+          }
+          currentStepReminder();
         });
       });
     }
+
 
     /* ---------------- Encouraging words by score ---------------- */
 
@@ -1456,18 +1713,16 @@
       b.addEventListener("click", () => placeInBlank(b));
     });
 
-    $("keyCtrl").addEventListener("click", () => {
-      if (ctrlArmed) { disarmCtrl(); labNote("Ctrl اتقفل.", "Ctrl is off.", "info"); return; }
-      armCtrl();
-      labNote("Ctrl شغال، دوس C للنسخ، أو X للقص، أو V للصق.", "Ctrl is on, press C to copy, X to cut, or V to paste.", "info");
-    });
-
     document.querySelectorAll(".kb .key[data-k]").forEach((k) => {
       k.addEventListener("click", () => chord(k.dataset.k));
     });
 
     document.addEventListener("keydown", function (e) {
       const k = (e.key || "").toLowerCase();
+      const t = e.target;
+      const inOtherField = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA") &&
+        t.id !== "labKeywords" && t.id !== "labNotes";
+      if (inOtherField) return;
       if ((e.ctrlKey || e.metaKey) && (k === "c" || k === "x" || k === "v")) {
         e.preventDefault();
         if (k === "c") labCopy();
@@ -1476,25 +1731,16 @@
       }
     });
 
-    ["labKeywords", "labNotes"].forEach((id) => {
+    [["labKeywords", "keywords"], ["labNotes", "notes"]].forEach(([id, dest]) => {
       const f = $(id);
-      const save = () => {
-        const pos = f.selectionStart == null ? f.value.length : f.selectionStart;
-        f.dataset.caret = String(pos);
-        activeTarget = { kind: "field", el: f };
-      };
-      f.addEventListener("focus", save);
-      f.addEventListener("click", save);
-      f.addEventListener("keyup", save);
-      f.addEventListener("blur", save);
-      f.addEventListener("paste", () => setTimeout(checkLab, 60));
-      f.addEventListener("input", () => { save(); checkLab(); });
+      f.addEventListener("click", () => pasteAttempt(dest));
       f.addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
     });
 
     renderDoc();
     renderExcel();
     updateProgress();
+    renderGuide();
   </script>
 </body>
 </html>
