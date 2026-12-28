@@ -572,7 +572,78 @@ function labInstall(){
  },140);
 }
 function labTest(){ labCur().test=true; renderLab(); }
+let labDragged=false;
+function labGo(i){ lab.i=i; renderLab(); }
+function labNext(){ if(lab.i<LAB_DEVS.length-1){ lab.i++; renderLab(); } }
+function resetSim(){
+ lab={i:0,st:LAB_DEVS.map(function(){return {os:null,src:null,phase:"idle",err:null};}),solved:[false,false,false,false,false],eng:[0,0,0,0,0],token:0};
+ renderLab(); if(typeof updateProgress==="function") updateProgress();
+}
+function labDrag(ev,id){
+ const startX=ev.clientX,startY=ev.clientY; let ghost=null,moved=false;
+ function move(e){
+  if(!moved && Math.hypot(e.clientX-startX,e.clientY-startY)<8) return;
+  moved=true; labDragged=true;
+  if(!ghost){ ghost=document.createElement("div"); ghost.className="ghost"; ghost.textContent="💾 "+osById(id).en; document.body.appendChild(ghost); }
+  ghost.style.left=e.clientX+"px"; ghost.style.top=e.clientY+"px";
+  const stg=document.querySelector(".stage");
+  if(stg){ const r=stg.getBoundingClientRect();
+   stg.classList.toggle("over",e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom); }
+ }
+ function up(e){
+  document.removeEventListener("pointermove",move);
+  document.removeEventListener("pointerup",up);
+  const stg=document.querySelector(".stage");
+  let dropped=false;
+  if(stg){ const r=stg.getBoundingClientRect();
+   dropped=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+   stg.classList.remove("over"); }
+  if(ghost) ghost.remove();
+  if(moved&&dropped) labPickOs(id);
+  setTimeout(function(){labDragged=false;},50);
+ }
+ document.addEventListener("pointermove",move);
+ document.addEventListener("pointerup",up);
+}
+function homeArt(osId){
+ if(osId==="windows")return '<div class="winHome"><div class="ic"><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="tb"><i></i><i class="g"></i><i class="y"></i></div></div>';
+ if(osId==="macos")return '<div class="macHome"><div class="menu"><i style="width:26px"></i><i style="width:18px"></i><i style="width:18px"></i></div><div class="dock"><b></b><b></b><b></b><b></b><b></b></div></div>';
+ if(osId==="ios")return '<div class="iosHome"><div class="grid"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="dock2"><b></b><b></b><b></b><b></b></div></div>';
+ if(osId==="android")return '<div class="droidHome"><div class="pill"></div><div class="grid"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>';
+ return '<div class="rosHome">$ ros2 launch robot<br><em>motors: OK</em><br><em>sensors: OK</em><br>ready for commands_</div>';
+}
+function scrHtml(d,st){
+ if(!st.on)return '<div class="scrMsg"><div class="scrIcon">⏻</div><div class="scrT">Device is off</div><div class="scrS">الجهاز مطفي</div></div>';
+ if(st.phase==="installing"){
+  const pct=st.pct||0;
+  return '<div class="scrMsg"><div class="spin"></div><div class="scrT">Installing '+esc(osById(st.os)?osById(st.os).en:"")+'…</div>'
+   +'<div class="pbar"><i id="pFill" style="width:'+pct+'%"></i></div>'
+   +'<div class="scrT" id="pTxt">'+pct+'%</div><div class="scrS" id="pStep">'+esc(labStepText(pct))+'</div></div>';
+ }
+ if(st.phase==="booted"&&labSolved(lab.i)){
+  if(d.id==="robot")return '<div class="rosFace"><b></b><b></b></div>';
+  return homeArt(st.os)+(st.test?'<div class="appWin">✓ الجهاز شغال<br>Device is working</div>':"");
+ }
+ if(st.phase==="error")return '<div class="scrMsg"><div class="scrIcon">⚠️</div><div class="scrT">It did not start</div><div class="scrS">الجهاز ما اشتغلش، راجع اختيارك</div></div>';
+ return '<div class="bios">Power on…<br>Checking hardware… OK<br>No operating system found.<br>Plug in a system USB drive_</div>';
+}
+function devArt(d,scr){
+ if(d.id==="pc")return '<div class="pcSet"><div><div class="mon"><div class="scr monScr">'+scr+'</div></div><div class="monNeck"></div><div class="monBase"></div></div><div class="tower"><i></i><b></b></div></div>';
+ if(d.id==="macbook")return '<div class="mac"><div class="macLid"><div class="scr macScr"><div class="macNotch"></div>'+scr+'</div></div><div class="macDeck"><div class="macKeys"></div><div class="macPad"></div></div></div>';
+ if(d.id==="iphone")return '<div class="phone"><div class="scr phoneScr"><div class="island"></div>'+scr+'<div class="homebar"></div></div></div>';
+ if(d.id==="android")return '<div class="phone androidBody"><div class="scr phoneScr androidScr"><div class="punch"></div>'+scr+'<div class="homebar"></div></div><div class="sideBtn"></div></div>';
+ return '<div class="bot"><div class="botAnt"></div><div class="botLidar"></div><div class="botHead"><div class="scr" style="height:100%">'+scr+'</div></div><div class="botBody"></div><div class="botWheel l"></div><div class="botWheel r"></div></div>';
+}
 function renderDots(){
+ const box=$("simDots"); if(!box)return;
+ box.innerHTML=LAB_DEVS.map(function(d,i){
+  const done=labSolved(i), cur=i===lab.i;
+  const bg=done?"#059669":cur?"#0284c7":"#cbd5e1";
+  return '<button type="button" onclick="labGo('+i+')" title="'+esc(d.nameEn)+'" style="width:26px;height:26px;border-radius:50%;background:'+bg+';color:#fff;font:800 11px Inter;border:2px solid '+(cur?"#0c4a6e":"transparent")+'">'+(done?"✓":(i+1))+'</button>';
+ }).join("");
+}
+function renderLab(){
+ const i=lab.i, d=LAB_DEVS[i], st=labCur(), solved=labSolved(i);
  renderDots();
  let h="";
  h+='<div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">';
