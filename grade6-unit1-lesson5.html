@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Primary 6 • Unit 1 • Lesson 5 | How Operating Systems Work Interactive Exam</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Cairo","Inter",system-ui,sans-serif;background:radial-gradient(1000px 500px at 85% -10%,rgba(0,199,255,.25),transparent 60%),radial-gradient(800px 450px at 5% 110%,rgba(0,120,255,.20),transparent 60%),linear-gradient(160deg,#04122e,#071a3d 55%,#0a2450)}
+.font-ar{font-family:"Cairo","Inter",sans-serif}
+.en{font-family:"Inter","Cairo",sans-serif;direction:ltr;text-align:left;unicode-bidi:isolate}
+.ma-logo{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 20px Inter;color:#fff;background:radial-gradient(circle at 32% 28%,#19d3ff,#0077ff 58%,#003a8c);border:3px solid rgba(120,220,255,.75);box-shadow:0 0 0 5px rgba(0,180,255,.14),0 10px 24px rgba(0,140,255,.35);flex:0 0 auto}
+.opt{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;border-radius:14px;background:#fff;border:1.5px solid #e2e8f0;cursor:pointer;transition:.15s;direction:ltr;text-align:left;box-shadow:0 1px 2px #0f172a08}
+.opt:hover{border-color:#7dd3fc;background:#f0f9ff}
+.opt input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:18px;height:18px;margin:2px 0 0;border-radius:50%;border:2px solid #cbd5e1;background:#fff;cursor:pointer}
+.opt input:checked{border-color:#0284c7;background:#0284c7;box-shadow:inset 0 0 0 3px #fff}
+.opt:has(input:checked){border-color:#0284c7;background:#e0f2fe;box-shadow:0 0 0 3px #0284c722}
+.optText{flex:1;min-width:0}
+.optEn{display:block;font:600 14px/1.35 Inter,Cairo;color:#0f172a}
+.optAr{display:block;font-size:11px;line-height:1.5;color:#64748b;font-weight:600;margin-top:2px}
+.qcard{padding:16px;border-radius:16px;background:#f8fafc;border:1px solid #e2e8f0}
+.qen{font:700 15px/1.5 Inter,Cairo;color:#1e293b;direction:ltr;text-align:left}
+.qar{font-size:13px;color:#475569;font-weight:600;margin-top:4px;line-height:1.8}
+button:focus-visible,input:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+.navchip{padding:6px 12px;border-radius:999px;border:1px solid rgba(120,210,255,.4);color:#d8f3ff;font-size:12px;font-weight:800;background:rgba(255,255,255,.06);white-space:nowrap}
+.navchip:hover{background:rgba(0,170,255,.18)}
+/* simulator window, same family as lesson 4 Word/Excel simulator */
+.win{background:#e2e8f0;border:1px solid #cbd5e1;border-radius:14px;overflow:hidden;box-shadow:0 10px 22px #0f172a26}
+.winBar{display:flex;align-items:center;gap:7px;padding:7px 10px;background:linear-gradient(#0a2450,#071a3d);color:#e2e8f0;direction:ltr}
+.winDots{display:flex;gap:4px}.winDots i{width:8px;height:8px;border-radius:50%;display:block}
+.winTitle{font:800 10px Inter;color:#bae6fd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.screen{background:linear-gradient(160deg,#082f49,#0c4a6e);color:#e0f2fe;padding:16px;min-height:150px}
+.device{font-size:52px;line-height:1;text-align:center}
+.status{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(125,211,252,.45);border-radius:12px;padding:10px 12px;font-weight:700;font-size:13px;line-height:1.8}
+.simopt{width:100%;text-align:left;direction:ltr;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid #bae6fd;font:700 14px Inter,Cairo;color:#0f172a;transition:.15s}
+.simopt:hover{border-color:#0284c7;background:#f0f9ff}
+.simopt small{display:block;font-family:Cairo;font-size:11px;color:#64748b;font-weight:600;margin-top:2px}
+.simopt.right{border-color:#059669;background:#ecfdf5}
+.simopt.wrong{border-color:#f59e0b;background:#fffbeb}
+.simopt:disabled{opacity:.75;cursor:default}
+.fb{border-radius:12px;padding:12px 14px;font-size:13px;font-weight:700;line-height:1.8}
+.fb.ok{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46}
+.fb.bad{background:#fffbeb;border:1px solid #fcd34d;color:#92400e}
+.fb .en{font-size:12px;font-weight:600}
+.dot{width:12px;height:12px;border-radius:50%;background:#e2e8f0;border:2px solid #cbd5e1;display:inline-block}
+.dot.done{background:#0284c7;border-color:#0284c7}
+.dot.now{border-color:#f59e0b;box-shadow:0 0 0 4px #fbbf2444}
+@keyframes pop{0%{transform:scale(.92);opacity:.4}100%{transform:scale(1);opacity:1}}
+.popup-animate{animation:pop .25s ease-out}
+@media(prefers-reduced-motion:reduce){.popup-animate{animation:none}}
+</style>
+</head>
+<body class="text-slate-900 min-h-screen antialiased">
+
+<div class="sticky top-0 z-50 shadow-xl">
+  <header class="bg-[#071a3d]/95 backdrop-blur border-b border-cyan-900 px-4 py-3 sm:px-6">
+    <div class="max-w-3xl mx-auto flex flex-col gap-2.5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div class="ma-logo" aria-hidden="true">MA</div>
+          <div>
+            <div class="inline-flex items-center px-3 py-0.5 rounded-full bg-cyan-950/90 border border-cyan-500/40 text-cyan-300 text-xs font-bold mb-1">Primary 6 • Unit 1 • Lesson 5</div>
+            <h1 class="text-white font-extrabold text-base sm:text-xl leading-snug en">How Operating Systems Work</h1>
+            <div class="font-ar text-cyan-300 font-bold text-xs sm:text-sm mt-0.5">كيف تعمل أنظمة التشغيل</div>
+          </div>
+        </div>
+        <span class="font-ar text-slate-300 font-bold text-xs sm:text-sm text-left shrink-0">الصف السادس<br class="sm:hidden" /> الابتدائي</span>
+      </div>
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="bg-[#0a2450] border border-cyan-800/80 rounded-xl px-3.5 py-1.5 text-left">
+          <div class="text-[10px] tracking-wider uppercase font-bold text-slate-400">Prepared by</div>
+          <div class="text-cyan-300 font-extrabold text-xs sm:text-sm en">Mr Ahmed Mashhout Ict &amp; programming</div>
+          <div class="font-ar text-cyan-200/90 font-bold text-[11px]">ICT والبرمجة: افهم، طبّق، ابتكر</div>
+        </div>
+        <div id="timerBox" class="hidden items-center gap-2 bg-cyan-950 border border-cyan-500/40 rounded-xl px-3.5 py-2 text-cyan-200 font-extrabold text-sm" dir="ltr">⏱ <span id="timer">15:00</span></div>
+      </div>
+    </div>
+  </header>
+  <div class="bg-[#0a2450]/95 backdrop-blur border-b border-cyan-900 px-4 py-2.5 sm:px-6">
+    <div class="max-w-3xl mx-auto flex items-center gap-3" dir="ltr">
+      <div class="flex items-center gap-1.5 text-slate-300 text-xs sm:text-sm font-bold shrink-0"><span class="w-2 h-2 rounded-full bg-cyan-400"></span><span>Progress:</span></div>
+      <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-cyan-900">
+        <div id="progressBarFill" class="h-full bg-gradient-to-r from-cyan-400 to-sky-600 rounded-full transition-all duration-300" style="width:0%"></div>
+      </div>
+      <div id="progressCounter" class="text-cyan-300 font-extrabold text-xs sm:text-sm shrink-0">0 / 25</div>
+    </div>
+    <nav id="qnav" class="hidden max-w-3xl mx-auto mt-2 flex gap-2 overflow-x-auto pb-1" aria-label="أقسام الامتحان">
+      <a class="navchip" href="#part1">Part 1 · اختيار من متعدد</a>
+      <a class="navchip" href="#part2">Part 2 · صح وغلط</a>
+      <a class="navchip" href="#part3">Part 3 · وصّل وصنّف</a>
+      <a class="navchip" href="#part4">Part 4 · معمل مدير الجهاز</a>
+    </nav>
+  </div>
+</div>
+
+<main class="max-w-3xl mx-auto px-3 sm:px-6 py-6 pb-14">
+
+<section id="step1Card" class="bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
+  <div class="bg-gradient-to-br from-[#04122e] via-[#071a3d] to-[#075985] px-6 py-7 text-white">
+    <h2 class="text-2xl sm:text-3xl font-extrabold">بيانات الطالب <span class="en text-cyan-200 text-lg sm:text-xl font-bold">Student Information</span></h2>
+    <p class="font-ar text-cyan-200 font-semibold text-sm sm:text-base mt-1">اكتب اسمك ورقمك، والرقم هو الأساس اللي بنربط بيه نتيجتك.</p>
+    <div class="mt-4 inline-flex items-center px-4 py-1.5 rounded-full bg-cyan-950/70 border border-cyan-400/40 text-cyan-200 font-extrabold text-xs sm:text-sm" dir="ltr">Total: 25 Marks · 15 Minutes</div>
+  </div>
+  <div class="p-5 sm:p-7 space-y-6">
+    <div class="grid grid-cols-2 gap-3 sm:gap-4" id="partsGrid"></div>
+    <div class="space-y-4">
+      <div>
+        <label for="studentName" class="block text-sm font-extrabold text-slate-800 mb-2">اسم الطالب <span class="en font-semibold text-slate-500">(Student Name)</span> <span class="text-rose-600">*</span></label>
+        <input type="text" id="studentName" placeholder="اكتب اسمك" autocomplete="name" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:outline-none focus:border-sky-600 transition text-sm sm:text-base font-medium" />
+      </div>
+      <div>
+        <label for="studentNumber" class="block text-sm font-extrabold text-slate-800 mb-2">رقم الطالب <span class="en font-semibold text-slate-500">(Student Number)</span> <span class="text-rose-600">*</span></label>
+        <input type="text" id="studentNumber" inputmode="numeric" autocomplete="off" placeholder="مثال: 1011 أو ١٠١١" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:outline-none focus:border-sky-600 transition text-sm sm:text-base font-medium tracking-widest" />
+        <p class="text-[11px] sm:text-xs text-slate-500 font-semibold mt-1.5">الاسم أي حاجة، لكن الرقم لازم يكون رقمك الصح في المنصة، وبيه نتيجتك بتتسجل وتوصل لولي الأمر. الأرقام العربية ١٢٣ مقبولة.</p>
+      </div>
+    </div>
+    <div id="step1Error" class="hidden p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-bold"></div>
+    <button type="button" id="startBtn" onclick="startExam()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-sky-600 to-cyan-500 hover:from-sky-700 hover:to-cyan-600 text-white font-extrabold text-base sm:text-lg shadow-lg flex items-center justify-center gap-2 transition disabled:opacity-70">
+      <span>ابدأ الامتحان</span><span class="en font-bold text-cyan-100">Start Exam</span>
+    </button>
+  </div>
+</section>
+
+<form id="step2Exam" class="hidden space-y-6" onsubmit="return false">
+  <div class="bg-[#0a2450] border border-cyan-800/80 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+    <div class="text-slate-300 font-semibold">الطالب: <span id="activeStudentName" class="text-white font-extrabold"></span></div>
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-full bg-cyan-950 border border-cyan-500/40 text-cyan-300 font-bold">رقم الطالب: <span id="activeStudentNumber"></span></span>
+      <button type="button" onclick="backToStep1()" class="text-slate-400 hover:text-white underline font-semibold">تعديل البيانات</button>
+    </div>
+  </div>
+  <div id="sections"></div>
+  <div id="submitWarn" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-sm font-bold"></div>
+  <button type="button" id="submitBtn" onclick="submitExam(false)" class="w-full py-4 rounded-2xl bg-gradient-to-r from-sky-600 to-cyan-500 text-white font-extrabold text-base sm:text-lg shadow-lg">
+    تسليم الامتحان <span class="en font-bold text-cyan-100">Submit Exam</span>
+  </button>
+</form>
+
+<section id="step3Result" class="hidden bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
+  <div class="bg-gradient-to-br from-[#04122e] via-[#071a3d] to-[#075985] px-6 py-7 text-white text-center">
+    <div id="resStars" class="text-4xl tracking-widest" dir="ltr">☆☆☆</div>
+    <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">تم تسليم الاختبار بنجاح!</h2>
+    <p id="resPraise" class="font-ar text-cyan-200 font-bold mt-1"></p>
+    <div class="mt-4 text-lg font-extrabold"><span id="resStudentName"></span> · <span dir="ltr"><span id="resScoreValue">0</span> / 25 (<span id="resPercentage">0%</span>)</span></div>
+  </div>
+  <div class="p-5 sm:p-7 space-y-5">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center" id="resGrid"></div>
+    <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-sky-900 text-sm font-bold">
+      <div id="sheetStatusAr">هيتبعت بعد التسليم</div>
+      <div id="sheetStatusEn" class="en text-xs font-semibold text-sky-700">Your score will be recorded.</div>
+    </div>
+    <div>
+      <h3 class="font-extrabold text-slate-800 mb-3">مراجعة الإجابات وشرحها <span class="en text-slate-500 text-sm">Review &amp; explanations</span></h3>
+      <div id="reviewList" class="space-y-3"></div>
+    </div>
+    <button type="button" onclick="retryExam()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-sky-600 to-cyan-500 text-white font-extrabold text-base sm:text-lg shadow-lg">
+      إعادة المحاولة <span class="en font-bold text-cyan-100">Try Again</span>
+    </button>
+  </div>
+</section>
+</main>
+
+<script>
+"use strict";
+const GOOGLE_FORM_CONFIG={
+  enabled:true,
+  actionUrl:"https://docs.google.com/forms/d/e/1FAIpQLSffKZ9KmAo2UqrRBFD14CgKy_PawPP3HK_8yeMKFYKy2hYuPg/formResponse",
+  entries:{studentName:"entry.989320344",studentNumber:"entry.396451170",score:"entry.683881230"}
+};
+const CHECKNUM_URL="https://script.google.com/macros/s/AKfycbwdXZMzi5pAfxbH0uSDeOEho9fcmfru8nUW-KiOkhKH24bvqlQl4VcBGFTKwWONNIHg/exec";
+const MAX_SCORE=25, $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ===== Questions: English first, Arabic translation underneath ===== */
+const MCQ=[
+ {en:"What is an operating system?",ar:"إيه هو نظام التشغيل؟",opts:[["A game on the computer","لعبة على الكمبيوتر"],["The main software that manages the hardware and software","البرنامج الرئيسي اللي بيدير الهاردوير والسوفتوير"],["A part inside the screen","جزء جوه الشاشة"]],ok:1,why:"نظام التشغيل هو المدير: بيخلي أجزاء الجهاز والبرامج تشتغل مع بعض.",whyEn:"The OS is the manager that makes hardware and software work together."},
+ {en:"Which operating system is the most popular for computers around the world?",ar:"إيه أشهر نظام تشغيل للكمبيوتر في العالم؟",opts:[["Windows","ويندوز"],["Android","أندرويد"],["ROS","نظام الروبوتات"]],ok:0,why:"Windows هو الأشهر على أجهزة الكمبيوتر.",whyEn:"Windows is the most popular computer OS."},
+ {en:"Which operating system runs on Apple computers such as MacBook and iMac?",ar:"إيه نظام التشغيل اللي بيشتغل على كمبيوتر Apple زي MacBook وiMac؟",opts:[["iOS","آي أو إس"],["macOS","ماك أو إس"],["Android","أندرويد"]],ok:1,why:"macOS للكمبيوتر، وiOS للموبايل. دي أكتر لخبطة!",whyEn:"macOS is for computers; iOS is for phones."},
+ {en:"Which operating system is used by many phone companies and is the most popular for mobiles?",ar:"إيه نظام التشغيل اللي بتستخدمه شركات موبايل كتير وهو الأشهر للموبايل؟",opts:[["Windows","ويندوز"],["macOS","ماك أو إس"],["Android","أندرويد"]],ok:2,why:"Android أشهر نظام موبايل وبتستخدمه شركات كتير.",whyEn:"Android is the most popular mobile OS."},
+ {en:"What does open-source mean?",ar:"يعني إيه مفتوح المصدر؟",opts:[["Anyone can read and change the code","أي حد يقدر يقرأ الكود ويعدله"],["Nobody can see the code","محدش يقدر يشوف الكود"],["The program is free of charge only","البرنامج مجاني بس"]],ok:0,why:"مفتوح المصدر يعني الكود متاح للقراءة والتعديل، زي Android.",whyEn:"Open-source code can be read and changed, like Android."},
+ {en:"Which of these is a closed-source operating system?",ar:"أنهي واحد من دول نظام تشغيل مغلق المصدر؟",opts:[["Android","أندرويد"],["ROS","نظام الروبوتات"],["Windows","ويندوز"]],ok:2,why:"Windows مغلق المصدر، الشركة المالكة بس اللي تشوف الكود وتعدله.",whyEn:"Windows is closed-source; only its owner can change the code."},
+ {en:"A robot needs an operating system. Which one is made for robots?",ar:"روبوت محتاج نظام تشغيل، أنهى واحد معمول للروبوتات؟",opts:[["ROS","آر أو إس"],["iOS","آي أو إس"],["macOS","ماك أو إس"]],ok:0,why:"ROS هو نظام تشغيل الروبوتات، وهو مفتوح المصدر.",whyEn:"ROS is the robot operating system, and it is open-source."},
+ {en:"All of the following are operating systems EXCEPT:",ar:"كل اللي جاي أنظمة تشغيل ما عدا:",opts:[["Android","أندرويد"],["Google","جوجل"],["Windows","ويندوز"]],ok:1,why:"Google محرك بحث وشركة، مش نظام تشغيل.",whyEn:"Google is a search engine/company, not an operating system."},
+ {en:"Why does a self-driving car need an operating system?",ar:"ليه العربية ذاتية القيادة محتاجة نظام تشغيل؟",opts:[["To play music only","عشان تشغل موسيقى بس"],["To manage its parts and programs so it can drive safely","عشان يدير أجزائها وبرامجها وتسوق بأمان"],["It does not need one","هي مش محتاجة واحد"]],ok:1,why:"العربية ذاتية القيادة جهاز ذكي، نظام التشغيل بينظم أجزاءها وبرامجها.",whyEn:"Its OS manages its parts and programs to drive safely."},
+ {en:"The book compares the operating system to:",ar:"الكتاب شبه نظام التشغيل بإيه؟",opts:[["A restaurant manager who organizes the workers and tasks","مدير مطعم بينظم الموظفين والمهام"],["A cook who makes one dish","طباخ بيعمل أكلة واحدة"],["A customer who eats","زبون بياكل"]],ok:0,why:"زي مدير المطعم: بينظم كل حاجة عشان الشغل يمشي.",whyEn:"Like a restaurant manager organizing workers and tasks."}
+];
+const TF=[
+ {en:"Windows is an open-source operating system.",ar:"ويندوز نظام تشغيل مفتوح المصدر.",ok:false,why:"غلط: Windows مغلق المصدر.",whyEn:"False: Windows is closed-source."},
+ {en:"Android works on iPhone.",ar:"أندرويد بيشتغل على الآيفون.",ok:false,why:"غلط: الآيفون بيشتغل بـ iOS.",whyEn:"False: iPhone runs iOS."},
+ {en:"The operating system manages both hardware and software.",ar:"نظام التشغيل بيدير الهاردوير والسوفتوير معًا.",ok:true,why:"صح: بيدير الاتنين وبيخليهم يتفاعلوا.",whyEn:"True: it manages both and lets them interact."},
+ {en:"iOS is safe and closed-source.",ar:"نظام iOS آمن ومغلق المصدر.",ok:true,why:"صح: iOS للآيفون والآيباد، آمن ومغلق المصدر.",whyEn:"True: iOS is safe and closed-source."},
+ {en:"A self-driving car does not need an operating system.",ar:"العربية ذاتية القيادة مش محتاجة نظام تشغيل.",ok:false,why:"غلط: محتاجة نظام تشغيل يدير أجزاءها وبرامجها.",whyEn:"False: it needs an OS to manage its parts and programs."}
+];
+const MATCH=[
+ {en:"Windows",ar:"ويندوز",opts:[["Computer — closed-source","كمبيوتر — مغلق المصدر"],["Mobile — open-source","موبايل — مفتوح المصدر"],["Robot — open-source","روبوت — مفتوح المصدر"]],ok:0,why:"Windows للكمبيوتر ومغلق المصدر.",whyEn:"Windows: computer, closed-source."},
+ {en:"macOS",ar:"ماك أو إس",opts:[["iPhone and iPad","آيفون وآيباد"],["Apple computers like MacBook","كمبيوتر Apple زي MacBook"],["Robots","روبوتات"]],ok:1,why:"macOS لكمبيوتر Apple، مش للموبايل.",whyEn:"macOS is for Apple computers, not phones."},
+ {en:"Android",ar:"أندرويد",opts:[["Mobile — open-source","موبايل — مفتوح المصدر"],["Computer — closed-source","كمبيوتر — مغلق المصدر"],["iPhone — closed-source","آيفون — مغلق المصدر"]],ok:0,why:"Android للموبايل ومفتوح المصدر.",whyEn:"Android: mobile, open-source."},
+ {en:"iOS",ar:"آي أو إس",opts:[["MacBook and iMac","ماك بوك وآي ماك"],["Robots","روبوتات"],["iPhone and iPad — closed-source","آيفون وآيباد — مغلق المصدر"]],ok:2,why:"iOS للآيفون والآيباد ومغلق المصدر.",whyEn:"iOS: iPhone/iPad, closed-source."},
+ {en:"ROS",ar:"آر أو إس",opts:[["Robots — open-source","روبوتات — مفتوح المصدر"],["Phones — closed-source","موبايل — مغلق المصدر"],["Computers — closed-source","كمبيوتر — مغلق المصدر"]],ok:0,why:"ROS للروبوتات ومفتوح المصدر.",whyEn:"ROS: robots, open-source."}
+];
+/* ===== Practical realistic simulation: 5 scenarios, step by step ===== */
+const SIM=[
+ {icon:"🖥️",titleEn:"Scenario 1: The new school computer",titleAr:"الموقف 1: كمبيوتر المدرسة الجديد",
+  steps:[{en:"Your school bought a new computer. The screen, keyboard, mouse and printer are connected, but nothing works together and no programs open. What do you do first?",ar:"مدرستك جابت كمبيوتر جديد. الشاشة والكيبورد والماوس والطابعة متوصلين، بس مفيش حاجة شغالة مع بعض ولا برامج بتفتح. تعمل إيه الأول؟",
+   opts:[["Install a game","أنزل لعبة"],["Install an operating system to manage the hardware and software","أنزل نظام تشغيل يدير الهاردوير والسوفتوير"],["Change the mouse","أغير الماوس"]],ok:1,
+   why:"من غير نظام تشغيل الجهاز مش هيعرف يدير أجزاءه ولا يشغل برامج. هو المدير الأول.",whyEn:"Without an OS the device cannot manage its parts or run programs. It is the manager first.",
+   hint:"فكر في مدير المطعم: مين بينظم كل حاجة الأول؟",hintEn:"Think of the restaurant manager: who organizes everything first?"}]},
+ {icon:"💻📱",titleEn:"Scenario 2: Two Apple devices",titleAr:"الموقف 2: جهازين من Apple",
+  steps:[
+   {en:"Your cousin has a MacBook for school projects. Which operating system should be on it?",ar:"ابن عمك عنده MacBook لمشاريع المدرسة. أنهى نظام تشغيل المفروض يكون عليه؟",
+    opts:[["iOS","آي أو إس"],["macOS","ماك أو إس"],["Android","أندرويد"]],ok:1,
+    why:"MacBook كمبيوتر Apple، فنظامه macOS.",whyEn:"A MacBook is an Apple computer, so it runs macOS.",
+    hint:"macOS للكمبيوتر، iOS للموبايل.",hintEn:"macOS is for computers, iOS for phones."},
+   {en:"Now his iPhone asks for an update. Which operating system is updating?",ar:"دلوقتي الآيفون بتاعه بيطلب تحديث. أنهى نظام تشغيل اللي بيتحدث؟",
+    opts:[["macOS","ماك أو إس"],["Windows","ويندوز"],["iOS","آي أو إس"]],ok:2,
+    why:"الآيفون والآيباد بيشتغلوا بـ iOS، وهو آمن ومغلق المصدر.",whyEn:"iPhone and iPad run iOS, which is safe and closed-source.",
+    hint:"الآيفون مش كمبيوتر، نظامه اسمه iOS.",hintEn:"An iPhone is not a computer; its system is iOS."}]},
+ {icon:"📱🔓",titleEn:"Scenario 3: The young developer",titleAr:"الموقف 3: المبرمج الصغير",
+  steps:[{en:"You have an Android phone and you are learning programming. You want to read the system's code and change it to add a new feature. Can you?",ar:"عندك موبايل Android وبتتعلم برمجة. عايز تقرأ كود النظام وتعدله عشان تزود ميزة جديدة. ينفع؟",
+   opts:[["Yes, Android is open-source, so its code can be read and changed","أيوه، Android مفتوح المصدر فالكود ممكن يتقري ويتعدل"],["No, only Apple can change it","لا، Apple بس اللي تقدر تعدله"],["Yes, because every system is open","أيوه لأن كل الأنظمة مفتوحة"]],ok:0,
+   why:"Android مفتوح المصدر: أي حد يقدر يقرأ الكود ويعدله، عشان كده شركات موبايل كتير بتستخدمه.",whyEn:"Android is open-source: anyone can read and change its code.",
+   hint:"افتكر مثال الكتاب للمفتوح المصدر.",hintEn:"Remember the book's open-source example."}]},
+ {icon:"💻🔒",titleEn:"Scenario 4: The closed door",titleAr:"الموقف 4: الباب المقفول",
+  steps:[{en:"On your Windows laptop, a programmer friend wants to open the Windows code itself and change how it works. What do you tell him?",ar:"على لابتوب Windows بتاعك، صاحبك المبرمج عايز يفتح كود Windows نفسه ويغير طريقة شغله. تقوله إيه؟",
+   opts:[["Go ahead, Windows is open-source","اتفضل، Windows مفتوح المصدر"],["You cannot: Windows is closed-source, only its owner company can see and change the code","مش هينفع: Windows مغلق المصدر، الشركة المالكة بس اللي تشوف الكود وتعدله"],["Delete Windows and it will open","امسح Windows وهيفتح"]],ok:1,
+   why:"Windows وiOS مغلقين المصدر. تقدر تستخدمهم وتنزل برامج عليهم، بس كود النظام نفسه مقفول.",whyEn:"Windows and iOS are closed-source. You can use them, but the system code is locked.",
+   hint:"مغلق المصدر يعني الكود مش متاح لينا.",hintEn:"Closed-source means the code is not available to us."}]},
+ {icon:"🤖🚗",titleEn:"Scenario 5: Smart machines",titleAr:"الموقف 5: آلات ذكية",
+  steps:[
+   {en:"Your school robot must move, sense obstacles and follow commands. Which operating system do you install?",ar:"روبوت مدرستك لازم يتحرك ويحس بالعوائق وينفذ الأوامر. تنزل أنهى نظام تشغيل؟",
+    opts:[["ROS, made for robots","ROS المعمول للروبوتات"],["iOS","آي أو إس"],["Windows only for games","Windows للألعاب بس"]],ok:0,
+    why:"ROS نظام تشغيل الروبوتات، وهو مفتوح المصدر فتقدر تطور عليه.",whyEn:"ROS is made for robots and is open-source.",
+    hint:"اسمه في الدرس مع الروبوتات.",hintEn:"Its name in the lesson goes with robots."},
+   {en:"A self-driving car stops at a red light by itself. What is managing its cameras, parts and programs?",ar:"عربية ذاتية القيادة وقفت عند إشارة حمرا لوحدها. إيه اللي بيدير كاميراتها وأجزاءها وبرامجها؟",
+    opts:[["Nothing, cars drive alone","مفيش حاجة، العربيات بتسوق لوحدها"],["Its operating system","نظام التشغيل بتاعها"],["The driver only","السائق بس"]],ok:1,
+    why:"نظام تشغيل العربية بينظم أجزاءها وبرامجها عشان تسوق بأمان.",whyEn:"The car's OS organizes its parts and programs to drive safely.",
+    hint:"أي جهاز ذكي محتاج مدير.",hintEn:"Every smart device needs a manager."}]}
+];
+
+const PARTS=[
+ {id:"part1",en:"Part 1: Choose the Correct Answer",ar:"الجزء الأول: اختر الإجابة الصحيحة",marks:10,items:MCQ,prefix:"q"},
+ {id:"part2",en:"Part 2: Put (✓) True or (✗) False",ar:"الجزء الثاني: ضع (✓) صح أو (✗) خطأ",marks:5,items:TF,prefix:"tf"},
+ {id:"part3",en:"Part 3: Match and Classify",ar:"الجزء الثالث: وصّل وصنّف كل نظام",marks:5,items:MATCH,prefix:"m"}
+];
+$("partsGrid").innerHTML=PARTS.map(p=>`<div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-center"><div class="text-xs sm:text-sm font-semibold text-slate-500">${p.ar}<br><span class="en text-[11px] text-slate-400">${p.en.replace(/^Part \d+: /,"")}</span></div><div dir="ltr" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">${p.marks} Marks</div></div>`).join("")
+ +`<div class="rounded-2xl border border-sky-200 bg-sky-50/60 p-4 text-center"><div class="text-xs sm:text-sm font-bold text-sky-900">معمل عملي: مدير الجهاز<br><span class="en text-[11px] text-sky-700">Device Manager Lab</span></div><div dir="ltr" class="text-base sm:text-lg font-extrabold text-sky-700 mt-1">5 Marks</div></div>`;
+
+function optHtml(name,i,o){
+ return `<label class="opt"><input type="radio" name="${name}" value="${i}" onchange="updateProgress()"><span class="optText"><span class="optEn">${esc(o[0])}</span><span class="optAr font-ar" dir="rtl">${esc(o[1])}</span></span></label>`;
+}
+$("sections").innerHTML=PARTS.map(p=>`
+<section id="${p.id}" class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200 scroll-mt-44">
+ <div class="bg-[#071a3d] px-5 py-4 border-b border-cyan-900 flex items-center justify-between gap-2">
+  <div><h2 class="en text-white font-extrabold text-base sm:text-lg" dir="ltr">${p.en}</h2>
+  <p class="font-ar text-cyan-300 text-[11px] sm:text-xs font-bold text-right" dir="rtl">${p.ar}</p></div>
+  <span dir="ltr" class="px-3 py-1 rounded-full bg-cyan-950 border border-cyan-500/40 text-cyan-300 text-xs font-extrabold shrink-0">${p.marks} Marks</span>
+ </div>
+ <div class="p-5 sm:p-6 space-y-5">
+ ${p.items.map((q,i)=>`<div class="qcard space-y-3">
+   <div><p class="qen"><span class="text-sky-700 font-extrabold">${i+1}.</span> ${esc(q.en)}</p>
+   <p class="qar font-ar" dir="rtl">${esc(q.ar)}</p></div>
+   <div class="space-y-2">${p.prefix==="tf"
+     ? optHtml(p.prefix+i,1,["True ✓","صح"])+optHtml(p.prefix+i,0,["False ✗","خطأ"])
+     : q.opts.map((o,j)=>optHtml(p.prefix+i,j,o)).join("")}</div>
+ </div>`).join("")}
+ </div>
+</section>`).join("")
++`
+<section id="part4" class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200 scroll-mt-44">
+ <div class="bg-[#071a3d] px-5 py-4 border-b border-cyan-900 flex items-center justify-between gap-2">
+  <div><h2 class="en text-white font-extrabold text-base sm:text-lg" dir="ltr">Part 4: Device Manager Lab — real situations</h2>
+  <p class="font-ar text-cyan-300 text-[11px] sm:text-xs font-bold text-right" dir="rtl">الجزء الرابع: معمل عملي، مواقف حقيقية من حياتك</p></div>
+  <span dir="ltr" class="px-3 py-1 rounded-full bg-cyan-950 border border-cyan-500/40 text-cyan-300 text-xs font-extrabold shrink-0">5 Marks</span>
+ </div>
+ <div class="p-5 sm:p-6 space-y-4">
+  <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-sm font-bold text-sky-950 leading-8">
+   إزاي تحل؟ هتظهر لك مواقف حقيقية واحد ورا التاني. اختار التصرف الصح، ولو غلطت هتفهم ليه وتجرب تاني لحد ما توصل. الدرجة على أول محاولة صح.
+   <span class="en block text-xs font-semibold text-sky-800">How to solve: real situations appear one by one. Choose the right action; if you miss, you will learn why and try again. Marks are for first-try correct answers.</span>
+  </div>
+  <div class="flex items-center justify-between gap-2 flex-wrap">
+    <div id="simDots" class="flex gap-2" dir="ltr"></div>
+    <div class="flex gap-2">
+      <button type="button" onclick="simHint()" class="px-4 py-2 rounded-full bg-amber-100 border border-amber-300 text-amber-900 font-extrabold text-sm">محتاج تلميح؟ <span class="en">Hint</span></button>
+      <button type="button" onclick="resetSim()" class="px-4 py-2 rounded-full bg-slate-100 border border-slate-300 text-slate-800 font-extrabold text-sm">إعادة المعمل <span class="en">Reset Lab</span></button>
+    </div>
+  </div>
+  <div id="simBox"></div>
+ </div>
+</section>`;
+
+/* ===== Simulation state ===== */
+let simIdx=0, simStep=0, simFirstTry=true, simScores=[null,null,null,null,null], simDone=false;
+function renderSim(){
+ $("simDots").innerHTML=SIM.map((s,i)=>`<span class="dot ${simScores[i]!==null?"done":i===simIdx?"now":""}"></span>`).join("");
+ if(simDone){
+   const sc=simScores.reduce((a,b)=>a+(b||0),0);
+   $("simBox").innerHTML=`<div class="fb ok popup-animate">خلصت المعمل يا بطل! درجتك فيه ${sc} من 5. دلوقتي راجع باقي الأسئلة ودوس تسليم.
+   <span class="en block">Lab complete: ${sc} / 5. Check the rest, then submit.</span></div>`;
+   updateProgress(); return;
+ }
+ const sc=SIM[simIdx], st=sc.steps[simStep];
+ $("simBox").innerHTML=`
+ <div class="win popup-animate">
+  <div class="winBar"><span class="winDots"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i></span>
+  <span class="winTitle">${esc(sc.titleEn)} · Step ${simStep+1}/${sc.steps.length}</span></div>
+  <div class="screen">
+    <div class="device" aria-hidden="true">${sc.icon}</div>
+    <div class="status"><span class="en block">${esc(st.en)}</span><span class="font-ar block mt-1" dir="rtl">${esc(st.ar)}</span></div>
+  </div>
+ </div>
+ <div class="space-y-2 mt-4">${st.opts.map((o,i)=>`<button type="button" class="simopt" onclick="simPick(${i},this)">${esc(o[0])}<small dir="rtl">${esc(o[1])}</small></button>`).join("")}</div>
+ <div id="simFb" class="mt-3"></div>`;
+}
+function simPick(i,btn){
+ const sc=SIM[simIdx], st=sc.steps[simStep];
+ if(i===st.ok){
+   btn.classList.add("right");
+   document.querySelectorAll(".simopt").forEach(b=>b.disabled=true);
+   $("simFb").innerHTML=`<div class="fb ok popup-animate">صح يا بطل ✓ ${esc(st.why)}<span class="en block">${esc(st.whyEn)}</span></div>`;
+   setTimeout(()=>{
+     if(simStep<sc.steps.length-1){simStep++;}
+     else{
+       simScores[simIdx]=simFirstTry?1:0;
+       simIdx++; simStep=0; simFirstTry=true;
+       if(simIdx>=SIM.length) simDone=true;
+     }
+     renderSim();
+   },1400);
+ }else{
+   simFirstTry=false;
+   btn.classList.add("wrong"); btn.disabled=true;
+   $("simFb").innerHTML=`<div class="fb bad popup-animate">مش دي، فكر تاني. تلميح: ${esc(st.hint)}<span class="en block">Not this one. Hint: ${esc(st.hintEn)}</span></div>`;
+ }
+}
+function simHint(){
+ if(simDone) return;
+ const st=SIM[simIdx].steps[simStep];
+ $("simFb").innerHTML=`<div class="fb bad">تلميح: ${esc(st.hint)}<span class="en block">Hint: ${esc(st.hintEn)}</span></div>`;
+}
+function resetSim(){simIdx=0;simStep=0;simFirstTry=true;simScores=[null,null,null,null,null];simDone=false;renderSim();}
+renderSim();
+
+/* ===== Gate: name + number, number is the key ===== */
+function arDigitsToLatin(s){return String(s||"").replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-0x660)).replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-0x6F0)).replace(/\s+/g,"");}
+let gateBusy=false,acceptedStudent=null,submitted=false,timerInt=null,secondsLeft=900;
+async function checkNumber(num){
+ try{
+  const res=await fetch(CHECKNUM_URL+"?action=checknum&num="+encodeURIComponent(num),{cache:"no-store"});
+  const data=await res.json();
+  if(res.ok&&data&&data.ok===true&&typeof data.found==="boolean")return{ok:true,found:data.found};
+  if(data&&data.ok===false&&data.error==="rate_limited")return{ok:false,rate:true};
+  return{ok:false};
+ }catch(e){return{ok:false};}
+}
+function gateMsg(html){const b=$("step1Error");b.innerHTML=html;b.classList.remove("hidden");}
+async function startExam(){
+ if(gateBusy)return;
+ const name=$("studentName").value.trim().replace(/\s+/g," ");
+ const num=arDigitsToLatin($("studentNumber").value);
+ if(!name||!/^\d{3,6}$/.test(num)){gateMsg("اكتب اسمك ورقم الطالب الأول للدخول للامتحان.<span class='en block mt-1'>Please enter your name and student number before starting.</span>");return;}
+ gateBusy=true;const btn=$("startBtn");btn.disabled=true;const old=btn.innerHTML;
+ btn.innerHTML="<span>بيتحقق من رقمك…</span><span class='en font-bold text-cyan-100'>Checking your number…</span>";
+ let res=await checkNumber(num); if(!res.ok)res=await checkNumber(num);
+ gateBusy=false;btn.disabled=false;btn.innerHTML=old;
+ if(!res.ok){gateMsg(res.rate?"حاولت كتير في وقت قصير. استنى دقيقتين وجرّب تاني.<span class='en block mt-1'>Too many tries. Wait a couple of minutes.</span>":"مش عارفين نتأكد من رقمك دلوقتي. دوس «ابدأ الامتحان» تاني بعد لحظة.<span class='en block mt-1'>We could not confirm your number. Please try again.</span>");return;}
+ if(!res.found){gateMsg("الرقم ده مش موجود في قايمة الأستاذ. راجع الرقم أو اسأل مستر أحمد.<span class='en block mt-1'>This number is not on the teacher's list.</span>");$("studentNumber").focus();return;}
+ acceptedStudent={name,number:num};
+ $("activeStudentName").textContent=name;$("activeStudentNumber").textContent=num;
+ $("step1Card").classList.add("hidden");$("step2Exam").classList.remove("hidden");
+ $("qnav").classList.remove("hidden");$("qnav").classList.add("flex");
+ $("timerBox").classList.remove("hidden");$("timerBox").classList.add("flex");
+ startTimer();updateProgress();window.scrollTo({top:0,behavior:"smooth"});
+}
+function backToStep1(){
+ acceptedStudent=null;clearInterval(timerInt);
+ $("step2Exam").classList.add("hidden");$("step1Card").classList.remove("hidden");
+ $("qnav").classList.add("hidden");$("timerBox").classList.add("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function startTimer(){
+ clearInterval(timerInt);secondsLeft=900;drawTimer();
+ timerInt=setInterval(()=>{secondsLeft--;drawTimer();if(secondsLeft<=0){clearInterval(timerInt);submitExam(true);}},1000);
+}
+function drawTimer(){
+ const m=String(Math.floor(Math.max(0,secondsLeft)/60)).padStart(2,"0"),s=String(Math.max(0,secondsLeft)%60).padStart(2,"0");
+ $("timer").textContent=m+":"+s;
+ $("timerBox").style.color=secondsLeft<=60?"#fca5a5":"";
+}
+function answeredCount(){
+ let n=0;
+ PARTS.forEach(p=>p.items.forEach((q,i)=>{if(document.querySelector(`input[name="${p.prefix}${i}"]:checked`))n++;}));
+ return n+simScores.filter(v=>v!==null).length;
+}
+function updateProgress(){
+ const n=answeredCount();
+ $("progressBarFill").style.width=(n/MAX_SCORE*100)+"%";
+ $("progressCounter").textContent=n+" / "+MAX_SCORE;
+}
+function postToForm(params){
+ return new Promise(resolve=>{
+  const name="gform_"+Date.now()+"_"+Math.floor(Math.random()*1e6);
+  const iframe=document.createElement("iframe");iframe.name=name;iframe.setAttribute("aria-hidden","true");
+  iframe.style.cssText="position:absolute;width:0;height:0;border:0;visibility:hidden";
+  const form=document.createElement("form");form.method="POST";form.action=GOOGLE_FORM_CONFIG.actionUrl;form.target=name;form.style.display="none";
+  params.forEach((v,k)=>{const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;form.appendChild(i);});
+  let done=false;const timer=setTimeout(()=>finish(false),15000);let blankReady=false;
+  function finish(ok){if(done)return;done=true;clearTimeout(timer);try{form.remove()}catch(e){}setTimeout(()=>{try{iframe.remove()}catch(e){}},2000);resolve(ok);}
+  function start(){if(done)return;document.body.appendChild(form);try{form.submit()}catch(e){finish(false);}}
+  iframe.addEventListener("load",()=>{if(!blankReady){blankReady=true;start();return;}finish(true);});
+  iframe.src="about:blank";document.body.appendChild(iframe);
+  setTimeout(()=>{if(!blankReady){blankReady=true;start();}},150);
+ });
+}
+function submitExam(auto){
+ if(submitted||!acceptedStudent)return;
+ const n=answeredCount();
+ if(!auto&&n<MAX_SCORE){
+   const w=$("submitWarn");w.classList.remove("hidden");
+   w.innerHTML=`لسه فيه ${MAX_SCORE-n} سؤال ما اتجاوبش، وكمان اتأكد إنك خلصت المعمل. لو عايز تسلم كده دوس تسليم مرة تانية.<span class="en block text-xs font-semibold">You still have ${MAX_SCORE-n} unanswered. Tap submit again to submit anyway.</span>`;
+   if(!submitExam.warned){submitExam.warned=true;w.scrollIntoView({behavior:"smooth",block:"center"});return;}
+ }
+ submitted=true;clearInterval(timerInt);
+ const scores={};let review=[];
+ PARTS.forEach(p=>{
+   let sc=0;
+   p.items.forEach((q,i)=>{
+     const sel=document.querySelector(`input[name="${p.prefix}${i}"]:checked`);
+     const val=sel?Number(sel.value):null;
+     const okVal=p.prefix==="tf"?(q.ok?1:0):q.ok;
+     const right=val===okVal; if(right)sc++;
+     review.push({q,right,part:p.ar});
+   });
+   scores[p.prefix]=sc;
+ });
+ const simScore=simScores.reduce((a,b)=>a+(b||0),0);
+ SIM.forEach((s,i)=>review.push({q:{en:s.titleEn,ar:s.titleAr,why:s.steps.map(x=>x.why).join(" "),whyEn:s.steps.map(x=>x.whyEn).join(" ")},right:simScores[i]===1,part:"المعمل العملي"}));
+ const total=scores.q+scores.tf+scores.m+simScore;
+ const pct=Math.round(total/MAX_SCORE*100);
+ $("progressBarFill").style.width="100%";$("progressCounter").textContent=MAX_SCORE+" / "+MAX_SCORE;
+ $("resStudentName").textContent=acceptedStudent.name;
+ $("resScoreValue").textContent=total;$("resPercentage").textContent=pct+"%";
+ $("resStars").textContent=pct>=90?"★★★":pct>=70?"★★☆":pct>=50?"★☆☆":"☆☆☆";
+ $("resStars").style.color="#f59e0b";
+ $("resPraise").textContent=pct>=90?"ممتاز يا بطل، إنت مدير أجهزة حقيقي!":pct>=70?"شغل جميل، قربت من الكمال!":pct>=50?"شاطر، راجع الشرح تحت وهتتحسن.":"متقلقش، راجع الشرح وجرّب تاني، هتقدر.";
+ $("resGrid").innerHTML=[["اختيار من متعدد",scores.q+"/10"],["صح وغلط",scores.tf+"/5"],["وصّل وصنّف",scores.m+"/5"],["المعمل العملي",simScore+"/5"]]
+   .map(x=>`<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3"><div class="text-xs font-bold text-slate-500">${x[0]}</div><div dir="ltr" class="font-extrabold text-slate-900">${x[1]}</div></div>`).join("");
+ $("reviewList").innerHTML=review.map((r,i)=>`<div class="p-3.5 rounded-2xl border ${r.right?"bg-emerald-50 border-emerald-200":"bg-amber-50 border-amber-200"}">
+   <div class="text-xs font-extrabold ${r.right?"text-emerald-700":"text-amber-800"}">${r.right?"✓ صح":"✗ راجع دي"} · ${esc(r.part)}</div>
+   <p class="qen text-sm mt-1">${i+1}. ${esc(r.q.en)}</p><p class="qar font-ar" dir="rtl">${esc(r.q.ar)}</p>
+   <p class="text-[13px] font-bold text-slate-700 mt-1 leading-7">${esc(r.q.why)}</p>
+   <p class="en text-xs font-semibold text-slate-500">${esc(r.q.whyEn)}</p></div>`).join("");
+ const payload=new URLSearchParams();
+ payload.append(GOOGLE_FORM_CONFIG.entries.studentName,acceptedStudent.name);
+ payload.append(GOOGLE_FORM_CONFIG.entries.studentNumber,acceptedStudent.number);
+ payload.append(GOOGLE_FORM_CONFIG.entries.score,`Lesson 5 - ${total} / ${MAX_SCORE} (${pct}%) - MCQ: ${scores.q}/10 | T/F: ${scores.tf}/5 | Match: ${scores.m}/5 | Lab: ${simScore}/5`);
+ const send=()=>{
+   $("sheetStatusAr").textContent="بيتم إرسال النتيجة…";$("sheetStatusEn").textContent="Sending your score…";
+   postToForm(payload).then(ok=>{
+     if(ok){$("sheetStatusAr").textContent="تم تسجيل نتيجتك برقمك ✓";$("sheetStatusEn").textContent="Recorded with your student number ✓";}
+     else{$("sheetStatusAr").innerHTML='الإرسال ما وصلش، <button type="button" id="resendBtn" style="text-decoration:underline;font-weight:800">إعادة الإرسال</button>';
+       $("sheetStatusEn").textContent="Submission did not arrive, tap resend";
+       const rb=$("resendBtn");if(rb)rb.addEventListener("click",send);}
+   });
+ };
+ send();
+ $("step2Exam").classList.add("hidden");$("step3Result").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function retryExam(){
+ submitted=false;submitExam.warned=false;
+ document.querySelectorAll("input[type=radio]").forEach(r=>r.checked=false);
+ $("submitWarn").classList.add("hidden");resetSim();
+ $("step3Result").classList.add("hidden");$("step2Exam").classList.remove("hidden");
+ startTimer();updateProgress();window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
