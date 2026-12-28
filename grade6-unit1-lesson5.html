@@ -9,40 +9,40 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}html,body{overflow-x:hidden}
 body{font-family:"Cairo","Inter",system-ui,sans-serif;background:radial-gradient(1000px 500px at 85% -10%,rgba(0,199,255,.25),transparent 60%),radial-gradient(800px 450px at 5% 110%,rgba(0,120,255,.20),transparent 60%),linear-gradient(160deg,#04122e,#071a3d 55%,#0a2450)}
 .font-ar{font-family:"Cairo","Inter",sans-serif}
 .en{font-family:"Inter","Cairo",sans-serif;direction:ltr;text-align:left;unicode-bidi:isolate}
-.ma-logo{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 20px Inter;color:#fff;background:radial-gradient(circle at 32% 28%,#19d3ff,#0077ff 58%,#003a8c);border:3px solid rgba(120,220,255,.75);box-shadow:0 0 0 5px rgba(0,180,255,.14),0 10px 24px rgba(0,140,255,.35);flex:0 0 auto}
-.opt{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;border-radius:14px;background:#fff;border:1.5px solid #e2e8f0;cursor:pointer;transition:.15s;direction:ltr;text-align:left;box-shadow:0 1px 2px #0f172a08}
+.ma-logo{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 17px Inter;color:#fff;background:radial-gradient(circle at 32% 28%,#19d3ff,#0077ff 58%,#003a8c);border:2px solid rgba(120,220,255,.75);box-shadow:0 0 0 4px rgba(0,180,255,.14),0 10px 24px rgba(0,140,255,.35);flex:0 0 auto}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:14px;background:#fff;border:1.5px solid #e2e8f0;cursor:pointer;transition:.15s;direction:ltr;text-align:left;box-shadow:0 1px 2px #0f172a08}
 .opt:hover{border-color:#7dd3fc;background:#f0f9ff}
-.opt input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:18px;height:18px;margin:2px 0 0;border-radius:50%;border:2px solid #cbd5e1;background:#fff;cursor:pointer}
+.opt input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:16px;height:16px;margin:2px 0 0;border-radius:50%;border:2px solid #cbd5e1;background:#fff;cursor:pointer}
 .opt input:checked{border-color:#0284c7;background:#0284c7;box-shadow:inset 0 0 0 3px #fff}
 .opt:has(input:checked){border-color:#0284c7;background:#e0f2fe;box-shadow:0 0 0 3px #0284c722}
 .optText{flex:1;min-width:0}
 .optEn{display:block;font:600 14px/1.35 Inter,Cairo;color:#0f172a}
 .optAr{display:block;font-size:11px;line-height:1.5;color:#64748b;font-weight:600;margin-top:2px}
-.qcard{padding:16px;border-radius:16px;background:#f8fafc;border:1px solid #e2e8f0}
-.qen{font:700 15px/1.5 Inter,Cairo;color:#1e293b;direction:ltr;text-align:left}
-.qar{font-size:13px;color:#475569;font-weight:600;margin-top:4px;line-height:1.8}
+.qcard{padding:14px;border-radius:16px;background:#f8fafc;border:1px solid #e2e8f0}
+.qen{font:700 14px/1.45 Inter,Cairo;color:#1e293b;direction:ltr;text-align:left}
+.qar{font-size:12px;color:#475569;font-weight:600;margin-top:3px;line-height:1.7}
 button:focus-visible,input:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
-.navchip{padding:6px 12px;border-radius:999px;border:1px solid rgba(120,210,255,.4);color:#d8f3ff;font-size:12px;font-weight:800;background:rgba(255,255,255,.06);white-space:nowrap}
+.navchip{padding:5px 10px;border-radius:999px;border:1px solid rgba(120,210,255,.4);color:#d8f3ff;font-size:11px;font-weight:800;background:rgba(7,26,61,.92);white-space:nowrap}
 .navchip:hover{background:rgba(0,170,255,.18)}
 /* simulator window, same family as lesson 4 Word/Excel simulator */
 .win{background:#e2e8f0;border:1px solid #cbd5e1;border-radius:14px;overflow:hidden;box-shadow:0 10px 22px #0f172a26}
 .winBar{display:flex;align-items:center;gap:7px;padding:7px 10px;background:linear-gradient(#0a2450,#071a3d);color:#e2e8f0;direction:ltr}
 .winDots{display:flex;gap:4px}.winDots i{width:8px;height:8px;border-radius:50%;display:block}
 .winTitle{font:800 10px Inter;color:#bae6fd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.screen{background:linear-gradient(160deg,#082f49,#0c4a6e);color:#e0f2fe;padding:16px;min-height:150px}
-.device{font-size:52px;line-height:1;text-align:center}
-.status{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(125,211,252,.45);border-radius:12px;padding:10px 12px;font-weight:700;font-size:13px;line-height:1.8}
-.simopt{width:100%;text-align:left;direction:ltr;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid #bae6fd;font:700 14px Inter,Cairo;color:#0f172a;transition:.15s}
+.screen{background:linear-gradient(160deg,#082f49,#0c4a6e);color:#e0f2fe;padding:14px;min-height:128px}
+.device{font-size:44px;line-height:1;text-align:center}
+.status{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(125,211,252,.45);border-radius:12px;padding:9px 11px;font-weight:700;font-size:12px;line-height:1.7}
+.simopt{width:100%;text-align:left;direction:ltr;padding:10px 12px;border-radius:14px;background:#fff;border:2px solid #bae6fd;font:700 13px Inter,Cairo;color:#0f172a;transition:.15s}
 .simopt:hover{border-color:#0284c7;background:#f0f9ff}
 .simopt small{display:block;font-family:Cairo;font-size:11px;color:#64748b;font-weight:600;margin-top:2px}
 .simopt.right{border-color:#059669;background:#ecfdf5}
 .simopt.wrong{border-color:#f59e0b;background:#fffbeb}
 .simopt:disabled{opacity:.75;cursor:default}
-.fb{border-radius:12px;padding:12px 14px;font-size:13px;font-weight:700;line-height:1.8}
+.fb{border-radius:12px;padding:10px 12px;font-size:12px;font-weight:700;line-height:1.8}
 .fb.ok{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46}
 .fb.bad{background:#fffbeb;border:1px solid #fcd34d;color:#92400e}
 .fb .en{font-size:12px;font-weight:600}
@@ -51,82 +51,82 @@ button:focus-visible,input:focus-visible{outline:3px solid #38bdf8;outline-offse
 .dot.now{border-color:#f59e0b;box-shadow:0 0 0 4px #fbbf2444}
 @keyframes pop{0%{transform:scale(.92);opacity:.4}100%{transform:scale(1);opacity:1}}
 .popup-animate{animation:pop .25s ease-out}
+@media(max-width:380px){h1{font-size:13.5px!important}}
 @media(prefers-reduced-motion:reduce){.popup-animate{animation:none}}
 </style>
 </head>
 <body class="text-slate-900 min-h-screen antialiased">
 
 <div class="sticky top-0 z-50 shadow-xl">
-  <header class="bg-[#071a3d]/95 backdrop-blur border-b border-cyan-900 px-4 py-3 sm:px-6">
-    <div class="max-w-3xl mx-auto flex flex-col gap-2.5">
-      <div class="flex items-start justify-between gap-3">
-        <div class="flex items-start gap-3">
+  <header class="bg-[#071a3d]/95 backdrop-blur border-b border-cyan-900 px-3.5 py-2.5 sm:px-6">
+    <div class="max-w-3xl mx-auto flex flex-col gap-2">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-start gap-2.5 min-w-0 flex-1">
           <div class="ma-logo" aria-hidden="true">MA</div>
-          <div>
-            <div class="inline-flex items-center px-3 py-0.5 rounded-full bg-cyan-950/90 border border-cyan-500/40 text-cyan-300 text-xs font-bold mb-1">Primary 6 • Unit 1 • Lesson 5</div>
-            <h1 class="text-white font-extrabold text-base sm:text-xl leading-snug en">How Operating Systems Work</h1>
-            <div class="font-ar text-cyan-300 font-bold text-xs sm:text-sm mt-0.5">كيف تعمل أنظمة التشغيل</div>
+          <div class="min-w-0">
+            <div class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-cyan-950/90 border border-cyan-500/40 text-cyan-300 text-[11px] font-bold mb-1 whitespace-nowrap">Primary 6 • Unit 1 • Lesson 5</div>
+            <h1 class="text-white font-extrabold text-[15px] sm:text-xl leading-tight tracking-tight whitespace-nowrap en">How Operating Systems Work</h1>
+            <div class="font-ar text-cyan-300 font-bold text-[12px] sm:text-sm">كيف تعمل أنظمة التشغيل</div>
           </div>
         </div>
-        <span class="font-ar text-slate-300 font-bold text-xs sm:text-sm text-left shrink-0">الصف السادس<br class="sm:hidden" /> الابتدائي</span>
+        <span class="font-ar text-slate-300 font-bold text-[11px] sm:text-sm leading-tight pt-0.5 text-left shrink-0">الصف السادس<br class="sm:hidden" /> الابتدائي</span>
       </div>
       <div class="flex items-center justify-between gap-2 flex-wrap">
-        <div class="bg-[#0a2450] border border-cyan-800/80 rounded-xl px-3.5 py-1.5 text-left">
-          <div class="text-[10px] tracking-wider uppercase font-bold text-slate-400">Prepared by</div>
-          <div class="text-cyan-300 font-extrabold text-xs sm:text-sm en">Mr Ahmed Mashhout Ict &amp; programming</div>
-          <div class="font-ar text-cyan-200/90 font-bold text-[11px]">ICT والبرمجة: افهم، طبّق، ابتكر</div>
+        <div class="bg-[#0a2450] border border-cyan-800/80 rounded-xl px-3 py-1 text-left">
+          <div class="text-[9px] tracking-wider uppercase font-bold text-slate-400">Prepared by</div>
+          <div class="text-cyan-300 font-extrabold text-xs sm:text-sm en whitespace-nowrap">Mr Ahmed Mashhout Ict &amp; programming</div>
         </div>
-        <div id="timerBox" class="hidden items-center gap-2 bg-cyan-950 border border-cyan-500/40 rounded-xl px-3.5 py-2 text-cyan-200 font-extrabold text-sm" dir="ltr">⏱ <span id="timer">15:00</span></div>
       </div>
     </div>
   </header>
-  <div class="bg-[#0a2450]/95 backdrop-blur border-b border-cyan-900 px-4 py-2.5 sm:px-6">
-    <div class="max-w-3xl mx-auto flex items-center gap-3" dir="ltr">
-      <div class="flex items-center gap-1.5 text-slate-300 text-xs sm:text-sm font-bold shrink-0"><span class="w-2 h-2 rounded-full bg-cyan-400"></span><span>Progress:</span></div>
-      <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-cyan-900">
+  <div class="bg-[#0a2450]/95 backdrop-blur border-b border-cyan-900 px-3.5 py-2 sm:px-6">
+    <div class="max-w-3xl mx-auto flex items-center gap-2" dir="ltr">
+      <div class="flex items-center gap-1.5 text-slate-300 text-xs font-bold shrink-0"><span class="w-2 h-2 rounded-full bg-cyan-400"></span><span>Progress:</span></div>
+      <div class="flex-1 min-w-0 h-2 bg-slate-800 rounded-full overflow-hidden border border-cyan-900">
         <div id="progressBarFill" class="h-full bg-gradient-to-r from-cyan-400 to-sky-600 rounded-full transition-all duration-300" style="width:0%"></div>
       </div>
-      <div id="progressCounter" class="text-cyan-300 font-extrabold text-xs sm:text-sm shrink-0">0 / 25</div>
+      <div id="progressCounter" class="text-cyan-300 font-extrabold text-xs shrink-0 whitespace-nowrap">0 / 25</div>
+      <div id="timerBox" class="hidden items-center gap-1 bg-cyan-950 border border-cyan-500/40 rounded-full px-2 py-0.5 text-cyan-200 font-extrabold text-xs shrink-0" dir="ltr">⏱ <span id="timer">15:00</span></div>
     </div>
-    <nav id="qnav" class="hidden max-w-3xl mx-auto mt-2 flex gap-2 overflow-x-auto pb-1" aria-label="أقسام الامتحان">
-      <a class="navchip" href="#part1">Part 1 · اختيار من متعدد</a>
-      <a class="navchip" href="#part2">Part 2 · صح وغلط</a>
-      <a class="navchip" href="#part3">Part 3 · وصّل وصنّف</a>
-      <a class="navchip" href="#part4">Part 4 · معمل مدير الجهاز</a>
-    </nav>
   </div>
 </div>
 
-<main class="max-w-3xl mx-auto px-3 sm:px-6 py-6 pb-14">
+<main class="max-w-3xl mx-auto px-3 sm:px-6 py-4 pb-12">
 
 <section id="step1Card" class="bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
-  <div class="bg-gradient-to-br from-[#04122e] via-[#071a3d] to-[#075985] px-6 py-7 text-white">
-    <h2 class="text-2xl sm:text-3xl font-extrabold">بيانات الطالب <span class="en text-cyan-200 text-lg sm:text-xl font-bold">Student Information</span></h2>
-    <p class="font-ar text-cyan-200 font-semibold text-sm sm:text-base mt-1">اكتب اسمك ورقمك، والرقم هو الأساس اللي بنربط بيه نتيجتك.</p>
-    <div class="mt-4 inline-flex items-center px-4 py-1.5 rounded-full bg-cyan-950/70 border border-cyan-400/40 text-cyan-200 font-extrabold text-xs sm:text-sm" dir="ltr">Total: 25 Marks · 15 Minutes</div>
+  <div class="bg-gradient-to-br from-[#04122e] via-[#071a3d] to-[#075985] px-5 py-5 text-white">
+    <h2 class="text-xl sm:text-2xl font-extrabold">بيانات الطالب <span class="en text-cyan-200 text-base sm:text-lg font-bold">Student Information</span></h2>
+    <p class="font-ar text-cyan-200 font-semibold text-[13px] sm:text-sm mt-1">اكتب اسمك ورقمك، والرقم هو الأساس اللي بنربط بيه نتيجتك. <span class="text-cyan-100 font-bold">ICT والبرمجة: افهم، طبّق، ابتكر</span></p>
+    <div class="mt-3 inline-flex items-center px-3.5 py-1 rounded-full bg-cyan-950/70 border border-cyan-400/40 text-cyan-200 font-extrabold text-xs sm:text-sm" dir="ltr">Total: 25 Marks · 15 Minutes</div>
   </div>
-  <div class="p-5 sm:p-7 space-y-6">
-    <div class="grid grid-cols-2 gap-3 sm:gap-4" id="partsGrid"></div>
-    <div class="space-y-4">
+  <div class="p-4 sm:p-6 space-y-5">
+    <div class="grid grid-cols-2 gap-2.5 sm:gap-3" id="partsGrid"></div>
+    <div class="space-y-3.5">
       <div>
         <label for="studentName" class="block text-sm font-extrabold text-slate-800 mb-2">اسم الطالب <span class="en font-semibold text-slate-500">(Student Name)</span> <span class="text-rose-600">*</span></label>
-        <input type="text" id="studentName" placeholder="اكتب اسمك" autocomplete="name" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:outline-none focus:border-sky-600 transition text-sm sm:text-base font-medium" />
+        <input type="text" id="studentName" placeholder="اكتب اسمك" autocomplete="name" class="w-full px-3.5 py-3 rounded-2xl border-2 border-slate-200 focus:outline-none focus:border-sky-600 transition text-sm sm:text-base font-medium" />
       </div>
       <div>
         <label for="studentNumber" class="block text-sm font-extrabold text-slate-800 mb-2">رقم الطالب <span class="en font-semibold text-slate-500">(Student Number)</span> <span class="text-rose-600">*</span></label>
-        <input type="text" id="studentNumber" inputmode="numeric" autocomplete="off" placeholder="مثال: 1011 أو ١٠١١" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:outline-none focus:border-sky-600 transition text-sm sm:text-base font-medium tracking-widest" />
+        <input type="text" id="studentNumber" inputmode="numeric" autocomplete="off" placeholder="مثال: 1011 أو ١٠١١" class="w-full px-3.5 py-3 rounded-2xl border-2 border-slate-200 focus:outline-none focus:border-sky-600 transition text-sm sm:text-base font-medium tracking-widest" />
         <p class="text-[11px] sm:text-xs text-slate-500 font-semibold mt-1.5">الاسم أي حاجة، لكن الرقم لازم يكون رقمك الصح في المنصة، وبيه نتيجتك بتتسجل وتوصل لولي الأمر. الأرقام العربية ١٢٣ مقبولة.</p>
       </div>
     </div>
     <div id="step1Error" class="hidden p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-bold"></div>
-    <button type="button" id="startBtn" onclick="startExam()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-sky-600 to-cyan-500 hover:from-sky-700 hover:to-cyan-600 text-white font-extrabold text-base sm:text-lg shadow-lg flex items-center justify-center gap-2 transition disabled:opacity-70">
+    <button type="button" id="startBtn" onclick="startExam()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-600 to-cyan-500 hover:from-sky-700 hover:to-cyan-600 text-white font-extrabold text-[15px] sm:text-base shadow-lg flex items-center justify-center gap-2 transition disabled:opacity-70">
       <span>ابدأ الامتحان</span><span class="en font-bold text-cyan-100">Start Exam</span>
     </button>
   </div>
 </section>
 
-<form id="step2Exam" class="hidden space-y-6" onsubmit="return false">
-  <div class="bg-[#0a2450] border border-cyan-800/80 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+<form id="step2Exam" class="hidden space-y-4" onsubmit="return false">
+    <nav id="qnav" class="hidden flex gap-1.5 overflow-x-auto pb-0.5" aria-label="أقسام الامتحان">
+      <a class="navchip" href="#part1">Part 1 · اختيار من متعدد</a>
+      <a class="navchip" href="#part2">Part 2 · صح وغلط</a>
+      <a class="navchip" href="#part3">Part 3 · وصّل وصنّف</a>
+      <a class="navchip" href="#part4">Part 4 · معمل مدير الجهاز</a>
+    </nav>
+  <div class="bg-[#0a2450] border border-cyan-800/80 rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
     <div class="text-slate-300 font-semibold">الطالب: <span id="activeStudentName" class="text-white font-extrabold"></span></div>
     <div class="flex items-center gap-3">
       <span class="px-3 py-1 rounded-full bg-cyan-950 border border-cyan-500/40 text-cyan-300 font-bold">رقم الطالب: <span id="activeStudentNumber"></span></span>
@@ -135,15 +135,15 @@ button:focus-visible,input:focus-visible{outline:3px solid #38bdf8;outline-offse
   </div>
   <div id="sections"></div>
   <div id="submitWarn" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-sm font-bold"></div>
-  <button type="button" id="submitBtn" onclick="submitExam(false)" class="w-full py-4 rounded-2xl bg-gradient-to-r from-sky-600 to-cyan-500 text-white font-extrabold text-base sm:text-lg shadow-lg">
+  <button type="button" id="submitBtn" onclick="submitExam(false)" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-600 to-cyan-500 text-white font-extrabold text-[15px] sm:text-base shadow-lg">
     تسليم الامتحان <span class="en font-bold text-cyan-100">Submit Exam</span>
   </button>
 </form>
 
 <section id="step3Result" class="hidden bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
-  <div class="bg-gradient-to-br from-[#04122e] via-[#071a3d] to-[#075985] px-6 py-7 text-white text-center">
-    <div id="resStars" class="text-4xl tracking-widest" dir="ltr">☆☆☆</div>
-    <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">تم تسليم الاختبار بنجاح!</h2>
+  <div class="bg-gradient-to-br from-[#04122e] via-[#071a3d] to-[#075985] px-5 py-5 text-white text-center">
+    <div id="resStars" class="text-3xl tracking-widest" dir="ltr">☆☆☆</div>
+    <h2 class="text-xl sm:text-2xl font-extrabold mt-1.5">تم تسليم الاختبار بنجاح!</h2>
     <p id="resPraise" class="font-ar text-cyan-200 font-bold mt-1"></p>
     <div class="mt-4 text-lg font-extrabold"><span id="resStudentName"></span> · <span dir="ltr"><span id="resScoreValue">0</span> / 25 (<span id="resPercentage">0%</span>)</span></div>
   </div>
@@ -157,7 +157,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #38bdf8;outline-offse
       <h3 class="font-extrabold text-slate-800 mb-3">مراجعة الإجابات وشرحها <span class="en text-slate-500 text-sm">Review &amp; explanations</span></h3>
       <div id="reviewList" class="space-y-3"></div>
     </div>
-    <button type="button" onclick="retryExam()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-sky-600 to-cyan-500 text-white font-extrabold text-base sm:text-lg shadow-lg">
+    <button type="button" onclick="retryExam()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-600 to-cyan-500 text-white font-extrabold text-[15px] sm:text-base shadow-lg">
       إعادة المحاولة <span class="en font-bold text-cyan-100">Try Again</span>
     </button>
   </div>
@@ -246,21 +246,21 @@ const PARTS=[
  {id:"part2",en:"Part 2: Put (✓) True or (✗) False",ar:"الجزء الثاني: ضع (✓) صح أو (✗) خطأ",marks:5,items:TF,prefix:"tf"},
  {id:"part3",en:"Part 3: Match and Classify",ar:"الجزء الثالث: وصّل وصنّف كل نظام",marks:5,items:MATCH,prefix:"m"}
 ];
-$("partsGrid").innerHTML=PARTS.map(p=>`<div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-center"><div class="text-xs sm:text-sm font-semibold text-slate-500">${p.ar}<br><span class="en text-[11px] text-slate-400">${p.en.replace(/^Part \d+: /,"")}</span></div><div dir="ltr" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">${p.marks} Marks</div></div>`).join("")
- +`<div class="rounded-2xl border border-sky-200 bg-sky-50/60 p-4 text-center"><div class="text-xs sm:text-sm font-bold text-sky-900">معمل عملي: مدير الجهاز<br><span class="en text-[11px] text-sky-700">Device Manager Lab</span></div><div dir="ltr" class="text-base sm:text-lg font-extrabold text-sky-700 mt-1">5 Marks</div></div>`;
+$("partsGrid").innerHTML=PARTS.map(p=>`<div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 text-center"><div class="text-xs sm:text-sm font-semibold text-slate-500">${p.ar}<br><span class="en text-[11px] text-slate-400">${p.en.replace(/^Part \d+: /,"")}</span></div><div dir="ltr" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">${p.marks} Marks</div></div>`).join("")
+ +`<div class="rounded-2xl border border-sky-200 bg-sky-50/60 p-3 text-center"><div class="text-xs sm:text-sm font-bold text-sky-900">معمل عملي: مدير الجهاز<br><span class="en text-[11px] text-sky-700">Device Manager Lab</span></div><div dir="ltr" class="text-sm sm:text-base font-extrabold text-sky-700 mt-0.5">5 Marks</div></div>`;
 
 function optHtml(name,i,o){
  return `<label class="opt"><input type="radio" name="${name}" value="${i}" onchange="updateProgress()"><span class="optText"><span class="optEn">${esc(o[0])}</span><span class="optAr font-ar" dir="rtl">${esc(o[1])}</span></span></label>`;
 }
 $("sections").innerHTML=PARTS.map(p=>`
-<section id="${p.id}" class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200 scroll-mt-44">
- <div class="bg-[#071a3d] px-5 py-4 border-b border-cyan-900 flex items-center justify-between gap-2">
-  <div><h2 class="en text-white font-extrabold text-base sm:text-lg" dir="ltr">${p.en}</h2>
+<section id="${p.id}" class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200 scroll-mt-40">
+ <div class="bg-[#071a3d] px-4 py-3 border-b border-cyan-900 flex items-center justify-between gap-2">
+  <div><h2 class="en text-white font-extrabold text-[15px] sm:text-base leading-snug" dir="ltr">${p.en}</h2>
   <p class="font-ar text-cyan-300 text-[11px] sm:text-xs font-bold text-right" dir="rtl">${p.ar}</p></div>
-  <span dir="ltr" class="px-3 py-1 rounded-full bg-cyan-950 border border-cyan-500/40 text-cyan-300 text-xs font-extrabold shrink-0">${p.marks} Marks</span>
+  <span dir="ltr" class="px-2.5 py-0.5 rounded-full bg-cyan-950 border border-cyan-500/40 text-cyan-300 text-[11px] font-extrabold shrink-0 whitespace-nowrap">${p.marks} Marks</span>
  </div>
- <div class="p-5 sm:p-6 space-y-5">
- ${p.items.map((q,i)=>`<div class="qcard space-y-3">
+ <div class="p-3.5 sm:p-5 space-y-4">
+ ${p.items.map((q,i)=>`<div class="qcard space-y-2.5">
    <div><p class="qen"><span class="text-sky-700 font-extrabold">${i+1}.</span> ${esc(q.en)}</p>
    <p class="qar font-ar" dir="rtl">${esc(q.ar)}</p></div>
    <div class="space-y-2">${p.prefix==="tf"
@@ -270,13 +270,13 @@ $("sections").innerHTML=PARTS.map(p=>`
  </div>
 </section>`).join("")
 +`
-<section id="part4" class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200 scroll-mt-44">
- <div class="bg-[#071a3d] px-5 py-4 border-b border-cyan-900 flex items-center justify-between gap-2">
-  <div><h2 class="en text-white font-extrabold text-base sm:text-lg" dir="ltr">Part 4: Device Manager Lab — real situations</h2>
+<section id="part4" class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200 scroll-mt-40">
+ <div class="bg-[#071a3d] px-4 py-3 border-b border-cyan-900 flex items-center justify-between gap-2">
+  <div><h2 class="en text-white font-extrabold text-[15px] sm:text-base leading-snug" dir="ltr">Part 4: Device Manager Lab — real situations</h2>
   <p class="font-ar text-cyan-300 text-[11px] sm:text-xs font-bold text-right" dir="rtl">الجزء الرابع: معمل عملي، مواقف حقيقية من حياتك</p></div>
-  <span dir="ltr" class="px-3 py-1 rounded-full bg-cyan-950 border border-cyan-500/40 text-cyan-300 text-xs font-extrabold shrink-0">5 Marks</span>
+  <span dir="ltr" class="px-2.5 py-0.5 rounded-full bg-cyan-950 border border-cyan-500/40 text-cyan-300 text-[11px] font-extrabold shrink-0 whitespace-nowrap">5 Marks</span>
  </div>
- <div class="p-5 sm:p-6 space-y-4">
+ <div class="p-3.5 sm:p-5 space-y-3.5">
   <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-sm font-bold text-sky-950 leading-8">
    إزاي تحل؟ هتظهر لك مواقف حقيقية واحد ورا التاني. اختار التصرف الصح، ولو غلطت هتفهم ليه وتجرب تاني لحد ما توصل. الدرجة على أول محاولة صح.
    <span class="en block text-xs font-semibold text-sky-800">How to solve: real situations appear one by one. Choose the right action; if you miss, you will learn why and try again. Marks are for first-try correct answers.</span>
