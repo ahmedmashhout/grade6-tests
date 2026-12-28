@@ -233,7 +233,121 @@ html{scroll-padding-top:calc(var(--ma-h,150px) + 8px)}
 .drive .bot{animation:drive 2.2s ease-in-out forwards}@keyframes drive{from{transform:translateX(-80px)}to{transform:translateX(30px)}}
 .drive .botWheel{animation:spin .5s linear 4}
 .box{position:absolute;right:10px;bottom:22px;font-size:34px;z-index:2}
+.stage{min-height:300px}
+.mon{width:250px;background:#0b0d10;border:1px solid #4b5159;padding:5px 5px 14px}.monScr{height:148px}
+.tower{background:linear-gradient(90deg,#0f1114,#3a4048 18%,#1b1f24 40%,#0d0f12);height:160px}
+.mac{width:264px}.macLid{background:#0a0a0c;border:2px solid #b9bec6;padding:5px}.macScr{height:150px}
+.macDeck{width:108%;margin-left:-4%;height:52px;background:linear-gradient(#e7e9ec,#aeb3ba);border-radius:2px 2px 12px 12px}
+.macKeys{height:25px;background:repeating-linear-gradient(90deg,transparent 0 12px,#c9cdd3 12px 14px),repeating-linear-gradient(#24262a 0 5px,#c9cdd3 5px 6px);opacity:1}
+.phone{width:134px;height:278px;border-radius:30px}.phoneScr{border-radius:26px}.androidBody{border-radius:20px}.androidScr{border-radius:16px}
+.os{position:absolute;inset:0;direction:ltr;color:#fff;font:700 7px Inter,sans-serif;overflow:hidden;animation:fade .6s}@keyframes fade{from{opacity:0}}
+.os span.a{display:flex;flex-direction:column;align-items:center;gap:2px;text-shadow:0 1px 2px #000a;white-space:nowrap}
+.os i{font-style:normal;width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 2px 4px #0005}
+.os .grid4{position:absolute;left:6px;right:6px;display:grid;grid-template-columns:repeat(4,1fr);gap:9px 2px}
+.os .col{position:absolute;top:6px;left:6px;display:grid;gap:5px}
+.os .barB{position:absolute;left:0;right:0;bottom:0;height:19px;background:#101828d9;display:flex;align-items:center;justify-content:center;gap:5px}
+.os .barB i,.os .dk i{width:14px;height:14px;font-size:9px;border-radius:4px}
+.os .dk{position:absolute;left:50%;transform:translateX(-50%);bottom:4px;display:flex;gap:4px;padding:3px 5px;border-radius:9px;background:#ffffff45}
+.os .st{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:5px 9px;font-size:7px;z-index:2}
+.os .mb{position:absolute;top:0;left:0;right:0;height:11px;background:#0006;display:flex;justify-content:space-between;align-items:center;padding:0 5px;font-size:6.5px}
+.os .clock{position:absolute;top:24px;left:0;right:0;text-align:center;font-size:24px;font-weight:300}
+.os.boot{background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:12px}
+@media(prefers-reduced-motion:reduce){.os{animation:none}}
 @media(prefers-reduced-motion:reduce){.drive .bot,.appWin{animation:none}}
+
+/* ===== realistic boot + inside screens (CSS/SVG recreation, no official assets) ===== */
+.bootScr{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;direction:ltr;color:#fff;overflow:hidden}
+.winMark{width:44px;height:44px;display:grid;grid-template-columns:1fr 1fr;gap:3px;transform:perspective(120px) rotateY(-18deg)}
+.winMark b{background:linear-gradient(135deg,#4cc2ff,#0078d4);display:block}
+.winMark b:nth-child(1){border-radius:2px 0 0 0}.winMark b:nth-child(2){border-radius:0 2px 0 0}
+.winMark b:nth-child(3){border-radius:0 0 0 2px}.winMark b:nth-child(4){border-radius:0 0 2px 0}
+.winDots{position:relative;width:34px;height:34px;margin-top:20px;animation:spin 1.6s linear infinite}
+.winDots i{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#fff}
+.winDots i:nth-child(1){transform:rotate(0deg) translateY(-14px);opacity:1}
+.winDots i:nth-child(2){transform:rotate(45deg) translateY(-14px);opacity:.85}
+.winDots i:nth-child(3){transform:rotate(90deg) translateY(-14px);opacity:.7}
+.winDots i:nth-child(4){transform:rotate(135deg) translateY(-14px);opacity:.55}
+.winDots i:nth-child(5){transform:rotate(180deg) translateY(-14px);opacity:.4}
+.winDots i:nth-child(6){transform:rotate(225deg) translateY(-14px);opacity:.3}
+.winDots i:nth-child(7){transform:rotate(270deg) translateY(-14px);opacity:.2}
+.winDots i:nth-child(8){transform:rotate(315deg) translateY(-14px);opacity:.12}
+.appleMark{width:34px;height:34px;fill:#fff}
+.macBootBar{width:92px;height:4px;border-radius:99px;background:#3a3a3c;margin-top:18px;overflow:hidden}
+.macBootBar i{display:block;height:100%;width:0;background:#f5f5f7;border-radius:99px;animation:macfill 1.9s ease-out forwards}
+@keyframes macfill{from{width:4%}to{width:96%}}
+.droidMark{width:52px;height:34px}
+.poweredBy{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#e8eaed;font:400 9px Inter}
+.poweredBy b{display:block;font:500 17px Inter;letter-spacing:.02em;margin-top:1px}
+.rosBoot{text-align:center;font:800 15px ui-monospace,monospace;color:#4ade80;letter-spacing:.14em}
+.rosBoot small{display:block;text-align:center;font-size:8px;color:#22d3ee;letter-spacing:.3em;margin-top:5px}
+/* inside: shared */
+.os .a em{font-style:normal;font-size:6.5px;line-height:1.1}
+.sig{display:inline-flex;align-items:flex-end;gap:1px}.sig i{width:2px;background:#fff;border-radius:1px;display:block;box-shadow:none}
+.batt{display:inline-block;width:14px;height:7px;border:1px solid #ffffffcc;border-radius:2px;position:relative;vertical-align:middle}
+.batt i{position:absolute;inset:1px;right:3px;background:#fff;border-radius:1px;display:block;width:auto;height:auto;box-shadow:none}
+.batt:after{content:"";position:absolute;right:-3px;top:1.5px;width:2px;height:3px;background:#ffffffcc;border-radius:0 1px 1px 0}
+/* windows desktop */
+.winDesk{background:radial-gradient(90% 120% at 72% 40%,#7dd3fc 0,#1d7fe0 34%,#0a4db3 58%,#062a6e 100%)}
+.winDesk:before{content:"";position:absolute;inset:0;background:radial-gradient(55% 70% at 68% 46%,#bae6fd88,transparent 60%),radial-gradient(40% 55% at 55% 60%,#38bdf866,transparent 65%),linear-gradient(115deg,transparent 55%,#ffffff14 62%,transparent 72%)}
+.winTask{position:absolute;left:0;right:0;bottom:0;height:21px;background:#eef2f7e6;backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;gap:5px;border-top:1px solid #ffffff88}
+.winTask .a{gap:0}.winTask i{width:13px;height:13px;border-radius:3px;font-size:8px;box-shadow:none}
+.winSearch{display:flex;align-items:center;gap:3px;background:#fff;border:1px solid #cbd5e1;border-radius:99px;padding:2px 7px;color:#64748b;font-size:6.5px}
+.winTray{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:4px;color:#1e293b;font-size:6.5px;text-align:right;line-height:1.25}
+.winWeather{position:absolute;left:5px;top:50%;transform:translateY(-50%);color:#334155;font-size:7px;display:flex;gap:3px;align-items:center}
+/* mac desktop */
+.macDesk{background:radial-gradient(80% 90% at 18% 8%,#f59e0b88,transparent 55%),radial-gradient(90% 100% at 85% 15%,#ec489988,transparent 55%),linear-gradient(160deg,#312e81,#7e22ce 45%,#be185d 78%,#9a3412)}
+.macDesk:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 70% 75%,#fbbf2466,transparent 60%),radial-gradient(45% 55% at 25% 80%,#38bdf855,transparent 60%)}
+.os .mb{height:13px;background:#1e1b4b66;backdrop-filter:blur(8px);font-size:7px;padding:0 6px}
+.os .mb b{font-weight:800}
+.macDock{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:3.5px;background:#ffffff38;border:1px solid #ffffff55;border-radius:11px;padding:3px 5px;backdrop-filter:blur(8px)}
+.macDock .a{gap:1px}.macDock i{width:16px;height:16px;border-radius:4.5px;font-size:10px}
+.macDock .dot2{width:2.5px;height:2.5px;border-radius:50%;background:#fff}
+.macDock .sep{width:1px;height:18px;background:#ffffff66;margin:0 1px}
+/* ios home */
+.iosDesk{background:radial-gradient(90% 70% at 15% 0%,#38bdf8aa,transparent 55%),radial-gradient(90% 80% at 90% 30%,#f472b6aa,transparent 55%),linear-gradient(175deg,#1e3a8a,#6d28d9 52%,#9d174d)}
+.iosWidget{position:absolute;top:26px;left:8px;right:8px;height:52px;border-radius:13px;background:#ffffff2e;border:1px solid #ffffff40;backdrop-filter:blur(8px);display:flex;overflow:hidden}
+.iosWidget .cal{flex:1;background:#fffffff2;color:#111827;padding:6px 8px;text-align:left}
+.iosWidget .cal small{color:#ef4444;font:800 7px Inter;text-transform:uppercase}
+.iosWidget .cal b{display:block;font:300 24px/1 Inter}
+.iosWidget .wx{flex:1;padding:6px 8px;color:#fff}
+.iosWidget .wx b{font:300 20px/1.1 Inter;display:block}
+.iosWidget .wx small{font-size:7px;opacity:.9}
+.os .grid4{gap:10px 2px}
+.os .a i{width:25px;height:25px;border-radius:6.5px;font-size:14px}
+.iosDock{position:absolute;bottom:13px;left:8px;right:8px;border-radius:16px;background:#ffffff38;border:1px solid #ffffff33;backdrop-filter:blur(10px);display:flex;justify-content:space-around;padding:5px 4px}
+.pageDots{position:absolute;bottom:52px;left:0;right:0;text-align:center;font-size:5px;letter-spacing:3px;color:#ffffffcc}
+/* android home */
+.droidDesk{background:radial-gradient(90% 65% at 85% 0%,#2dd4bf77,transparent 55%),radial-gradient(80% 70% at 10% 85%,#0ea5e966,transparent 55%),linear-gradient(165deg,#042f2e,#065f46 48%,#111827)}
+.glance{position:absolute;top:26px;left:11px;color:#fff;text-align:left}
+.glance small{font-size:8px;opacity:.92;display:block}
+.glance b{font:300 30px/1.15 Inter;display:block}
+.gSearch{position:absolute;left:9px;right:9px;bottom:44px;height:21px;border-radius:99px;background:#fff;display:flex;align-items:center;gap:5px;padding:0 9px;color:#5f6368;font-size:8.5px;box-shadow:0 2px 6px #0006}
+.gSearch .gG{font:800 11px Inter;background:linear-gradient(90deg,#4285f4,#ea4335,#fbbc05,#34a853);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gSearch .mic{margin-left:auto;font-size:9px}
+.droidDock{position:absolute;bottom:13px;left:8px;right:8px;display:flex;justify-content:space-around}
+.droidDock i{border-radius:50%!important}
+/* robot realistic */
+.bot{width:196px;height:212px}
+.botLidar{width:52px;height:14px;border-radius:8px 8px 4px 4px;background:linear-gradient(#d7dde6,#7c8798 45%,#39424f);border:1px solid #c3ccd8;box-shadow:0 3px 7px #0009,inset 0 1px 0 #fff}
+.botLidar:after{content:"";position:absolute;left:50%;top:3px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a5f3fc,#0891b2 60%,#164e63);box-shadow:0 0 9px #22d3ee}
+.botHead{top:17px;width:132px;height:80px;border-radius:18px;background:linear-gradient(150deg,#5b6675,#232a34 55%,#39424f);border:1px solid #8b96a5;box-shadow:0 12px 22px #000a,inset 0 1px 0 #ffffff55,inset 0 -8px 14px #0007}
+.botBody{z-index:2;top:101px;width:158px;height:62px;border-radius:16px;background:linear-gradient(155deg,#697586,#2b333f 55%,#454f5d);border:1px solid #8b96a5;box-shadow:0 14px 24px #000a,inset 0 1px 0 #ffffff55,inset 0 -10px 16px #0007}
+.botBody:after{display:none}
+.botChest{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:96px;height:34px;border-radius:7px;background:linear-gradient(#06281a,#03150d);border:1px solid #22c55e88;box-shadow:inset 0 0 12px #22c55e44,0 0 10px #22c55e33;color:#4ade80;font:800 10px/34px ui-monospace,monospace;letter-spacing:.12em;text-align:center;direction:ltr}
+.botChest small{display:block;margin-top:-13px;font-size:6px;color:#22d3ee;letter-spacing:.28em;line-height:1}
+.botArm{position:absolute;top:104px;width:20px;height:66px;z-index:1}
+.botArm.l{left:-2px;transform:rotate(14deg);transform-origin:top center}
+.botArm.r{right:-2px;transform:rotate(-14deg);transform-origin:top center}
+.botArm:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e2e8f0,#64748b 55%,#1e293b);box-shadow:0 3px 6px #0008}
+.botArm:after{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:11px;height:38px;border-radius:6px;background:linear-gradient(90deg,#94a3b8,#334155 55%,#64748b);box-shadow:inset 0 0 0 1px #0f172a66}
+.botHand{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:18px;height:14px}
+.botHand i{position:absolute;bottom:0;width:4px;height:12px;border-radius:3px;background:linear-gradient(#cbd5e1,#475569)}
+.botHand i:nth-child(1){left:0;transform:rotate(-16deg)}.botHand i:nth-child(2){left:7px;height:14px}.botHand i:nth-child(3){right:0;transform:rotate(16deg)}
+.botWheel{width:50px;height:50px;background:conic-gradient(#475569 0 18deg,#111827 18deg 42deg,#475569 42deg 60deg,#111827 60deg 84deg,#475569 84deg 102deg,#111827 102deg 126deg,#475569 126deg 144deg,#111827 144deg 168deg,#475569 168deg 186deg,#111827 186deg 210deg,#475569 210deg 228deg,#111827 228deg 252deg,#475569 252deg 270deg,#111827 270deg 294deg,#475569 294deg 312deg,#111827 312deg 336deg,#475569 336deg 360deg);border:4px solid #0b0f16;box-shadow:0 8px 14px #0009,inset 0 0 0 7px #1f2937,inset 0 0 0 11px #94a3b8}
+.rosFace{background:radial-gradient(80% 90% at 50% 20%,#12314f,#050b14 72%)}
+.rosFace b{width:17px;height:21px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ecfeff,#22d3ee 45%,#0369a1);box-shadow:0 0 16px #22d3ee}
+.rosFace:after{content:"";position:absolute;bottom:15px;left:50%;transform:translateX(-50%);width:34px;height:9px;border-bottom:3px solid #22d3ee;border-radius:0 0 99px 99px;opacity:.85}
+@media(prefers-reduced-motion:reduce){.winDots,.macBootBar i{animation:none}}
 @media(max-width:380px){.mon{width:206px}.monScr{height:118px}.mac{width:216px}.macScr{height:124px}.phone{width:108px;height:222px}.bot{width:166px}}
 
 </style>
@@ -565,6 +679,7 @@ function labInstall(){
   else if(st.src!==os.src && st.pct>=75) err=labWrongSrc(os,st.src);
   if(err||st.pct>=100){
    clearInterval(timer); st.phase=err?"error":"booted"; st.err=err;
+   if(!err){ st.boot=true; setTimeout(function(){ st.boot=false; if(labCur()===st) renderLab(); },2000); }
    if(labCur()===st) renderLab(); else renderDots();
    updateProgress(); return;
   }
@@ -572,78 +687,126 @@ function labInstall(){
  },140);
 }
 function labTest(){ labCur().test=true; renderLab(); }
-let labDragged=false;
-function labGo(i){ lab.i=i; renderLab(); }
-function labNext(){ if(lab.i<LAB_DEVS.length-1){ lab.i++; renderLab(); } }
-function resetSim(){
- lab={i:0,st:LAB_DEVS.map(function(){return {os:null,src:null,phase:"idle",err:null};}),solved:[false,false,false,false,false],eng:[0,0,0,0,0],token:0};
- renderLab(); if(typeof updateProgress==="function") updateProgress();
-}
-function labDrag(ev,id){
- const startX=ev.clientX,startY=ev.clientY; let ghost=null,moved=false;
- function move(e){
-  if(!moved && Math.hypot(e.clientX-startX,e.clientY-startY)<8) return;
-  moved=true; labDragged=true;
-  if(!ghost){ ghost=document.createElement("div"); ghost.className="ghost"; ghost.textContent="💾 "+osById(id).en; document.body.appendChild(ghost); }
-  ghost.style.left=e.clientX+"px"; ghost.style.top=e.clientY+"px";
-  const stg=document.querySelector(".stage");
-  if(stg){ const r=stg.getBoundingClientRect();
-   stg.classList.toggle("over",e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom); }
- }
- function up(e){
-  document.removeEventListener("pointermove",move);
-  document.removeEventListener("pointerup",up);
-  const stg=document.querySelector(".stage");
-  let dropped=false;
-  if(stg){ const r=stg.getBoundingClientRect();
-   dropped=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
-   stg.classList.remove("over"); }
-  if(ghost) ghost.remove();
-  if(moved&&dropped) labPickOs(id);
-  setTimeout(function(){labDragged=false;},50);
- }
- document.addEventListener("pointermove",move);
- document.addEventListener("pointerup",up);
-}
-function homeArt(osId){
- if(osId==="windows")return '<div class="winHome"><div class="ic"><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="tb"><i></i><i class="g"></i><i class="y"></i></div></div>';
- if(osId==="macos")return '<div class="macHome"><div class="menu"><i style="width:26px"></i><i style="width:18px"></i><i style="width:18px"></i></div><div class="dock"><b></b><b></b><b></b><b></b><b></b></div></div>';
- if(osId==="ios")return '<div class="iosHome"><div class="grid"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="dock2"><b></b><b></b><b></b><b></b></div></div>';
- if(osId==="android")return '<div class="droidHome"><div class="pill"></div><div class="grid"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>';
- return '<div class="rosHome">$ ros2 launch robot<br><em>motors: OK</em><br><em>sensors: OK</em><br>ready for commands_</div>';
-}
-function scrHtml(d,st){
- if(!st.on)return '<div class="scrMsg"><div class="scrIcon">⏻</div><div class="scrT">Device is off</div><div class="scrS">الجهاز مطفي</div></div>';
- if(st.phase==="installing"){
-  const pct=st.pct||0;
-  return '<div class="scrMsg"><div class="spin"></div><div class="scrT">Installing '+esc(osById(st.os)?osById(st.os).en:"")+'…</div>'
-   +'<div class="pbar"><i id="pFill" style="width:'+pct+'%"></i></div>'
-   +'<div class="scrT" id="pTxt">'+pct+'%</div><div class="scrS" id="pStep">'+esc(labStepText(pct))+'</div></div>';
- }
- if(st.phase==="booted"&&labSolved(lab.i)){
-  if(d.id==="robot")return '<div class="rosFace"><b></b><b></b></div>';
-  return homeArt(st.os)+(st.test?'<div class="appWin">✓ الجهاز شغال<br>Device is working</div>':"");
- }
- if(st.phase==="error")return '<div class="scrMsg"><div class="scrIcon">⚠️</div><div class="scrT">It did not start</div><div class="scrS">الجهاز ما اشتغلش، راجع اختيارك</div></div>';
- return '<div class="bios">Power on…<br>Checking hardware… OK<br>No operating system found.<br>Plug in a system USB drive_</div>';
-}
-function devArt(d,scr){
- if(d.id==="pc")return '<div class="pcSet"><div><div class="mon"><div class="scr monScr">'+scr+'</div></div><div class="monNeck"></div><div class="monBase"></div></div><div class="tower"><i></i><b></b></div></div>';
- if(d.id==="macbook")return '<div class="mac"><div class="macLid"><div class="scr macScr"><div class="macNotch"></div>'+scr+'</div></div><div class="macDeck"><div class="macKeys"></div><div class="macPad"></div></div></div>';
- if(d.id==="iphone")return '<div class="phone"><div class="scr phoneScr"><div class="island"></div>'+scr+'<div class="homebar"></div></div></div>';
- if(d.id==="android")return '<div class="phone androidBody"><div class="scr phoneScr androidScr"><div class="punch"></div>'+scr+'<div class="homebar"></div></div><div class="sideBtn"></div></div>';
- return '<div class="bot"><div class="botAnt"></div><div class="botLidar"></div><div class="botHead"><div class="scr" style="height:100%">'+scr+'</div></div><div class="botBody"></div><div class="botWheel l"></div><div class="botWheel r"></div></div>';
-}
 function renderDots(){
- const box=$("simDots"); if(!box)return;
- box.innerHTML=LAB_DEVS.map(function(d,i){
-  const done=labSolved(i), cur=i===lab.i;
-  const bg=done?"#059669":cur?"#0284c7":"#cbd5e1";
-  return '<button type="button" onclick="labGo('+i+')" title="'+esc(d.nameEn)+'" style="width:26px;height:26px;border-radius:50%;background:'+bg+';color:#fff;font:800 11px Inter;border:2px solid '+(cur?"#0c4a6e":"transparent")+'">'+(done?"✓":(i+1))+'</button>';
+ $("simDots").innerHTML=LAB_DEVS.map(function(x,k){
+  return '<span class="dot '+(labSolved(k)?"done":k===lab.i?"now":"")+'" title="'+esc(x.nameEn)+'"></span>';
  }).join("");
 }
+let labDragged=false;
+function labDrag(e,id){
+ const x0=e.clientX,y0=e.clientY; let g=null; labDragged=false;
+ const over=ev=>{const r=document.querySelector("#simBox .stage").getBoundingClientRect();return ev.clientX>r.left&&ev.clientX<r.right&&ev.clientY>r.top&&ev.clientY<r.bottom;};
+ function move(ev){
+  if(!g){ if(Math.hypot(ev.clientX-x0,ev.clientY-y0)<8) return; g=document.createElement("div"); g.className="ghost"; g.textContent="💾 "+osById(id).en; document.body.appendChild(g); labDragged=true; }
+  g.style.left=ev.clientX+"px"; g.style.top=ev.clientY+"px";
+  document.querySelector("#simBox .stage").classList.toggle("over",over(ev));
+ }
+ function end(ev){
+  removeEventListener("pointermove",move); removeEventListener("pointerup",end); removeEventListener("pointercancel",end);
+  if(!g) return; g.remove();
+  document.querySelector("#simBox .stage").classList.remove("over");
+  if(ev.type==="pointerup"&&over(ev)) labPickOs(id);
+ }
+ addEventListener("pointermove",move); addEventListener("pointerup",end); addEventListener("pointercancel",end);
+}
+
+function labNext(){
+ if(lab.i<LAB_DEVS.length-1){ lab.i++; lab.token++; renderLab(); }
+}
+function labReset(){ lab.i=0; lab.st=LAB_DEVS.map(function(){return {os:null,src:null,phase:"idle",err:null};}); lab.eng=[0,0,0,0,0]; lab.token++; renderLab(); updateProgress(); }
+function resetSim(){ labReset(); }
+
+/* ---------- device art ---------- */
+const APPLE_SVG='<svg class="appleMark" viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>';
+const DROID_SVG='<svg class="droidMark" viewBox="0 0 64 42" aria-hidden="true"><line x1="18" y1="12" x2="11" y2="2" stroke="#3ddc84" stroke-width="3.4" stroke-linecap="round"/><line x1="46" y1="12" x2="53" y2="2" stroke="#3ddc84" stroke-width="3.4" stroke-linecap="round"/><path d="M8 40v-8a24 20 0 0 1 48 0v8z" fill="#3ddc84"/><circle cx="22" cy="26" r="3" fill="#06281a"/><circle cx="42" cy="26" r="3" fill="#06281a"/></svg>';
+function bootArt(id){
+ if(id==="windows") return '<div class="bootScr"><div class="winMark"><b></b><b></b><b></b><b></b></div><div class="winDots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>';
+ if(id==="macos") return '<div class="bootScr">'+APPLE_SVG+'<div class="macBootBar"><i></i></div></div>';
+ if(id==="ios") return '<div class="bootScr">'+APPLE_SVG+'</div>';
+ if(id==="android") return '<div class="bootScr">'+DROID_SVG+'<div class="poweredBy">Powered by<b>android</b></div></div>';
+ return '<div class="bootScr"><div class="rosBoot">ROS<small>ROBOT OPERATING SYSTEM</small></div></div>';
+}
+function homeArt(id,d){
+ if(d.type==="robot") return '<div class="rosFace"><b></b><b></b></div>';
+ const t=new Date(), hm=t.getHours()%12||12, time=hm+":"+String(t.getMinutes()).padStart(2,"0");
+ const days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], mons=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+ const date=days[t.getDay()]+" "+mons[t.getMonth()]+" "+t.getDate();
+ const app=(e,c,n)=>'<span class="a"><i style="background:'+c+'">'+e+'</i>'+(n?'<em>'+n+'</em>':"")+'</span>';
+ const blue="linear-gradient(#60a5fa,#1d4ed8)",green="linear-gradient(#4ade80,#15803d)",gold="linear-gradient(#fcd34d,#d97706)",pink="linear-gradient(#fb7185,#be123c)",grey="linear-gradient(#f8fafc,#cbd5e1)",dark="linear-gradient(#334155,#0f172a)",teal="linear-gradient(#2dd4bf,#0f766e)",purple="linear-gradient(#c084fc,#7e22ce)",red="linear-gradient(#f87171,#b91c1c)",orange="linear-gradient(#fdba74,#ea580c)";
+ const sig='<span class="sig"><i style="height:3px"></i><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i></span>';
+ const batt='<span class="batt"><i></i></span>';
+ const status='<div class="st"><b>'+time+'</b><span style="display:flex;gap:4px;align-items:center">'+sig+'<span>Wi-Fi</span>'+batt+'</span></div>';
+ if(id==="windows") return '<div class="os winDesk"><div class="col" style="top:7px">'
+  +app("🗑️",grey,"Recycle Bin")+app("🖥️",blue,"This PC")+app("📁",gold,"School")+app("🌐",teal,"Edge")
+  +'</div><div class="winTask"><span class="winWeather">⛅ 24°</span>'
+  +app("⊞",blue)+'<span class="winSearch">🔍 Search</span>'+app("▦",dark)+app("📁",gold)+app("🌐",teal)+app("🛍️",grey)+app("📝",blue)
+  +'<span class="winTray"><span>Wi-Fi&nbsp; 🔊</span><span>'+time+'<br>'+date+'</span></span></div></div>';
+ if(id==="macos") return '<div class="os macDesk"><div class="mb"><span style="display:flex;gap:6px;align-items:center"><span style="display:inline-flex;width:8px;height:10px;overflow:hidden;align-items:center">'+APPLE_SVG.replace('class="appleMark"','width="8" height="10" fill="#fff"')+'</span><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span></span><span style="display:flex;gap:5px;align-items:center"><span>Wi-Fi</span>'+batt+'<span>'+date+' '+time+'</span></span></div>'
+  +'<div style="position:absolute;top:20px;right:7px;display:grid;gap:7px">'+app("💽",grey,"Macintosh HD")+app("📁",gold,"School")+'</div>'
+  +'<div class="macDock">'
+  +'<span class="a"><i style="background:'+blue+'">🙂</i><span class="dot2"></span></span>'
+  +'<span class="a"><i style="background:'+grey+'">🧭</i><span class="dot2"></span></span>'
+  +'<span class="a"><i style="background:'+blue+'">✉️</i><span class="dot2"></span></span>'
+  +'<span class="a"><i style="background:'+gold+'">🖼️</i><span class="dot2" style="opacity:0"></span></span>'
+  +'<span class="a"><i style="background:'+pink+'">🎵</i><span class="dot2" style="opacity:0"></span></span>'
+  +'<span class="a"><i style="background:'+grey+'">⚙️</i><span class="dot2" style="opacity:0"></span></span>'
+  +'<span class="sep"></span>'
+  +'<span class="a"><i style="background:'+grey+'">🗑️</i><span class="dot2" style="opacity:0"></span></span>'
+  +'</div></div>';
+ if(id==="ios"){
+  const grid=app("📹",green,"FaceTime")+app("🗓️",grey,"Calendar")+app("🖼️",grey,"Photos")+app("📷",grey,"Camera")
+   +app("🗺️",green,"Maps")+app("⏰",dark,"Clock")+app("⛅",blue,"Weather")+app("📝",gold,"Notes")
+   +app("☑️",orange,"Reminders")+app("🅰️",blue,"App Store")+app("⚙️",grey,"Settings")+app("🎵",red,"Music");
+  const dock=app("📞",green)+app("🧭",grey)+app("💬",green)+app("🎵",red);
+  return '<div class="os iosDesk">'+status
+   +'<div class="iosWidget"><div class="cal"><small>'+days[t.getDay()]+'</small><b>'+t.getDate()+'</b></div><div class="wx"><small>School</small><b>24°</b><small>Sunny · H:27 L:19</small></div></div>'
+   +'<div class="grid4" style="top:92px">'+grid+'</div><div class="pageDots">● ○</div>'
+   +'<div class="iosDock">'+dock+'</div></div>';
+ }
+ if(id==="android"){
+  const grid=app("📷",grey,"Camera")+app("🖼️",gold,"Photos")+app("⚙️",grey,"Settings")+app("🗓️",blue,"Calendar")
+   +app("🗺️",green,"Maps")+app("⏰",dark,"Clock")+app("📚",purple,"Books")+app("🧮",orange,"Calc");
+  const dock=app("📞",green)+app("💬",blue)+app("🌐",teal)+app("📷",grey);
+  return '<div class="os droidDesk">'+status
+   +'<div class="glance"><small>'+date+' · ⛅ 24°</small><b>'+time+'</b></div>'
+   +'<div class="grid4" style="bottom:118px">'+grid+'</div>'
+   +'<div class="gSearch"><span class="gG">G</span> Search…<span class="mic">🎤 📷</span></div>'
+   +'<div class="droidDock">'+dock+'</div></div>';
+ }
+ return '<div class="rosHome">$ ros2 launch robot base.py<br><em>[INFO]</em> lidar ready<br><em>[INFO]</em> motors ready</div>';
+}
+function scrHtml(d,st){
+ if(!st.on) return '';
+ if(st.phase==="installing"){
+  return '<div class="scrMsg" style="background:#05070c"><div class="scrT">Installing '+esc(osById(st.os).en)+'</div><div class="pbar"><i id="pFill" style="width:'+st.pct+'%"></i></div><div class="scrT" id="pTxt">'+st.pct+'%</div><div class="scrS font-ar" dir="rtl" id="pStep">'+labStepText(st.pct)+'</div></div>';
+ }
+ if(st.phase==="error"){
+  return '<div class="scrMsg" style="background:#1c0b0b"><div class="scrIcon">⚠️</div><div class="scrT" style="color:#fca5a5">Install failed</div><div class="scrS font-ar" dir="rtl" style="color:#fca5a5">التثبيت فشل</div></div>';
+ }
+ if(st.phase==="booted" && st.boot){
+  return bootArt(st.os);
+ }
+ if(st.phase==="booted"){
+  const app={pc:"📝 تقرير المدرسة اتكتب واتحفظ",macbook:"🎨 تصميم المشروع جاهز",iphone:"🔒 اتفتح بأمان",android:"🤖 برنامج فريق الروبوتيكا اتضاف",robot:"🛑 عائق! الروبوت وقف"}[d.id];
+  return homeArt(st.os,d)+(st.test?'<div class="appWin" dir="rtl">'+app+'</div>':'');
+ }
+ if(st.os){
+  const os=osById(st.os);
+  return '<div class="scrMsg" style="background:#0a1220"><div class="scrIcon">'+os.ico+'</div><div class="scrT">'+esc(os.en)+' · ready</div><div class="scrS font-ar" dir="rtl">'+esc(os.ar)+' جاهز للتثبيت</div></div>';
+ }
+ return '<div class="bios">BOOT ERROR<br>No operating system found.<br>Insert a USB drive_</div>';
+}
+function devArt(d,scr){
+ if(d.id==="pc") return '<div class="pcSet"><div class="tower"><i></i><b></b></div><div><div class="mon"><div class="monScr scr">'+scr+'</div></div><div class="monNeck"></div><div class="monBase"></div></div></div>';
+ if(d.id==="macbook") return '<div class="mac"><div class="macLid"><div class="macScr scr"><div class="macNotch"></div>'+scr+'</div></div><div class="macDeck"><div class="macKeys"></div><div class="macPad"></div></div></div>';
+ if(d.id==="iphone") return '<div class="phone"><div class="phoneScr scr">'+scr+'</div><div class="island"></div><div class="homebar"></div><div class="sideBtn"></div></div>';
+ if(d.id==="android") return '<div class="phone androidBody"><div class="phoneScr androidScr scr">'+scr+'</div><div class="punch"></div><div class="homebar"></div><div class="sideBtn"></div></div>';
+ return '<div class="bot"><div class="botLidar"></div><div class="botHead scr">'+scr+'</div><div class="botArm l"><span class="botHand"><i></i><i></i><i></i></span></div><div class="botArm r"><span class="botHand"><i></i><i></i><i></i></span></div><div class="botBody"><div class="botChest">ROS READY<small>ROBOT OS</small></div></div><div class="botWheel l"></div><div class="botWheel r"></div></div>';
+}
+
+/* ---------- render ---------- */
 function renderLab(){
- const i=lab.i, d=LAB_DEVS[i], st=labCur(), solved=labSolved(i);
+ const i=lab.i, d=LAB_DEVS[i], st=lab.st[i], solved=labSolved(i);
  renderDots();
  let h="";
  h+='<div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">';
