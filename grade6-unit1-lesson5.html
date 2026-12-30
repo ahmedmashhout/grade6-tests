@@ -1033,17 +1033,26 @@ function updateProgress(){
  $("progressBarFill").style.width=(n/MAX_SCORE*100)+"%";
  $("progressCounter").textContent=n+" / "+MAX_SCORE;
 }
-function postToForm(params){
+function postToForm(params,cb){
+ cb=cb||{};
  return new Promise(resolve=>{
   const name="gform_"+Date.now()+"_"+Math.floor(Math.random()*1e6);
   const iframe=document.createElement("iframe");iframe.name=name;iframe.setAttribute("aria-hidden","true");
   iframe.style.cssText="position:absolute;width:0;height:0;border:0;visibility:hidden";
   const form=document.createElement("form");form.method="POST";form.action=GOOGLE_FORM_CONFIG.actionUrl;form.target=name;form.style.display="none";
   params.forEach((v,k)=>{const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;form.appendChild(i);});
-  let done=false;const timer=setTimeout(()=>finish(false),15000);let blankReady=false;
-  function finish(ok){if(done)return;done=true;clearTimeout(timer);try{form.remove()}catch(e){}setTimeout(()=>{try{iframe.remove()}catch(e){}},2000);resolve(ok);}
-  function start(){if(done)return;document.body.appendChild(form);try{form.submit()}catch(e){finish(false);}}
-  iframe.addEventListener("load",()=>{if(!blankReady){blankReady=true;start();return;}finish(true);});
+  let done=false,timedOut=false,started=false,blankReady=false;
+  const slowTimer=setTimeout(()=>{if(!done&&!timedOut&&cb.slow)cb.slow();},12000);
+  const timer=setTimeout(()=>{if(done)return;timedOut=true;clearTimeout(slowTimer);resolve(false);
+    /* ما نمسحش الـiframe هنا: مسحه ممكن يقطع إرسال لسه ماشي على نت بطيء.
+       نسيبه عايش، ولو وصل متأخر نحدّث الرسالة لنجاح. */
+    setTimeout(cleanup,90000);},40000);
+  function cleanup(){clearTimeout(timer);clearTimeout(slowTimer);try{form.remove()}catch(e){}try{iframe.remove()}catch(e){}}
+  function finish(ok){if(done)return;done=true;clearTimeout(timer);clearTimeout(slowTimer);try{form.remove()}catch(e){}setTimeout(()=>{try{iframe.remove()}catch(e){}},2000);resolve(ok);}
+  function start(){if(done||started)return;started=true;document.body.appendChild(form);try{form.submit()}catch(e){finish(false);}}
+  iframe.addEventListener("load",()=>{if(!blankReady){blankReady=true;start();return;}
+    if(timedOut){if(cb.late)cb.late();cleanup();return;}
+    finish(true);});
   iframe.src="about:blank";document.body.appendChild(iframe);
   setTimeout(()=>{if(!blankReady){blankReady=true;start();}},150);
  });
@@ -1090,13 +1099,21 @@ function submitExam(auto){
  payload.append(GOOGLE_FORM_CONFIG.entries.studentName,acceptedStudent.name);
  payload.append(GOOGLE_FORM_CONFIG.entries.studentNumber,acceptedStudent.number);
  payload.append(GOOGLE_FORM_CONFIG.entries.score,`Lesson 5 - ${total} / ${MAX_SCORE} (${pct}%) - MCQ: ${scores.q}/10 | T/F: ${scores.tf}/5 | Match: ${scores.m}/5 | Lab: ${simScore}/5`);
+ let sendAttempt=0,sendInFlight=false;
  const send=()=>{
+   if(sendInFlight)return;sendInFlight=true;const my=++sendAttempt;
+   const okUI=()=>{if(my!==sendAttempt)return;sendInFlight=false;$("sheetStatusAr").textContent="تم تسجيل نتيجتك برقمك ✓";$("sheetStatusEn").textContent="Recorded with your student number ✓";};
    $("sheetStatusAr").textContent="بيتم إرسال النتيجة…";$("sheetStatusEn").textContent="Sending your score…";
-   postToForm(payload).then(ok=>{
-     if(ok){$("sheetStatusAr").textContent="تم تسجيل نتيجتك برقمك ✓";$("sheetStatusEn").textContent="Recorded with your student number ✓";}
-     else{$("sheetStatusAr").innerHTML='الإرسال ما وصلش، <button type="button" id="resendBtn" style="text-decoration:underline;font-weight:800">إعادة الإرسال</button>';
-       $("sheetStatusEn").textContent="Submission did not arrive, tap resend";
-       const rb=$("resendBtn");if(rb)rb.addEventListener("click",send);}
+   postToForm(payload,{
+     slow:()=>{if(my===sendAttempt&&sendInFlight){$("sheetStatusAr").textContent="النت بطيء، لسه بيتبعت… ما تقفلش الصفحة";$("sheetStatusEn").textContent="Slow connection, still sending… keep this page open";}},
+     late:okUI
+   }).then(ok=>{
+     if(my!==sendAttempt)return;
+     if(ok){okUI();return;}
+     sendInFlight=false;
+     $("sheetStatusAr").innerHTML='لسه ما تأكدناش إن الإرسال وصل، اتأكد من النت ودوس <button type="button" id="resendBtn" style="text-decoration:underline;font-weight:800">إعادة الإرسال</button>';
+     $("sheetStatusEn").textContent="Not confirmed yet — check your internet, then tap resend";
+     const rb=$("resendBtn");if(rb)rb.addEventListener("click",send);
    });
  };
  send();
